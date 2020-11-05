@@ -1,0 +1,288 @@
+﻿using ESR.BOL.AccountModels;
+using ESR.BOL.Tables;
+using ESR.DAL;
+using ESR.WebApi;
+using Microsoft.AspNet.Identity;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Data.Entity.Validation;
+using System.Linq;
+using System.Web.Http;
+using System.Web.Http.Description;
+
+namespace ESR.WebAPI.Controllers
+{
+
+    [Authorize]
+    public class AdminController : BaseUserManagerController
+    {
+        AppIdentityDbContext identityDbContext = new AppIdentityDbContext();
+        ESRContext ESRdb = new ESRContext();
+        public ApplicationUser CurrentUser
+        {
+            get
+            {
+                return UserManager.Users
+                    .Where(x => x.UserName == this.Username)
+                    .FirstOrDefault();
+            }
+        }
+
+        [ResponseType(typeof(IEnumerable<ApplicationUser>))]
+        public IHttpActionResult Get()
+        {
+            if (!CurrentUser.AppAdmin) return Unauthorized();
+            try
+            {
+                var rows = UserManager.Users.ToList();
+                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+            }
+            catch (Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [ResponseType(typeof(ApplicationUser))]
+        public IHttpActionResult Get(string ID)
+        {
+            if (!CurrentUser.AppAdmin) return Unauthorized();
+
+            try
+            {
+                ApplicationUser row = UserManager.Users
+                    .Include(x => x.UserScreen)
+                    .Include(x => x.UserBranch)
+                    .FirstOrDefault(x => x.Id == ID);
+
+                if (row == null) return NotFound(); else return Ok(row);
+            }
+            catch (Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+
+        }
+
+        [ResponseType(typeof(ApplicationUser))]
+        public IHttpActionResult Post(ApplicationUser row)
+        {
+            if (!CurrentUser.AppAdmin) return Unauthorized();
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    UserManager.Create(row);
+                    //return CreatedAtRoute("DefaultApi", new { id = row.Username }, row);
+                    if (row.AppAdmin)
+                        UserManager.AddToRole(row.Id, "Admin");
+                    else
+                        UserManager.RemoveFromRole(row.Id, "Admin");
+
+                    return Ok(row);
+                }
+                else
+                {
+                    return BadRequest(G_Functions.GetModelStateError(ModelState));
+                }
+            }
+            catch (Exception e)
+            {
+                if (e is DbEntityValidationException)
+                    return BadRequest(G_Functions.GetDbEntityValidationError(e as DbEntityValidationException));
+                else
+                    return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [ResponseType(typeof(ApplicationUser))]
+        public IHttpActionResult Put(ApplicationUser row)
+        {
+            if (!CurrentUser.AppAdmin) return Unauthorized();
+
+            DbContextTransaction Transaction = identityDbContext.Database.BeginTransaction();
+            
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var tempUser = UserManager.FindById(row.Id);
+                    tempUser.AppAdmin = row.AppAdmin;
+                    tempUser.Disabled = row.Disabled;
+                    //tempUser.Roles.Clear();
+                    //var adminRole = UserManager.GetRoles(row.Id).Where(x => x == "Admin").FirstOrDefault();
+                    //if (row.AppAdmin)
+                    //{
+                    //    if (adminRole == null) UserManager.AddToRole(row.Id, "Admin");
+                    //}
+                    //else
+                    //    if (adminRole != null) UserManager.RemoveFromRole(row.Id, "Admin");
+
+
+                    var result = UserManager.Update(tempUser);
+                    if (!result.Succeeded)
+                    {
+                        Transaction.Rollback();
+                        return BadRequest();
+                    }
+                    UpdateUserScreens(row.UserScreen);
+                    UpdateUserBranches(row.UserBranch);
+                    Transaction.Commit();
+                    return Ok(row);
+                }
+                else
+                {
+                    return BadRequest(G_Functions.GetModelStateError(ModelState));
+                }
+            }
+            catch (Exception e)
+            {
+                Transaction.Rollback();
+
+                if (e is DbEntityValidationException)
+                    return BadRequest(G_Functions.GetDbEntityValidationError(e as DbEntityValidationException));
+                else
+                    return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+
+        }
+
+        private void UpdateUserBranches(IEnumerable<UserBranch> userBranches)
+        {
+            try
+            {
+                var userID = userBranches.FirstOrDefault().Id;
+                var itemsToDelete = identityDbContext.UserBranches.Where(x => x.Id == userID).ToList();
+                identityDbContext.Set<UserBranch>().RemoveRange(itemsToDelete);
+                //identityDbContext.SaveChanges();
+
+                identityDbContext.Set<UserBranch>().AddRange(userBranches);
+                identityDbContext.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        [ResponseType(typeof(ApplicationUser))]
+        public IHttpActionResult Delete(string ID)
+        {
+            if (!CurrentUser.AppAdmin) return Unauthorized();
+
+            try
+            {
+                ApplicationUser row = UserManager.FindById(ID);
+                if (row != null)
+                {
+                    UserManager.Delete(row);
+                    return Ok(row);
+                }
+                else
+                {
+                    return NotFound();
+                }
+
+            }
+            catch (Exception e)
+            {
+                if (e is DbEntityValidationException)
+                    return BadRequest(G_Functions.GetDbEntityValidationError(e as DbEntityValidationException));
+                else
+                    return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.UserAdmin + "/GetScreenCategory")]
+        [ResponseType(typeof(IEnumerable<ScreenCategory>))]
+        public IHttpActionResult GetScreenCategory()
+        {
+            try
+            {
+                IEnumerable<ScreenCategory> rows = identityDbContext
+                    .Set<ScreenCategory>()
+                    .Include(nameof(Screen))
+                    .ToList();
+                
+                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+            }
+            catch (Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.UserAdmin + "/GetUserScreen")]
+        [ResponseType(typeof(IEnumerable<UserScreen>))]
+        public IHttpActionResult GetUserScreen()
+        {
+            try
+            {
+                var userId = this.User.Identity.GetUserId();
+                var rows = identityDbContext
+                    .Set<UserScreen>()
+                    .Include(x => x.Screen)
+                    .Where(x => x.Id == userId)
+                    .ToList();
+
+                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+            }
+            catch (Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+        public void UpdateUserScreens(IEnumerable<UserScreen> UserScreens)
+        {
+            try
+            {
+                foreach (var item in UserScreens)
+                {
+                    var userScreen = identityDbContext.Set<UserScreen>().Find(item.Id, item.ScreenName);
+                    if (userScreen is null)
+                        identityDbContext.Entry(item).State = EntityState.Added;
+                    else
+                    {
+                        identityDbContext.Entry(userScreen).State = EntityState.Detached;
+                        identityDbContext.Entry(item).State = EntityState.Modified;
+                    }
+                }
+
+                string UserID = UserScreens.FirstOrDefault().Id;
+                var userScreens = identityDbContext.Set<UserScreen>().Where(whereRow => whereRow.Id == UserID);
+                foreach (var item in userScreens)
+                {
+                    var dbUserScreen = UserScreens.FirstOrDefault(FirstWhere => FirstWhere.ScreenName == item.ScreenName);
+                    if (dbUserScreen is null)
+                        identityDbContext.Entry(item).State = EntityState.Modified;
+
+                }
+                identityDbContext.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        [Route(ControllerName.UserAdmin + "/GetBranch")]
+        [ResponseType(typeof(IEnumerable<Branch>))]
+        public IHttpActionResult GetBranch()
+        {
+            try
+            {
+                var rows = ESRdb
+                    .Set<Branch>()
+                    .ToList();
+
+                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+            }
+            catch (Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+    }
+}

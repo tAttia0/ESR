@@ -1,0 +1,17 @@
+            var temp1 = db.ViewReplenishment_DAL;
+            var temp2 = temp1
+                .Include(nameof(ReplenishmentCassette))
+                .Include("ReplenishmentCassette.MediaType")
+                .ToList()
+                .SelectMany(parentRow => parentRow.ReplenishmentCassette, (parentRow, childrenRow) => new {
+                    parentRow.ATMID,
+                    parentRow.AdjustedDate,
+                    parentRow.Date,
+                    childrenRow.MediaTypeCodeCurrency,
+                    parentRow.BankBranch,
+                    parentRow.Team,
+                    childrenRow.ActualValue,
+                    childrenRow.AdjustedValue,
+                    childrenRow.Difference
+                })
+                .Distinct().ToList();

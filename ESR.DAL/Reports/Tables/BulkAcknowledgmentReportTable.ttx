@@ -1,0 +1,14 @@
+BankID	string	10
+BankName	string	100
+BranchID	string	15
+BranchCity	string	50
+CITID	string	10
+CITName	string	100
+RecapDate	Date
+CurrencySourceOrDestination	string	500
+SourceOrDestinationLocation	string	100
+TransferCode	string	100
+MediaTypeCodeCurrency	string	111
+CashIn	Currency
+CashOut	Currency
+TransferCategory	string	50

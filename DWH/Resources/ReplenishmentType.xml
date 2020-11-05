@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:43:01">
+  <ReplenishmentType>
+    <ReplenishmentTypeNo>2</ReplenishmentTypeNo>
+    <Description>cash Add</Description>
+  </ReplenishmentType>
+  <ReplenishmentType>
+    <ReplenishmentTypeNo>3</ReplenishmentTypeNo>
+    <Description>Other</Description>
+  </ReplenishmentType>
+  <ReplenishmentType>
+    <ReplenishmentTypeNo>1</ReplenishmentTypeNo>
+    <Description>SWAP</Description>
+  </ReplenishmentType>
+</dataroot>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:40:02">
+  <ATMType>
+    <ATMTypeNo>60</ATMTypeNo>
+    <Description> Lobby CD-BNA3</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>40</ATMTypeNo>
+    <Description> Through the wall-CD</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>8</ATMTypeNo>
+    <Description>22e Lobby CD</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>98</ATMTypeNo>
+    <Description>6631 TTW GBRU ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>111</ATMTypeNo>
+    <Description>6683 PRM Recycler ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>103</ATMTypeNo>
+    <Description>CD-GBNA -FF ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>20</ATMTypeNo>
+    <Description>Drive up Island ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>38</ATMTypeNo>
+    <Description>Free Standing ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>42</ATMTypeNo>
+    <Description>GBRU</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>53</ATMTypeNo>
+    <Description>GBRU-CPM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>21</ATMTypeNo>
+    <Description>GBVE</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>2</ATMTypeNo>
+    <Description>Island</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>3</ATMTypeNo>
+    <Description>Lobby - CD</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>6</ATMTypeNo>
+    <Description>Lobby - GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>18</ATMTypeNo>
+    <Description>Lobby CD- CPM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>10</ATMTypeNo>
+    <Description>Lobby CD-GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>22</ATMTypeNo>
+    <Description>Lobby Side Car</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>19</ATMTypeNo>
+    <Description>Lobby SOLO</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>7</ATMTypeNo>
+    <Description>Lobby-CD-GBNA-CPM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>113</ATMTypeNo>
+    <Description>NCR SS81 ATM NON CASH WITH SIDE CARS</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>109</ATMTypeNo>
+    <Description>NCR SS81 FF ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>115</ATMTypeNo>
+    <Description>NCR SS81 ITM ATM CASH WITH SIDE CARS</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>100</ATMTypeNo>
+    <Description>Self Service GBRU ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>102</ATMTypeNo>
+    <Description>Single Depost ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>4</ATMTypeNo>
+    <Description>SS ITM ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>61</ATMTypeNo>
+    <Description>SS TTW CD ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>67</ATMTypeNo>
+    <Description>SS23 Lobby CD ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>106</ATMTypeNo>
+    <Description>SS27 TTW CD ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>66</ATMTypeNo>
+    <Description>SS31 Lobby GBRU ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>13</ATMTypeNo>
+    <Description>SS32 CD-GBVE</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>12</ATMTypeNo>
+    <Description>SS32 Dual Deposit</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>118</ATMTypeNo>
+    <Description>SS32 Multi Function ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>11</ATMTypeNo>
+    <Description>SS34 TTW -CD-GBVE</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>89</ATMTypeNo>
+    <Description>SS34 TTW ITM ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>107</ATMTypeNo>
+    <Description>SS82 ITM CD-GBNA FF ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>116</ATMTypeNo>
+    <Description>SS82 Lobby CD ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>110</ATMTypeNo>
+    <Description>SS83 Lobby Single Deposit ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>120</ATMTypeNo>
+    <Description>SS87 TTW CD-GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>119</ATMTypeNo>
+    <Description>SS87 TTW CD-GBNA ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>121</ATMTypeNo>
+    <Description>SS87 TTW Deposit ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>104</ATMTypeNo>
+    <Description>SS91 Candilever ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>96</ATMTypeNo>
+    <Description>SS91 Head on ATM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>105</ATMTypeNo>
+    <Description>Teller Cash Recycler -TCR</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>1</ATMTypeNo>
+    <Description>Through The Wall</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>88</ATMTypeNo>
+    <Description>Through the wall-CD-GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>65</ATMTypeNo>
+    <Description>Through the Wall-CD-GBNA-CPM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>54</ATMTypeNo>
+    <Description>Through the Wall-GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>101</ATMTypeNo>
+    <Description>TTW GBRU</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>9</ATMTypeNo>
+    <Description>Vestibule CD</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>16</ATMTypeNo>
+    <Description>Vestibule CD-CPM </Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>17</ATMTypeNo>
+    <Description>Vestibule CD-GBNA</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>49</ATMTypeNo>
+    <Description>Vestibule CD-GBNA-CPM</Description>
+  </ATMType>
+  <ATMType>
+    <ATMTypeNo>99</ATMTypeNo>
+    <Description>Walk-up  CD ATM</Description>
+  </ATMType>
+</dataroot>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:40:45">
+  <Branch>
+    <BranchID>1210</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Los Angeles</BranchName>
+    <Address>Los Angeles</Address>
+    <CityNo>2305</CityNo>
+    <LATITUDE>33.973093</LATITUDE>
+    <LONGITUDE>-118.247896</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>1240</BranchID>
+    <CITID>1</CITID>
+    <BranchName>San Diego, CA</BranchName>
+    <Address>San Diego, CA</Address>
+    <CityNo>2642</CityNo>
+    <LATITUDE>32.71852</LATITUDE>
+    <LONGITUDE>-117.159316</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>1420</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Honolulu, HI</BranchName>
+    <Address>Honolulu, HI</Address>
+    <CityNo>4856</CityNo>
+    <LATITUDE>21.3095</LATITUDE>
+    <LONGITUDE>-157.863</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>1520</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Reno, NV</BranchName>
+    <Address>Reno, NV</Address>
+    <CityNo>17860</CityNo>
+    <LATITUDE>39.526812</LATITUDE>
+    <LONGITUDE>-119.811275</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>2440</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Springfield, VA/Metro</BranchName>
+    <Address>Springfield, VA/Metro</Address>
+    <CityNo>1325</CityNo>
+    <LATITUDE>35.274879</LATITUDE>
+    <LONGITUDE>-92.54567</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3320</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Pensacola, FL</BranchName>
+    <Address>Pensacola, FL</Address>
+    <CityNo>4060</CityNo>
+    <LATITUDE>30.422282</LATITUDE>
+    <LONGITUDE>-87.224763</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3470</BranchID>
+    <CITID>1</CITID>
+    <BranchName>New Orleans, LA</BranchName>
+    <Address>New Orleans, LA</Address>
+    <CityNo>9922</CityNo>
+    <LATITUDE>29.963071</LATITUDE>
+    <LONGITUDE>-90.160953</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3540</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Jackson, MS</BranchName>
+    <Address>Jackson, MS</Address>
+    <CityNo>520</CityNo>
+    <LATITUDE>31.513098</LATITUDE>
+    <LONGITUDE>-87.867192</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3860</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Memphis, TN</BranchName>
+    <Address>Memphis, TN</Address>
+    <CityNo>7823</CityNo>
+    <LATITUDE>38.464181</LATITUDE>
+    <LONGITUDE>-85.777501</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3880</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Atlanta, GA</BranchName>
+    <Address>Atlanta, GA</Address>
+    <CityNo>4228</CityNo>
+    <LATITUDE>33.749788</LATITUDE>
+    <LONGITUDE>-84.31685</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>3910</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Corpus Christi</BranchName>
+    <Address>Corpus Christi</Address>
+    <CityNo>25115</CityNo>
+    <LATITUDE>27.794086</LATITUDE>
+    <LONGITUDE>-97.402994</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>4160</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Jacksonville, FL</BranchName>
+    <Address>Jacksonville, FL</Address>
+    <CityNo>522</CityNo>
+    <LATITUDE>33.830966</LATITUDE>
+    <LONGITUDE>-85.77518</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>4550</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Savannah, GA / Parris Island</BranchName>
+    <Address>Savannah, GA / Parris Island</Address>
+    <CityNo>4706</CityNo>
+    <LATITUDE>32.067631</LATITUDE>
+    <LONGITUDE>-81.102394</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>4640</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Raleigh, NC</BranchName>
+    <Address>Raleigh, NC</Address>
+    <CityNo>7099</CityNo>
+    <LATITUDE>37.825597</LATITUDE>
+    <LONGITUDE>-88.532368</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>5900</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Chesapeake, VA</BranchName>
+    <Address>Chesapeake, VA</Address>
+    <CityNo>19678</CityNo>
+    <LATITUDE>38.455089</LATITUDE>
+    <LONGITUDE>-82.450448</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0037</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Fresno, CA</BranchName>
+    <Address>Fresno, CA</Address>
+    <CityNo>2083</CityNo>
+    <LATITUDE>36.841107</LATITUDE>
+    <LONGITUDE>-119.800359</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0083</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Boston MA/Providence, RI</BranchName>
+    <Address>Boston MA/Providence, RI</Address>
+    <CityNo>4262</CityNo>
+    <LATITUDE>30.785547</LATITUDE>
+    <LONGITUDE>-83.797085</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0123</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Chicago, IL</BranchName>
+    <Address>Chicago, IL</Address>
+    <CityNo>6350</CityNo>
+    <LATITUDE>41.885847</LATITUDE>
+    <LONGITUDE>-87.618123</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0252</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Biloxi</BranchName>
+    <Address>Biloxi</Address>
+    <CityNo>14169</CityNo>
+    <LATITUDE>30.403478</LATITUDE>
+    <LONGITUDE>-88.897143</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0283</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Houston, TX</BranchName>
+    <Address>Houston, TX</Address>
+    <CityNo>87</CityNo>
+    <LATITUDE>61.633611</LATITUDE>
+    <LONGITUDE>-149.841111</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0311</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Jacksonville, FL</BranchName>
+    <Address>Jacksonville, FL</Address>
+    <CityNo>522</CityNo>
+    <LATITUDE>33.830966</LATITUDE>
+    <LONGITUDE>-85.77518</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0494</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Brooklyn, NY</BranchName>
+    <Address>Brooklyn, NY</Address>
+    <CityNo>299</CityNo>
+    <LATITUDE>31.2625</LATITUDE>
+    <LONGITUDE>-86.771111</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>B0670</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Oakland, CA</BranchName>
+    <Address>Oakland, CA</Address>
+    <CityNo>1217</CityNo>
+    <LATITUDE>36.444227</LATITUDE>
+    <LONGITUDE>-92.583187</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkAnnapolis</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Annapolis, MD</BranchName>
+    <Address>Annapolis, MD</Address>
+    <CityNo>1715</CityNo>
+    <LATITUDE>38.714485</LATITUDE>
+    <LONGITUDE>-123.314214</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkAtlanta</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Atlanta, GA</BranchName>
+    <Address>Atlanta, GA</Address>
+    <CityNo>4228</CityNo>
+    <LATITUDE>33.749788</LATITUDE>
+    <LONGITUDE>-84.31685</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkCharleston</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Charleston, SC</BranchName>
+    <Address>Charleston, SC</Address>
+    <CityNo>912</CityNo>
+    <LATITUDE>35.311502</LATITUDE>
+    <LONGITUDE>-94.03368</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkOrlando</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Orlando, FL</BranchName>
+    <Address>Orlando, FL</Address>
+    <CityNo>4032</CityNo>
+    <LATITUDE>28.498821</LATITUDE>
+    <LONGITUDE>-80.58248</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkRichmond</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Richmond, VA</BranchName>
+    <Address>Richmond, VA</Address>
+    <CityNo>2599</CityNo>
+    <LATITUDE>37.940039</LATITUDE>
+    <LONGITUDE>-122.36201</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>BrkTampa</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Tampa, FL</BranchName>
+    <Address>Tampa, FL</Address>
+    <CityNo>4144</CityNo>
+    <LATITUDE>28.0879</LATITUDE>
+    <LONGITUDE>-82.4593</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>GA0006</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Wilmington, DE</BranchName>
+    <Address>Wilmington, DE</Address>
+    <CityNo>2895</CityNo>
+    <LATITUDE>33.785475</LATITUDE>
+    <LONGITUDE>-118.264451</LONGITUDE>
+  </Branch>
+  <Branch>
+    <BranchID>LoEverett</BranchID>
+    <CITID>1</CITID>
+    <BranchName>Seattle/Everett, WA</BranchName>
+    <Address>Seattle/Everett, WA</Address>
+    <CityNo>28091</CityNo>
+    <LATITUDE>47.611435</LATITUDE>
+    <LONGITUDE>-122.330456</LONGITUDE>
+  </Branch>
+</dataroot>

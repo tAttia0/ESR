@@ -1,0 +1,19 @@
+BankID	string	10
+BankName	string	100
+BranchID	string	15
+BranchCity	string	50
+CITID	string	10
+CITName	string	100
+SettlementDate	Date
+AdjustmentDate	Date
+ATMID	string	10
+ControlID	string	15
+MediaTypeCodeCurrency	string	111
+ReplenishmentType	string	50
+ReplenishmentValue	Currency
+BeginBalanceValue	Currency
+DispenseValue	Currency
+EndingBalanceValue	Currency
+ResidualValue	Currency
+OverValue	Currency
+ShortValue	Currency

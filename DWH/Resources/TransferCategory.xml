@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:43:25">
+  <TransferCategory>
+    <TransferCategoryNo>4</TransferCategoryNo>
+    <Description>Adjustment</Description>
+  </TransferCategory>
+  <TransferCategory>
+    <TransferCategoryNo>1</TransferCategoryNo>
+    <Description>Bank</Description>
+  </TransferCategory>
+  <TransferCategory>
+    <TransferCategoryNo>2</TransferCategoryNo>
+    <Description>Federal Reserve</Description>
+  </TransferCategory>
+  <TransferCategory>
+    <TransferCategoryNo>5</TransferCategoryNo>
+    <Description>Other</Description>
+  </TransferCategory>
+  <TransferCategory>
+    <TransferCategoryNo>3</TransferCategoryNo>
+    <Description>Other CIT Vault</Description>
+  </TransferCategory>
+</dataroot>

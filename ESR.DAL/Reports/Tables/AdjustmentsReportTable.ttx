@@ -1,0 +1,15 @@
+BankID	string	10
+BankName	string	100
+BranchID	string	15
+BranchCity	string	50
+CITID	string	10
+CITName	string	100
+ReplenishmentDate	Date		
+AdjustmentDate	Date		
+ATMID	String	10	
+MediaTypeCodeCurrency	String	111	
+ReplenishmentValueAdjustment	Currency		
+ReplenishmentResidualAdjustment	Currency		
+Comments	String	500	
+AdjustmentOffSet	String	10	
+VaultRecapOffSet	String	10	

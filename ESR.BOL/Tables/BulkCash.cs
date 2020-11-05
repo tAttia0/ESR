@@ -1,0 +1,58 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace ESR.BOL.Tables
+{
+    //[Table(nameof(BulkCash))]
+    [Table("BULKCASH")]
+    public partial class BulkCash
+    {
+
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Name = "Bulk Cash Number")]
+        [ForeignKey(nameof(BulkCashMediaType))]
+        public int BulkCashNo { get; set; }
+
+        [Required]
+        [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Bank")]
+        [ForeignKey(nameof(Bank))]
+        public string BankID { get; set; }
+
+        [Required]
+        [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Branch")]
+        [ForeignKey(nameof(Branch))]
+        public string BranchID { get; set; }
+
+        [Required]
+        [Index(IsUnique = true)]
+        [Column(TypeName = "date")]
+        [Display(Name = "Date")]
+        public DateTime BulkCashDate { get; set; }
+
+        [Display(Name = "Transfer Code")]
+        //plus value= false or null, minus value = true
+        public bool? TransferCode { get; set; }
+
+        [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Source/Destination")]
+        public string SourceDestination { get; set; }
+
+        public bool? WNC { get; set; }
+
+        [ForeignKey(nameof(BulkCashNo))]
+        public virtual ICollection<BulkCashMediaType> BulkCashMediaType { get; set; }
+
+        [ForeignKey(nameof(BankID))]
+        public virtual Bank Bank { get; set; }
+
+        [ForeignKey(nameof(BranchID))]
+        public virtual Branch Branch { get; set; }
+    }
+
+
+}
