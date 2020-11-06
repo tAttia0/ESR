@@ -11,7 +11,7 @@ namespace ESR.BOL.AccountModels
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        [ForeignKey(nameof(Screen))]
+        [ForeignKey(nameof(Screens))]
         public byte ScreenCategoryNo { get; set; }
 
         [Required]
@@ -20,7 +20,7 @@ namespace ESR.BOL.AccountModels
 
         [XmlIgnore]
         [ForeignKey(nameof(ScreenCategoryNo))]
-        public virtual ICollection<Screen> Screen { get; set; }
+        public virtual ICollection<Screen> Screens { get; set; }
 
     }
 }

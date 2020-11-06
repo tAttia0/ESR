@@ -29,11 +29,11 @@ namespace ESR.BOL.AccountModels
 
         [XmlIgnore]
         [ForeignKey(nameof(Id))]
-        public virtual ICollection<UserScreen> UserScreen { get; set; }
+        public virtual ICollection<UserScreen> UserScreens { get; set; }
 
         [XmlIgnore]
         [ForeignKey(nameof(Id))]
-        public virtual ICollection<UserBranch> UserBranch { get; set; }
+        public virtual ICollection<UserBranch> UserBranchs { get; set; }
 
         [JsonIgnore]
         public override int AccessFailedCount { get => base.AccessFailedCount; set => base.AccessFailedCount = value; }

@@ -32,8 +32,8 @@ namespace ESR.BOL.AccountModels
         [NotMapped]
         public bool? CanDelete { get; set; }
 
-        //[ForeignKey(nameof(ScreenCategoryNo))]
-        //public virtual ScreenCategory ScreenCategory { get; set; }
+        [ForeignKey(nameof(ScreenCategoryNo))]
+        public virtual ScreenCategory ScreenCategory { get; set; }
 
     }
 }

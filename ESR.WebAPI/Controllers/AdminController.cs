@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Web.Http;
 using System.Web.Http.Description;
 
@@ -52,8 +53,8 @@ namespace ESR.WebAPI.Controllers
             try
             {
                 ApplicationUser row = UserManager.Users
-                    .Include(x => x.UserScreen)
-                    .Include(x => x.UserBranch)
+                    .Include(x => x.UserScreens)
+                    .Include(x => x.UserBranchs)
                     .FirstOrDefault(x => x.Id == ID);
 
                 if (row == null) return NotFound(); else return Ok(row);
@@ -127,8 +128,8 @@ namespace ESR.WebAPI.Controllers
                         Transaction.Rollback();
                         return BadRequest();
                     }
-                    UpdateUserScreens(row.UserScreen);
-                    UpdateUserBranches(row.UserBranch);
+                    UpdateUserScreens(row.UserScreens);
+                    UpdateUserBranches(row.UserBranchs);
                     Transaction.Commit();
                     return Ok(row);
                 }
@@ -203,7 +204,7 @@ namespace ESR.WebAPI.Controllers
             {
                 IEnumerable<ScreenCategory> rows = identityDbContext
                     .Set<ScreenCategory>()
-                    .Include(nameof(Screen))
+                    .Include(x => x.Screens)
                     .ToList();
                 
                 if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
@@ -223,7 +224,7 @@ namespace ESR.WebAPI.Controllers
                 var userId = this.User.Identity.GetUserId();
                 var rows = identityDbContext
                     .Set<UserScreen>()
-                    .Include(x => x.Screen)
+                    .Include(x => x.Screens)
                     .Where(x => x.Id == userId)
                     .ToList();
 
@@ -234,6 +235,35 @@ namespace ESR.WebAPI.Controllers
                 return this.InternalServerError(G_Functions.GetExceptionError(e));
             }
         }
+
+        //[Route(ControllerName.UserAdmin + "/GetUserScreenCategory")]
+        //[ResponseType(typeof(IEnumerable<UserScreenCategory>))]
+        //public IHttpActionResult GetUserScreenCategory()
+        //{
+        //    try
+        //    {
+        //        var userId = this.User.Identity.GetUserId();
+        //        var rows = identityDbContext
+        //            .Set<UserScreen>()
+        //            .Include(x => x.Screens)
+        //            .Include(x => x.Screens.ScreenCategory)
+        //            .Where(x => x.Id == userId)
+        //            .OrderBy(x => x.Screens.OrderNumber)
+        //            .ToList();
+
+        //        IEnumerable<UserScreenCategory> returnedRows = rows
+        //            .GroupBy(x => x.Screens.ScreenCategory.Description)
+        //            .Select(x => new UserScreenCategory { Description = x.Key, UserScreens = x.ToList() })
+        //            .ToList();
+
+        //        if (rows == null || !rows.Any()) return NotFound(); else return Ok(returnedRows);
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        return this.InternalServerError(G_Functions.GetExceptionError(e));
+        //    }
+        //}
+
         public void UpdateUserScreens(IEnumerable<UserScreen> UserScreens)
         {
             try
@@ -266,6 +296,7 @@ namespace ESR.WebAPI.Controllers
                 throw new Exception(ex.Message);
             }
         }
+
 
         [Route(ControllerName.UserAdmin + "/GetBranch")]
         [ResponseType(typeof(IEnumerable<Branch>))]

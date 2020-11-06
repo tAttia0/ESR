@@ -19,9 +19,9 @@ namespace ESR.WebAPI.Controllers
             get
             {
                 return UserManager.Users
-                    .Include(x => x.UserScreen)
+                    .Include(x => x.UserScreens)
                     .Where(x => x.UserName == Username)
-                    .SelectMany(x => x.UserScreen)
+                    .SelectMany(x => x.UserScreens)
                     .FirstOrDefault();
             }
         }
@@ -31,9 +31,9 @@ namespace ESR.WebAPI.Controllers
             get
             {
                 return UserManager.Users
-                    .Include(x => x.UserBranch)
+                    .Include(x => x.UserBranchs)
                     .Where(x => x.UserName == Username)
-                    .SelectMany(x => x.UserBranch)
+                    .SelectMany(x => x.UserBranchs)
                     .Select(x => x.BranchID)
                     .ToList();
             }

@@ -14,7 +14,7 @@ namespace ESR.BOL.AccountModels
 
         [Key]
         [Column(Order = 1)]
-        [ForeignKey(nameof(Screen))]
+        [ForeignKey(nameof(Screens))]
         [StringLength(100)]
         public string ScreenName { get; set; }
 
@@ -26,8 +26,11 @@ namespace ESR.BOL.AccountModels
 
         public bool CanDelete { get; set; }
 
+        //[NotMapped]
+        //public string ScreenCategoryDescription => screen?.ScreenCategory?.Description;
+
         [ForeignKey(nameof(ScreenName))]
-        public virtual Screen Screen { get; set; }
+        public virtual Screen Screens { get; set; }
 
 
     }

@@ -42,11 +42,11 @@ namespace ESR.WebApi
 
             ApplicationUser AdminUser = new ApplicationUser() { UserName = "Admin", AppAdmin = true, Disabled = false };
 
-            AdminUser.UserScreen = new List<UserScreen>();
+            AdminUser.UserScreens = new List<UserScreen>();
             
             foreach (var item in screenList)
             {
-                AdminUser.UserScreen.Add(new UserScreen {
+                AdminUser.UserScreens.Add(new UserScreen {
                     Id = AdminUser.Id,
                     ScreenName = item.ScreenName,
                     CanViewList = true,
@@ -56,12 +56,12 @@ namespace ESR.WebApi
                 });
             }
 
-            AdminUser.UserBranch = new List<UserBranch>();
+            AdminUser.UserBranchs = new List<UserBranch>();
             var ATMList = InitialData.BranchData();
 
             foreach (var item in ATMList)
             {
-                AdminUser.UserBranch.Add(new UserBranch
+                AdminUser.UserBranchs.Add(new UserBranch
                 {
                     Id = AdminUser.Id,
                     BranchID = item.BranchID

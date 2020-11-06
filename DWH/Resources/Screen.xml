@@ -112,10 +112,17 @@
     <Editable>1</Editable>
   </Screen>
   <Screen>
-    <ScreenName>Bulk cash</ScreenName>
+    <ScreenName>Bulk Cash</ScreenName>
     <ScreenCategoryNo>2</ScreenCategoryNo>
     <OrderNumber>4</OrderNumber>
     <ScreenURL>BulkCash</ScreenURL>
+    <Editable>1</Editable>
+  </Screen>
+  <Screen>
+    <ScreenName>Stage Cash</ScreenName>
+    <ScreenCategoryNo>2</ScreenCategoryNo>
+    <OrderNumber>4</OrderNumber>
+    <ScreenURL>StageCash</ScreenURL>
     <Editable>1</Editable>
   </Screen>
   <Screen>
