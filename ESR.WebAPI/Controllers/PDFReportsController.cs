@@ -1,7 +1,10 @@
 ﻿
 using ESR.BAL;
 using ESR.BOL;
+using ESR.BOL.AccountModels;
+using System.Data.Entity;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Http;
@@ -9,12 +12,22 @@ using System.Web.Http.Description;
 
 namespace ESR.WebAPI.Controllers
 {
-    [Authorize]
-    public class PDFReportsController: ApiController
+    //[Authorize]
+    public class PDFReportsController: BaseUserManagerController
     {
         readonly PDFReports_BAL Obj_BAL;
 
-        string CurrentUserScreenName = "";
+        public UserScreen CurrentUserScreen
+        {
+            get
+            {
+                return UserManager.Users
+                    .Include(x => x.UserScreens)
+                    .Where(x => x.UserName == Username)
+                    .SelectMany(x => x.UserScreens)
+                    .FirstOrDefault();
+            }
+        }
 
         public PDFReportsController()
         {
@@ -26,6 +39,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetAdjustmentsReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "ATM ADJUSTMENTS REPORT") return Unauthorized();
+
             try
             {
 
@@ -47,6 +62,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetOutOfBalanceReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "ATM OUT OF BALANCE REPORT") return Unauthorized();
+
             try
             {
 
@@ -68,6 +85,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetBulkAcknowledgmentReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "BULK ACKNOWLEDGMENT REPORT") return Unauthorized();
+
             try
             {
 
@@ -89,6 +108,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetEarlyLateSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "EARLY/LATE SETTLEMENT REPORT") return Unauthorized();
+
             try
             {
 
@@ -110,6 +131,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetMissingSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "Missing Settlement Report") return Unauthorized();
+
             try
             {
 
@@ -131,6 +154,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetReplenishmentScheduledReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "Replenishment Schedule Report") return Unauthorized();
+
             try
             {
 
@@ -152,6 +177,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "SETTLEMENT REPORT") return Unauthorized();
+
             try
             {
 
@@ -173,6 +200,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetVarianceByAmountReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "Variance By Amount Report") return Unauthorized();
+
             try
             {
 
@@ -194,6 +223,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetUnmatchedSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "Unmatched Settlement Report") return Unauthorized();
+
             try
             {
 
@@ -215,6 +246,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetVaultRecapReport([FromUri]FilteredFields filteredFields)
         {
+            if (CurrentUserScreen == null || CurrentUserScreen.ScreenName != "Vault Recap Report") return Unauthorized();
+
             try
             {
 

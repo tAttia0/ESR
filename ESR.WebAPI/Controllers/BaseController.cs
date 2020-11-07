@@ -22,6 +22,7 @@ namespace ESR.WebAPI.Controllers
                     .Include(x => x.UserScreens)
                     .Where(x => x.UserName == Username)
                     .SelectMany(x => x.UserScreens)
+                    .Where(x => x.ScreenName == CurrentUserScreenName)
                     .FirstOrDefault();
             }
         }

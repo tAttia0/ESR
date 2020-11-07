@@ -53,6 +53,7 @@ namespace ESR.WebApi.Providers
 
                 AuthenticationProperties properties = CreateProperties(user.UserName);
                 properties.Dictionary.Add(nameof(ApplicationUser.Id), user.Id);
+                properties.Dictionary.Add(nameof(ApplicationUser.AppAdmin), user.AppAdmin? "true": "false");
 
                 AuthenticationTicket ticket = new AuthenticationTicket(oAuthIdentity, properties);
                 context.Validated(ticket);
