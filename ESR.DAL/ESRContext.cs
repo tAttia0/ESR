@@ -39,10 +39,10 @@ namespace ESR.DAL
                 string DatabaseServerName = ConfigurationManager.AppSettings["DatabaseServerName"];
                 if (isOracleDB)
                     //to be used with live server or production
-                    //return "DATA SOURCE=" + DatabaseServerName + ":1521/ESRT_NEW;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=ESRNCRDev$202006";
-                    
-                    //to be used with development
-                    return "DATA SOURCE=localhost:1521/ORCLPDB;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=esr";
+                    return "DATA SOURCE=" + DatabaseServerName + ":1521/ESRT_NEW;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=ESRNCRDev$202006";
+
+                //to be used with development
+                //return "DATA SOURCE=localhost:1521/ORCLPDB;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=esr";
                 else
                     return "data source=" + DatabaseServerName + ";initial catalog=ESR;integrated security=True;MultipleActiveResultSets=True;App=EntityFramework";
             }
@@ -52,7 +52,7 @@ namespace ESR.DAL
         {
             //Database.SetInitializer(new MigrateDatabaseToLatestVersion<DBModel, ESR.DAL.Migrations.Configuration>());
             Configuration.ProxyCreationEnabled = false;
-            Database.SetInitializer<ESRContext>(new ContextInitializer());
+            //Database.SetInitializer<ESRContext>(new ContextInitializer());
             //if (isOracleDB)
             //{
             //}
@@ -99,29 +99,29 @@ namespace ESR.DAL
             }
         }
         
-        public class ContextInitializer: DropCreateDatabaseIfModelChanges<ESRContext>
-        {
-            protected override void Seed(ESRContext context)
-            {
-                context.ATMBrand_DAL.AddRange(InitialData.ATMBrandData());                
-                context.ATMType_DAL.AddRange(InitialData.ATMTypeData());
-                context.Bank_DAL.AddRange(InitialData.BankData());
-                context.ATM_DAL.AddRange(InitialData.ATMData());
+        //public class ContextInitializer: DropCreateDatabaseIfModelChanges<ESRContext>
+        //{
+        //    protected override void Seed(ESRContext context)
+        //    {
+        //        context.ATMBrand_DAL.AddRange(InitialData.ATMBrandData());                
+        //        context.ATMType_DAL.AddRange(InitialData.ATMTypeData());
+        //        context.Bank_DAL.AddRange(InitialData.BankData());
+        //        context.ATM_DAL.AddRange(InitialData.ATMData());
 
-                context.Branch_DAL.AddRange(InitialData.BranchData());
-                context.CIT_DAL.AddRange(InitialData.CITData());
-                context.CITTeam_DAL.AddRange(InitialData.CITTeamData());
+        //        context.Branch_DAL.AddRange(InitialData.BranchData());
+        //        context.CIT_DAL.AddRange(InitialData.CITData());
+        //        context.CITTeam_DAL.AddRange(InitialData.CITTeamData());
 
-                context.CountyState_DAL.AddRange(InitialData.CountyStateData());
-                context.CountyCity_DAL.AddRange(InitialData.CountyCityData());
+        //        context.CountyState_DAL.AddRange(InitialData.CountyStateData());
+        //        context.CountyCity_DAL.AddRange(InitialData.CountyCityData());
 
-                context.MediaType_DAL.AddRange(InitialData.MediaTypeData());
-                context.ReplenishmentType_DAL.AddRange(InitialData.ReplenishmentTypeData());
-                context.TransferCategory_DAL.AddRange(InitialData.TransferCategoryData());
+        //        context.MediaType_DAL.AddRange(InitialData.MediaTypeData());
+        //        context.ReplenishmentType_DAL.AddRange(InitialData.ReplenishmentTypeData());
+        //        context.TransferCategory_DAL.AddRange(InitialData.TransferCategoryData());
 
-                //EF will call SaveChanges itself
-            }
-        }
+        //        //EF will call SaveChanges itself
+        //    }
+        //}
 
         public override int SaveChanges()
         {

@@ -49,7 +49,9 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreen == null || !CurrentUserScreen.CanViewList) return Unauthorized();
+                if(CurrentUserScreenName != "Replenishment Controller")
+                    if (CurrentUserScreen == null || !CurrentUserScreen.CanViewList) 
+                        return Unauthorized();
 
                 IEnumerable<TEntity> rows = TableBAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);

@@ -21,7 +21,7 @@ namespace ESR.WebApi
             : base("IdentityConnection", throwIfV1Schema: false)
         {
             Configuration.ProxyCreationEnabled = false;
-            Database.SetInitializer(new ContextInitializer());
+            //Database.SetInitializer(new ContextInitializer());
         }
 
         public static AppIdentityDbContext Create()
@@ -29,59 +29,59 @@ namespace ESR.WebApi
             return new AppIdentityDbContext();
         }
     }
+    //system.data.sqlite does not support create database
+    //public class ContextInitializer : CreateDatabaseIfNotExists<AppIdentityDbContext>
+    //{
+    //    protected override void Seed(AppIdentityDbContext context)
+    //    {
+    //        context.Set<ScreenCategory>().AddRange(InitialData.ScreenCategoryData());
 
-    public class ContextInitializer : DropCreateDatabaseIfModelChanges<AppIdentityDbContext>
-    {
-        protected override void Seed(AppIdentityDbContext context)
-        {
-            context.Set<ScreenCategory>().AddRange(InitialData.ScreenCategoryData());
+    //        var screenList = InitialData.ScreenData();
+    //        context.Set<Screen>().AddRange(screenList);
+    //        context.SaveChanges();
 
-            var screenList = InitialData.ScreenData();
-            context.Set<Screen>().AddRange(screenList);
-            context.SaveChanges();
+    //        ApplicationUser AdminUser = new ApplicationUser() { UserName = "Admin", AppAdmin = true, Disabled = false };
 
-            ApplicationUser AdminUser = new ApplicationUser() { UserName = "Admin", AppAdmin = true, Disabled = false };
-
-            AdminUser.UserScreens = new List<UserScreen>();
+    //        AdminUser.UserScreens = new List<UserScreen>();
             
-            foreach (var item in screenList)
-            {
-                AdminUser.UserScreens.Add(new UserScreen {
-                    Id = AdminUser.Id,
-                    ScreenName = item.ScreenName,
-                    CanViewList = true,
-                    CanAdd = true,
-                    CanUpdate = true,
-                    CanDelete = true
-                });
-            }
+    //        foreach (var item in screenList)
+    //        {
+    //            AdminUser.UserScreens.Add(new UserScreen {
+    //                Id = AdminUser.Id,
+    //                ScreenName = item.ScreenName,
+    //                CanViewList = true,
+    //                CanAdd = true,
+    //                CanUpdate = true,
+    //                CanDelete = true
+    //            });
+    //        }
 
-            AdminUser.UserBranchs = new List<UserBranch>();
-            var ATMList = InitialData.BranchData();
+    //        AdminUser.UserBranchs = new List<UserBranch>();
+    //        var ATMList = InitialData.BranchData();
 
-            foreach (var item in ATMList)
-            {
-                AdminUser.UserBranchs.Add(new UserBranch
-                {
-                    Id = AdminUser.Id,
-                    BranchID = item.BranchID
-                });
-            }
+    //        foreach (var item in ATMList)
+    //        {
+    //            AdminUser.UserBranchs.Add(new UserBranch
+    //            {
+    //                Id = AdminUser.Id,
+    //                BranchID = item.BranchID
+    //            });
+    //        }
 
-            var UserManager = HttpContext.Current.GetOwinContext().GetUserManager<ApplicationUserManager>();
-            //var UserValidator = new UserValidator<ApplicationUser>(UserManager)
-            //{
-            //    RequireUniqueEmail = false
-            //};
-            //UserManager.UserValidator = UserValidator;
+    //        var UserManager = HttpContext.Current.GetOwinContext().GetUserManager<ApplicationUserManager>();
+    //        //var UserValidator = new UserValidator<ApplicationUser>(UserManager)
+    //        //{
+    //        //    RequireUniqueEmail = false
+    //        //};
+    //        //UserManager.UserValidator = UserValidator;
 
-            //TODO: change password from "Admin" to "Administrator12."
-            UserManager.Create(AdminUser, "Admin");
+    //        //TODO: change password from "Admin" to "Administrator12."
+    //        UserManager.Create(AdminUser, "Admin");
 
-            //UserValidator.RequireUniqueEmail = true;
-            //UserManager.UserValidator = UserValidator;
-            //EF will call SaveChanges itself
-        }
-    }
+    //        //UserValidator.RequireUniqueEmail = true;
+    //        //UserManager.UserValidator = UserValidator;
+    //        //EF will call SaveChanges itself
+    //    }
+    //}
 
 }

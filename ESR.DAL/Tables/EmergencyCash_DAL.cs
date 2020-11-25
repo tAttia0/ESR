@@ -28,11 +28,13 @@ namespace ESR.DAL.Tables
 
         public override EmergencyCash GetByID(object rowID)
         {
+            var tempRowID = int.Parse(rowID.ToString());
+
             return db.EmergencyCash_DAL
                 .Include(nameof(EmergencyCashMediaType))
                 .Include(nameof(EmergencyCashMediaType) + "." + nameof(MediaType))
                 .Where(x => branches.Any(y => y == x.BranchID))
-                .FirstOrDefault(x => x.EmergencyCashNo.ToString() == rowID.ToString());
+                .FirstOrDefault(x => x.EmergencyCashNo == tempRowID);
         }
 
         public short GetMaxID()

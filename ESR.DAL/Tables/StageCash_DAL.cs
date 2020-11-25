@@ -26,11 +26,12 @@ namespace ESR.DAL.Tables
 
         public override StageCash GetByID(object rowID)
         {
+            var tempRowID = int.Parse(rowID.ToString());
             return db.StageCash_DAL
                 .Include(nameof(StageCashMediaType))
                 .Include(nameof(StageCashMediaType) + "." + nameof(MediaType))
                 .Where(x => branches.Any(y => y == x.BranchID))
-                .FirstOrDefault(x => x.StageCashNo.ToString() == rowID.ToString());
+                .FirstOrDefault(x => x.StageCashNo == tempRowID);
         }
 
         public short GetMaxID()
