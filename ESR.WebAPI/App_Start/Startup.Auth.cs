@@ -31,10 +31,10 @@ namespace ESR.WebApi
             OAuthOptions = new OAuthAuthorizationServerOptions
             {
                 TokenEndpointPath = new PathString("/Token"),
-                Provider = new ApplicationOAuthProvider(PublicClientId),
+                Provider = new ApplicationOAuthProvider(),
                 AccessTokenExpireTimeSpan = TimeSpan.FromDays(1),                
                 // In production mode set AllowInsecureHttp = false
-                AllowInsecureHttp = true                
+                AllowInsecureHttp = true,                
             };
 
             // Enable the application to use bearer tokens to authenticate users

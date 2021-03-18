@@ -29,6 +29,8 @@ namespace ESR.WebAPI
         public const string Branch = "Branch";
         public const string CITTeam = "CITTeam";
 
+        public const string Test = "Test";
+
         public const string ViewAdjustmentsReport = "ViewAdjustmentsReport";
 
         public static List<string> ControllerNameList = new List<string>() {
@@ -55,6 +57,7 @@ namespace ESR.WebAPI
             Branch,
             CITTeam,
 
+            Test,
             ViewAdjustmentsReport
         };
 

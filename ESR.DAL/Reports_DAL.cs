@@ -22,7 +22,7 @@ namespace ESR.DAL
             List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
                 .Include(nameof(ATM))
                 .Include(nameof(ATM) + "." + nameof(Bank))
-                .Include(nameof(CIT))
+                //.Include(nameof(CIT))
                 .Include(nameof(ReplenishmentType))
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))

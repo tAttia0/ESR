@@ -21,14 +21,14 @@ namespace ESR.WebApi
             var manager = new ApplicationUserManager(new UserStore<ApplicationUser>(context.Get<AppIdentityDbContext>()));
             // Configure validation logic for usernames
             manager.UserValidator = new UserValidator<ApplicationUser>(manager)
-            {
+            {                
                 AllowOnlyAlphanumericUserNames = false,
                 RequireUniqueEmail = false
             };
             // Configure validation logic for passwords
             manager.PasswordValidator = new PasswordValidator
             {
-                //RequiredLength = 12
+                //RequiredLength = 12                
                 RequiredLength = 1,
                 RequireNonLetterOrDigit = false,
                 RequireDigit = false,

@@ -134,7 +134,7 @@ namespace ESR.WebApi.Controllers
             //}
 
 
-            var user = new ApplicationUser() { UserName = model.UserName, Email = model.Email,Disabled= false };
+            var user = new ApplicationUser() { UserName = model.UserName, Email = model.Email,Disabled= true };
 
             IdentityResult result = UserManager.Create(user, model.Password);
 

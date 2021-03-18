@@ -48,6 +48,8 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.CountyState);
             SingleIDControllerName.Add(ControllerName.UserAdmin);
 
+            SingleIDControllerName.Add(ControllerName.Test);
+
             foreach (var item in SingleIDControllerName)
             {
                 config.Routes.MapHttpRoute(

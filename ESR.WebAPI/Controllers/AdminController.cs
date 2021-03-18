@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
 using System.Web.Http;
 using System.Web.Http.Description;
 
@@ -103,7 +102,23 @@ namespace ESR.WebAPI.Controllers
         {
             if (!CurrentUser.AppAdmin) return Unauthorized();
 
-            DbContextTransaction Transaction = identityDbContext.Database.BeginTransaction();
+            if (!row.UserBranchs.Any()) return BadRequest("Please select at leat one branch.");
+
+            if (!row.UserScreens.Any()) return BadRequest("Please select at leat one Menu.");
+
+            var tempUserScreens = false;
+            foreach (var item in row.UserScreens)
+            {
+                if(item.CanAdd || item.CanDelete || item.CanUpdate || item.CanViewList)
+                {
+                    tempUserScreens = true;
+                    break;
+                }
+            }
+
+            if (!tempUserScreens) return BadRequest("Please select at leat one Menu.");
+
+            DbContextTransaction Transaction = identityDbContext.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
             
             try
             {
@@ -134,7 +149,7 @@ namespace ESR.WebAPI.Controllers
                     return Ok(row);
                 }
                 else
-                {
+                {                    
                     return BadRequest(G_Functions.GetModelStateError(ModelState));
                 }
             }
@@ -280,7 +295,9 @@ namespace ESR.WebAPI.Controllers
                     }
                 }
 
-                string UserID = UserScreens.FirstOrDefault().Id;
+                string UserID = "";
+                if(UserScreens.Any()) UserID = UserScreens.FirstOrDefault().Id;
+
                 var userScreens = identityDbContext.Set<UserScreen>().Where(whereRow => whereRow.Id == UserID);
                 foreach (var item in userScreens)
                 {
