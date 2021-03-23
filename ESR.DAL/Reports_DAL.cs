@@ -61,7 +61,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ReplenishmentDate = ParentRow.ScheduledDate,
                     ParentRow.AdjustmentDate,
@@ -149,7 +150,8 @@ namespace ESR.DAL
                     SelectRow.ReplenishmentControl.Branch.CIT.CITName,
                     SelectRow.ReplenishmentControl.BranchID,
                     SelectRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = SelectRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = SelectRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
 
                     ReplenishmentDate = SelectRow.ScheduledDate,
                     SelectRow.ATMID,
@@ -202,7 +204,7 @@ namespace ESR.DAL
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                .Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
+                //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
                 .Include(nameof(BulkCashMediaType) + "." + nameof(BulkCashMediaType.MediaType))
                 .Include(nameof(BulkCashMediaType) + "." + nameof(BulkCashMediaType.TransferCategory))
@@ -214,11 +216,13 @@ namespace ESR.DAL
                     CITName = ParentRow.Branch.CIT.CITName,
                     ParentRow.BranchID,
                     ParentRow.Branch.CIT.CITID,
-                    BranchCity = ParentRow.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.Branch.BranchName,
 
                     RecapDate = ParentRow.BulkCashDate,
                     ParentRow.SourceDestination,
-                    SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
+                    //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
+                    SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
                     MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
                     ChiledRow.CashIn,
@@ -300,7 +304,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.ScheduledDate,
                     ActualDate = ParentRow.SettlementDate,
@@ -359,7 +364,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.ScheduledDate,
                     ParentRow.ATMID,
@@ -415,7 +421,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.ScheduledDate,
                     ParentRow.ATMID,
@@ -469,7 +476,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.SettlementDate,
                     ParentRow.AdjustmentDate,
@@ -536,7 +544,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.ATMID,
                     ParentRow.ControlID,
@@ -597,7 +606,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.SettlementDate,
                     ReplenishedDate = ParentRow.ReplenishedDate.GetValueOrDefault().Date,
@@ -675,7 +685,8 @@ namespace ESR.DAL
                     ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     ParentRow.ReplenishmentControl.BranchID,
                     ParentRow.ReplenishmentControl.Branch.CITID,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     Date = ParentRow.SettlementDate,
 
                     ChiledRow.MediaTypeCodeCurrency,
@@ -691,7 +702,7 @@ namespace ESR.DAL
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                .Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
+                //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
                 .Include(nameof(BulkCashMediaType) + "." + nameof(MediaType))
                 .ToList()

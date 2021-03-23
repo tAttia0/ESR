@@ -82,14 +82,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reports.cs" />
     <Compile Include="Tables\ATM.cs" />
-    <Compile Include="Tables\ATMBrand.cs" />
-    <Compile Include="Tables\ATMType.cs" />
     <Compile Include="Tables\Bank.cs" />
     <Compile Include="Tables\Branch.cs" />
     <Compile Include="Tables\BulkCash.cs" />
     <Compile Include="Tables\BulkCashMediaType.cs" />
     <Compile Include="Tables\CIT.cs" />
-    <Compile Include="Tables\CITTeam.cs" />
+    <Compile Include="Tables\CountyCity.cs" />
+    <Compile Include="Tables\CountyState.cs" />
     <Compile Include="Tables\EmergencyCash.cs" />
     <Compile Include="Tables\EmergencyCashMediaType.cs" />
     <Compile Include="Tables\MediaType.cs" />
@@ -100,8 +99,6 @@
     <Compile Include="Tables\StageCash.cs" />
     <Compile Include="Tables\StageCashMediaType.cs" />
     <Compile Include="Tables\TransferCategory.cs" />
-    <Compile Include="Tables\CountyCity.cs" />
-    <Compile Include="Tables\CountyState.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.editorconfig">

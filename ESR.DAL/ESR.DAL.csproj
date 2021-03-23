@@ -179,14 +179,11 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports_DAL.cs" />
-    <Compile Include="Tables\ATMBrand_DAL.cs" />
     <Compile Include="Tables\ATM_DAL.cs" />
-    <Compile Include="Tables\ATMType_DAL.cs" />
     <Compile Include="Tables\Bank_DAL.cs" />
     <Compile Include="Tables\Branch_DAL.cs" />
     <Compile Include="Tables\BulkCash_DAL.cs" />
     <Compile Include="Tables\CIT_DAL.cs" />
-    <Compile Include="Tables\CITTeam_DAL.cs" />
     <Compile Include="Tables\EmergencyCash_DAL.cs" />
     <Compile Include="Tables\Home_DAL.cs" />
     <Compile Include="Tables\ReplenishmentControl_DAL.cs" />

@@ -25,11 +25,6 @@ namespace ESR.BOL.Tables
         [Display(Name = "Bank Address")]
         public string Address { get; set; }
 
-        [Required]
-        [Display(Name = "Bank City")]
-        [ForeignKey(nameof(CountyCity))]
-        public short? CityNo { get; set; }
-
 
         [StringLength(5, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [RegularExpression("(^\\d{5}(-\\d{4})?$)|(^[ABCEGHJKLMNPRSTVXY]{1}\\d{1}[A-Z]{1} *\\d{1}[A-Z]{1}\\d{1}$)",
@@ -37,8 +32,5 @@ namespace ESR.BOL.Tables
         [Index(IsUnique = true)]
         [Display(Name = "Bank Zip Code")]
         public string ZipCode { get; set; }
-
-        [ForeignKey(nameof(CityNo))]
-        public virtual CountyCity CountyCity { get; set; }
     }
 }

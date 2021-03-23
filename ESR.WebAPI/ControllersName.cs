@@ -7,8 +7,6 @@ namespace ESR.WebAPI
         public const string Home = "Home";
 
         public const string ATM = "ATM";
-        public const string ATMType = "ATMType";
-        public const string ATMBrand = "ATMBrand";
         public const string Bank = "Bank";
         public const string BulkCash = "BulkCash";
         public const string EmergencyCash = "EmergencyCash";
@@ -35,8 +33,6 @@ namespace ESR.WebAPI
 
         public static List<string> ControllerNameList = new List<string>() {
             ATM,
-            ATMType,
-            ATMBrand,
             Bank,
             BulkCash,
             EmergencyCash,

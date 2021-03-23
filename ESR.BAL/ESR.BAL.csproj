@@ -44,14 +44,11 @@
     <Compile Include="PDFReports_BAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reports_BAL.cs" />
-    <Compile Include="Tables\ATMBrand_BAL.cs" />
     <Compile Include="Tables\ATM_BAL.cs" />
-    <Compile Include="Tables\ATMType_BAL.cs" />
     <Compile Include="Tables\Bank_BAL.cs" />
     <Compile Include="Tables\Branch_BAL.cs" />
     <Compile Include="Tables\BulkCash_BAL.cs" />
     <Compile Include="Tables\CIT_BAL.cs" />
-    <Compile Include="Tables\CITTeam_BAL.cs" />
     <Compile Include="Tables\EmergencyCash_BAL.cs" />
     <Compile Include="Tables\Home_BAL.cs" />
     <Compile Include="Tables\MediaType_BAL.cs" />

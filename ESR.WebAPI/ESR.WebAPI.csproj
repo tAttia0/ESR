@@ -220,16 +220,13 @@
     <Compile Include="ControllersName.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
-    <Compile Include="Controllers\ATMBrandController.cs" />
     <Compile Include="Controllers\ATMController.cs" />
-    <Compile Include="Controllers\ATMTypeController.cs" />
     <Compile Include="Controllers\BankController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\BaseUserManagerController.cs" />
     <Compile Include="Controllers\BranchController.cs" />
     <Compile Include="Controllers\BulkCashController.cs" />
     <Compile Include="Controllers\CITController.cs" />
-    <Compile Include="Controllers\CITTeamController.cs" />
     <Compile Include="Controllers\EmergencyCashController.cs" />
     <Compile Include="Controllers\G_Functions.cs" />
     <Compile Include="Controllers\HomeController.cs" />

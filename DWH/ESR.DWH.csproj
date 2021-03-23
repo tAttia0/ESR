@@ -59,16 +59,11 @@
     <EmbeddedResource Include="InitialDataResource.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>InitialDataResource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ATM.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\ATMBrand.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\ATMType.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Bank.xml" />
@@ -78,9 +73,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\CIT.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\CITTeam.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\CountyCity.xml" />

@@ -4,1793 +4,978 @@
     <ATMID>NF-FC0A</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0B</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0F</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0G</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0K</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0M</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0N</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0Q</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0R</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0U</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0V</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0W</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0X</ATMID>
     <BankID>27854</BankID>
     <BranchID>3910</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Corpus Christi</Address>
-    <CityNo>25115</CityNo>
-    <LATITUDE>27.794086</LATITUDE>
-    <LONGITUDE>-97.402994</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC0Y</ATMID>
     <BankID>27854</BankID>
     <BranchID>3470</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>New Orleans, LA</Address>
-    <CityNo>9922</CityNo>
-    <LATITUDE>29.963071</LATITUDE>
-    <LONGITUDE>-90.160953</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC1B</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC1G</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC1K</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC1R</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC1Z</ATMID>
     <BankID>27854</BankID>
     <BranchID>GA0006</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Wilmington, DE</Address>
-    <CityNo>2895</CityNo>
-    <LATITUDE>33.785475</LATITUDE>
-    <LONGITUDE>-118.264451</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2A</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0670</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Oakland, CA</Address>
-    <CityNo>1217</CityNo>
-    <LATITUDE>36.444227</LATITUDE>
-    <LONGITUDE>-92.583187</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2C</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Gainsbrough, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2E</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2F</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2G</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2S</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2V</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC2W</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4C</ATMID>
     <BankID>27854</BankID>
     <BranchID>3320</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Pensacola, FL</Address>
-    <CityNo>4060</CityNo>
-    <LATITUDE>30.422282</LATITUDE>
-    <LONGITUDE>-87.224763</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4G</ATMID>
     <BankID>27854</BankID>
     <BranchID>4550</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Savannah, GA / Parris Island</Address>
-    <CityNo>4706</CityNo>
-    <LATITUDE>32.067631</LATITUDE>
-    <LONGITUDE>-81.102394</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4L</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0494</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Brooklyn, NY</Address>
-    <CityNo>299</CityNo>
-    <LATITUDE>31.2625</LATITUDE>
-    <LONGITUDE>-86.771111</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4Q</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0083</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Boston MA/Providence, RI</Address>
-    <CityNo>4262</CityNo>
-    <LATITUDE>30.785547</LATITUDE>
-    <LONGITUDE>-83.797085</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4R</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0083</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Boston MA/Providence, RI</Address>
-    <CityNo>4262</CityNo>
-    <LATITUDE>30.785547</LATITUDE>
-    <LONGITUDE>-83.797085</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4S</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0083</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Boston MA/Providence, RI</Address>
-    <CityNo>4262</CityNo>
-    <LATITUDE>30.785547</LATITUDE>
-    <LONGITUDE>-83.797085</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC4T</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC54</ATMID>
     <BankID>27854</BankID>
     <BranchID>3470</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>New Orleans, LA</Address>
-    <CityNo>9922</CityNo>
-    <LATITUDE>29.963071</LATITUDE>
-    <LONGITUDE>-90.160953</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5A</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkCharleston</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Charleston, SC</Address>
-    <CityNo>912</CityNo>
-    <LATITUDE>35.311502</LATITUDE>
-    <LONGITUDE>-94.03368</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5B</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkCharleston</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Charleston, SC</Address>
-    <CityNo>912</CityNo>
-    <LATITUDE>35.311502</LATITUDE>
-    <LONGITUDE>-94.03368</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5C</ATMID>
     <BankID>27854</BankID>
     <BranchID>1420</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Honolulu, HI</Address>
-    <CityNo>4856</CityNo>
-    <LATITUDE>21.3095</LATITUDE>
-    <LONGITUDE>-157.863</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5D</ATMID>
     <BankID>27854</BankID>
     <BranchID>1420</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Honolulu, HI</Address>
-    <CityNo>4856</CityNo>
-    <LATITUDE>21.3095</LATITUDE>
-    <LONGITUDE>-157.863</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5F</ATMID>
     <BankID>27854</BankID>
     <BranchID>1420</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Honolulu, HI</Address>
-    <CityNo>4856</CityNo>
-    <LATITUDE>21.3095</LATITUDE>
-    <LONGITUDE>-157.863</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5G</ATMID>
     <BankID>27854</BankID>
     <BranchID>1420</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Honolulu, HI</Address>
-    <CityNo>4856</CityNo>
-    <LATITUDE>21.3095</LATITUDE>
-    <LONGITUDE>-157.863</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5H</ATMID>
     <BankID>27854</BankID>
     <BranchID>1420</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Honolulu, HI</Address>
-    <CityNo>4856</CityNo>
-    <LATITUDE>21.3095</LATITUDE>
-    <LONGITUDE>-157.863</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5T</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0123</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chicago, IL</Address>
-    <CityNo>6350</CityNo>
-    <LATITUDE>41.885847</LATITUDE>
-    <LONGITUDE>-87.618123</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC5W</ATMID>
     <BankID>27854</BankID>
     <BranchID>4640</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Raleigh, NC</Address>
-    <CityNo>7099</CityNo>
-    <LATITUDE>37.825597</LATITUDE>
-    <LONGITUDE>-88.532368</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6A</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6B</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6C</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6D</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6F</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6G</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6H</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Gainsbrough, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6R</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6S</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6T</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6X</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Gainsbrough, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC6Y</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7A</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkRichmond</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Richmond, VA</Address>
-    <CityNo>2599</CityNo>
-    <LATITUDE>37.940039</LATITUDE>
-    <LONGITUDE>-122.36201</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7B</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkRichmond</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Richmond, VA</Address>
-    <CityNo>2599</CityNo>
-    <LATITUDE>37.940039</LATITUDE>
-    <LONGITUDE>-122.36201</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7D</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7E</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7F</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7G</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7H</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkRichmond</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Richmond, VA</Address>
-    <CityNo>2599</CityNo>
-    <LATITUDE>37.940039</LATITUDE>
-    <LONGITUDE>-122.36201</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7I</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkOrlando</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Orlando, FL</Address>
-    <CityNo>4032</CityNo>
-    <LATITUDE>28.498821</LATITUDE>
-    <LONGITUDE>-80.58248</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7K</ATMID>
     <BankID>27854</BankID>
     <BranchID>4550</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Savannah, GA / Parris Island</Address>
-    <CityNo>4706</CityNo>
-    <LATITUDE>32.067631</LATITUDE>
-    <LONGITUDE>-81.102394</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7P</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkRichmond</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Richmond, VA</Address>
-    <CityNo>2599</CityNo>
-    <LATITUDE>37.940039</LATITUDE>
-    <LONGITUDE>-122.36201</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7U</ATMID>
     <BankID>27854</BankID>
     <BranchID>LoEverett</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Seattle/Everett, WA</Address>
-    <CityNo>28091</CityNo>
-    <LATITUDE>47.611435</LATITUDE>
-    <LONGITUDE>-122.330456</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7V</ATMID>
     <BankID>27854</BankID>
     <BranchID>LoEverett</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Seattle/Everett, WA</Address>
-    <CityNo>28091</CityNo>
-    <LATITUDE>47.611435</LATITUDE>
-    <LONGITUDE>-122.330456</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC7Y</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8E</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0311</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8F</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Gainsbrough, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8H</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8J</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Gainsbrough, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8P</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8U</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8V</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC8X</ATMID>
     <BankID>27854</BankID>
     <BranchID>1210</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Los Angeles</Address>
-    <CityNo>2305</CityNo>
-    <LATITUDE>33.973093</LATITUDE>
-    <LONGITUDE>-118.247896</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC9J</ATMID>
     <BankID>27854</BankID>
     <BranchID>LoEverett</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Seattle/Everett, WA</Address>
-    <CityNo>28091</CityNo>
-    <LATITUDE>47.611435</LATITUDE>
-    <LONGITUDE>-122.330456</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC9K</ATMID>
     <BankID>27854</BankID>
     <BranchID>LoEverett</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Seattle/Everett, WA</Address>
-    <CityNo>28091</CityNo>
-    <LATITUDE>47.611435</LATITUDE>
-    <LONGITUDE>-122.330456</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC9R</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC9T</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FC9Y</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCAX</ATMID>
     <BankID>27854</BankID>
     <BranchID>3540</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jackson, MS</Address>
-    <CityNo>520</CityNo>
-    <LATITUDE>31.513098</LATITUDE>
-    <LONGITUDE>-87.867192</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCBJ</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCBS</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCCL</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCDN</ATMID>
     <BankID>27854</BankID>
     <BranchID>3860</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Memphis, TN</Address>
-    <CityNo>7823</CityNo>
-    <LATITUDE>38.464181</LATITUDE>
-    <LONGITUDE>-85.777501</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCFJ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCFM</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCFV</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCGR</ATMID>
     <BankID>27854</BankID>
     <BranchID>4550</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Savannah, GA / Parris Island</Address>
-    <CityNo>4706</CityNo>
-    <LATITUDE>32.067631</LATITUDE>
-    <LONGITUDE>-81.102394</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCHI</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCHO</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCHW</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCHY</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCMP</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCNM</ATMID>
     <BankID>27854</BankID>
     <BranchID>3880</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Atlanta, GA</Address>
-    <CityNo>4228</CityNo>
-    <LATITUDE>33.749788</LATITUDE>
-    <LONGITUDE>-84.31685</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCNP</ATMID>
     <BankID>27854</BankID>
     <BranchID>3880</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Atlanta, GA</Address>
-    <CityNo>4228</CityNo>
-    <LATITUDE>33.749788</LATITUDE>
-    <LONGITUDE>-84.31685</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCNZ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPG</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPH</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPJ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPK</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPQ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPR</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPT</ATMID>
     <BankID>27854</BankID>
     <BranchID>3860</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Memphis, TN</Address>
-    <CityNo>7823</CityNo>
-    <LATITUDE>38.464181</LATITUDE>
-    <LONGITUDE>-85.777501</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCPU</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkCharleston</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Charleston, SC</Address>
-    <CityNo>912</CityNo>
-    <LATITUDE>35.311502</LATITUDE>
-    <LONGITUDE>-94.03368</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQ0</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQ1</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQ2</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQ7</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQB</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkTampa</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Tampa, FL</Address>
-    <CityNo>4144</CityNo>
-    <LATITUDE>28.0879</LATITUDE>
-    <LONGITUDE>-82.4593</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCQJ</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0283</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Houston, TX</Address>
-    <CityNo>87</CityNo>
-    <LATITUDE>61.633611</LATITUDE>
-    <LONGITUDE>-149.841111</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCS9</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0283</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Houston, TX</Address>
-    <CityNo>87</CityNo>
-    <LATITUDE>61.633611</LATITUDE>
-    <LONGITUDE>-149.841111</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCSB</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAtlanta</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Atlanta, GA</Address>
-    <CityNo>4228</CityNo>
-    <LATITUDE>33.749788</LATITUDE>
-    <LONGITUDE>-84.31685</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCSO</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAtlanta</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Atlanta, GA</Address>
-    <CityNo>4228</CityNo>
-    <LATITUDE>33.749788</LATITUDE>
-    <LONGITUDE>-84.31685</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCSQ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCTO</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCTP</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCTQ</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCTR</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCTS</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCVA</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCVB</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCVS</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCW3</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0311</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCW7</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCW8</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCW9</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0252</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Biloxi, MS</Address>
-    <CityNo>14169</CityNo>
-    <LATITUDE>30.403478</LATITUDE>
-    <LONGITUDE>-88.897143</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWB</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0123</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chicago, IL</Address>
-    <CityNo>6350</CityNo>
-    <LATITUDE>41.885847</LATITUDE>
-    <LONGITUDE>-87.618123</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWC</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0123</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chicago, IL</Address>
-    <CityNo>6350</CityNo>
-    <LATITUDE>41.885847</LATITUDE>
-    <LONGITUDE>-87.618123</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWD</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0123</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chicago, IL</Address>
-    <CityNo>6350</CityNo>
-    <LATITUDE>41.885847</LATITUDE>
-    <LONGITUDE>-87.618123</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWF</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0123</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chicago, IL</Address>
-    <CityNo>6350</CityNo>
-    <LATITUDE>41.885847</LATITUDE>
-    <LONGITUDE>-87.618123</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWS</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0311</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWT</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0311</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWV</ATMID>
     <BankID>27854</BankID>
     <BranchID>2440</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Springfield, VA/Metro</Address>
-    <CityNo>1325</CityNo>
-    <LATITUDE>35.274879</LATITUDE>
-    <LONGITUDE>-92.54567</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCWZ</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake/Pembroke , VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCX4</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCX8</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0252</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Biloxi</Address>
-    <CityNo>14169</CityNo>
-    <LATITUDE>30.403478</LATITUDE>
-    <LONGITUDE>-88.897143</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXA</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXB</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkAnnapolis</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Annapolis, MD</Address>
-    <CityNo>1715</CityNo>
-    <LATITUDE>38.714485</LATITUDE>
-    <LONGITUDE>-123.314214</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXC</ATMID>
     <BankID>27854</BankID>
     <BranchID>4160</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Jacksonville, FL</Address>
-    <CityNo>522</CityNo>
-    <LATITUDE>33.830966</LATITUDE>
-    <LONGITUDE>-85.77518</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXR</ATMID>
     <BankID>27854</BankID>
     <BranchID>5900</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Chesapeake, VA</Address>
-    <CityNo>19678</CityNo>
-    <LATITUDE>38.455089</LATITUDE>
-    <LONGITUDE>-82.450448</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXS</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0037</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Fresno, CA</Address>
-    <CityNo>2083</CityNo>
-    <LATITUDE>36.841107</LATITUDE>
-    <LONGITUDE>-119.800359</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXT</ATMID>
     <BankID>27854</BankID>
     <BranchID>1520</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Reno, NV</Address>
-    <CityNo>17860</CityNo>
-    <LATITUDE>39.526812</LATITUDE>
-    <LONGITUDE>-119.811275</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXU</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0037</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Fresno, CA</Address>
-    <CityNo>2083</CityNo>
-    <LATITUDE>36.841107</LATITUDE>
-    <LONGITUDE>-119.800359</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCXW</ATMID>
     <BankID>27854</BankID>
     <BranchID>B0037</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Fresno, CA</Address>
-    <CityNo>2083</CityNo>
-    <LATITUDE>36.841107</LATITUDE>
-    <LONGITUDE>-119.800359</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY1</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY2</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY3</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY4</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY5</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY6</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY7</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY8</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCY9</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYA</ATMID>
     <BankID>27854</BankID>
     <BranchID>1210</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Los Angeles</Address>
-    <CityNo>2305</CityNo>
-    <LATITUDE>33.973093</LATITUDE>
-    <LONGITUDE>-118.247896</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYC</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYD</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYE</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYF</ATMID>
     <BankID>27854</BankID>
     <BranchID>1240</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>San Diego, CA</Address>
-    <CityNo>2642</CityNo>
-    <LATITUDE>32.71852</LATITUDE>
-    <LONGITUDE>-117.159316</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYG</ATMID>
     <BankID>27854</BankID>
     <BranchID>BrkRichmond</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Richmond, VA</Address>
-    <CityNo>2599</CityNo>
-    <LATITUDE>37.940039</LATITUDE>
-    <LONGITUDE>-122.36201</LONGITUDE>
   </ATM>
   <ATM>
     <ATMID>NF-FCYJ</ATMID>
     <BankID>27854</BankID>
     <BranchID>LoEverett</BranchID>
-    <ATMBrandNo>1</ATMBrandNo>
-    <ATMTypeNo>1</ATMTypeNo>
     <Address>Seattle/Everett, WA</Address>
-    <CityNo>28091</CityNo>
-    <LATITUDE>47.611435</LATITUDE>
-    <LONGITUDE>-122.330456</LONGITUDE>
   </ATM>
 </dataroot>

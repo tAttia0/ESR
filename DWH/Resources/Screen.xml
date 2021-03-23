@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:43:10">
   <Screen>
-    <ScreenName>ATM Type</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>1</OrderNumber>
-    <ScreenURL>ATMType</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>ATM Brand</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>2</OrderNumber>
-    <ScreenURL>ATMBrand</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
     <ScreenName>ATM List</ScreenName>
     <ScreenCategoryNo>1</ScreenCategoryNo>
     <OrderNumber>3</OrderNumber>
@@ -40,19 +26,6 @@
     <ScreenCategoryNo>1</ScreenCategoryNo>
     <OrderNumber>6</OrderNumber>
     <ScreenURL>CIT</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>CIT Team</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>7</OrderNumber>
-    <ScreenURL>CITTeam</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>CIT Member</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>8</OrderNumber>
     <Editable>1</Editable>
   </Screen>
   <Screen>

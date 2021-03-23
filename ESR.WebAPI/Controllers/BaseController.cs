@@ -78,7 +78,6 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        //[ResponseType(typeof(ATMBrand))]
         public IHttpActionResult Post(TEntity row)
         {
             try

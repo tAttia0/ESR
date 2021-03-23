@@ -24,18 +24,11 @@ namespace ESR.BOL.Tables
         [StringLength(200, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         public string Address { get; set; }
 
-        [Display(Name = "CIT City")]
-        [ForeignKey(nameof(CountyCity))]
-        public short? CityNo { get; set; }
-
         [Display(Name = "LATITUDE")]
         public double? LATITUDE { get; set; }
 
         [Display(Name = "LONGITUDE")]
         public double? LONGITUDE { get; set; }
-
-        [ForeignKey(nameof(CityNo))]
-        public virtual CountyCity CountyCity { get; set; }
 
         [XmlIgnore]
         [ForeignKey(nameof(CITID))]

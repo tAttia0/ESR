@@ -31,8 +31,6 @@ namespace ESR.WebAPI
             List<string> SingleIDControllerName = new List<string>();
 
             SingleIDControllerName.Add(ControllerName.ATM);
-            SingleIDControllerName.Add(ControllerName.ATMType);
-            SingleIDControllerName.Add(ControllerName.ATMBrand);
             SingleIDControllerName.Add(ControllerName.Bank);
             SingleIDControllerName.Add(ControllerName.Branch);
             SingleIDControllerName.Add(ControllerName.BulkCash);

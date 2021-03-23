@@ -28,24 +28,6 @@ namespace ESR.BOL.Tables
         //[Index(IsUnique = true)]
         public string BranchName { get; set; }
 
-        [StringLength(200, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        [Display(Name = "Branch Address")]
-        public string Address { get; set; }
-
-        [Required]
-        [Display(Name = "Branch City")]
-        [ForeignKey(nameof(CountyCity))]
-        public short? CityNo { get; set; }
-
-        [Display(Name = "LATITUDE")]
-        public double? LATITUDE { get; set; }
-
-        [Display(Name = "LONGITUDE")]
-        public double? LONGITUDE { get; set; }
-
-        [ForeignKey(nameof(CityNo))]
-        public virtual CountyCity CountyCity { get; set; }
-
         [XmlIgnore]
         [ForeignKey(nameof(CITID))]
         public virtual CIT CIT { get; set; }

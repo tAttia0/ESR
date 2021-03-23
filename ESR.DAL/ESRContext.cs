@@ -53,6 +53,7 @@ namespace ESR.DAL
             //Database.SetInitializer(new MigrateDatabaseToLatestVersion<DBModel, ESR.DAL.Migrations.Configuration>());
             Configuration.ProxyCreationEnabled = false;
             //Database.SetInitializer<ESRContext>(new ContextInitializer());
+            Database.SetInitializer<ESRContext>(null);
             //if (isOracleDB)
             //{
             //}
@@ -61,15 +62,11 @@ namespace ESR.DAL
         //tables
         public virtual DbSet<ATM> ATM_DAL { get; set; }
 
-        public virtual DbSet<ATMType> ATMType_DAL { get; set; }
-        public virtual DbSet<ATMBrand> ATMBrand_DAL { get; set; }
-
         public virtual DbSet<Bank> Bank_DAL { get; set; }
         public virtual DbSet<Branch> Branch_DAL { get; set; }
         public virtual DbSet<BulkCash> BulkCash_DAL { get; set; }
         public virtual DbSet<BulkCashMediaType> BulkCashMediaType_DAL { get; set; }
         public virtual DbSet<CIT> CIT_DAL { get; set; }
-        public virtual DbSet<CITTeam> CITTeam_DAL { get; set; }
         public virtual DbSet<MediaType> MediaType_DAL { get; set; }
         public virtual DbSet<ReplenishmentControl> ReplenishmentControl_DAL { get; set; }
         public virtual DbSet<Replenishment> Replenishment_DAL { get; set; }

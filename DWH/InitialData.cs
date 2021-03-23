@@ -11,22 +11,6 @@ namespace ESR.DWH
     public class InitialData
     {
 
-        public static IEnumerable<ATMBrand> ATMBrandData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<ATMBrand>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.ATMBrand);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<ATMBrand>)serializer.Deserialize(reader);
-        }
-
-        public static IEnumerable<ATMType> ATMTypeData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<ATMType>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.ATMType);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<ATMType>)serializer.Deserialize(reader);
-        }
-
         public static IEnumerable<Bank> BankData()
         {
             XmlSerializer serializer = new XmlSerializer(typeof(List<Bank>), new XmlRootAttribute("dataroot"));
@@ -57,14 +41,6 @@ namespace ESR.DWH
             TextReader textReader = new StringReader(InitialDataResource.CIT);
             XmlTextReader reader = new XmlTextReader(textReader);
             return (List<CIT>)serializer.Deserialize(reader);
-        }
-
-        public static IEnumerable<CITTeam> CITTeamData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<CITTeam>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.CITTeam);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<CITTeam>)serializer.Deserialize(reader);
         }
 
         public static IEnumerable<CountyState> CountyStateData()

@@ -66,71 +66,23 @@ namespace DWH {
         ///  &lt;ATM&gt;
         ///    &lt;ATMID&gt;NF-FC0A&lt;/ATMID&gt;
         ///    &lt;BankID&gt;27854&lt;/BankID&gt;
-        ///    &lt;SrlNo&gt;&lt;/SrlNo&gt;
-        ///    &lt;ATMBrandNo&gt;1&lt;/ATMBrandNo&gt;
-        ///    &lt;ATMTypeNo&gt;1&lt;/ATMTypeNo&gt;
-        ///    &lt;Class&gt;&lt;/Class&gt;
-        ///    &lt;Model&gt;&lt;/Model&gt;
+        ///    &lt;BranchID&gt;5900&lt;/BranchID&gt;
         ///    &lt;Address&gt;Chesapeake/Pembroke, VA&lt;/Address&gt;
-        ///    &lt;CityNo&gt;19678&lt;/CityNo&gt;
-        ///    &lt;LATITUDE&gt;38.455089&lt;/LATITUDE&gt;
-        ///    &lt;LONGITUDE&gt;-82.450448&lt;/LONGITUDE&gt;
         ///  &lt;/ATM&gt;
         ///  &lt;ATM&gt;
-        ///    &lt;ATMID&gt;NF-FC0B&lt;/ [rest of string was truncated]&quot;;.
+        ///    &lt;ATMID&gt;NF-FC0B&lt;/ATMID&gt;
+        ///    &lt;BankID&gt;27854&lt;/BankID&gt;
+        ///    &lt;BranchID&gt;2440&lt;/BranchID&gt;
+        ///    &lt;Address&gt;Springfield, VA/Metro&lt;/Address&gt;
+        ///  &lt;/ATM&gt;
+        ///  &lt;ATM&gt;
+        ///    &lt;ATMID&gt;NF-FC0F&lt;/ATMID&gt;
+        ///    &lt;BankID&gt;27854&lt;/BankID&gt;
+        ///    &lt;Bran [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ATM {
             get {
                 return ResourceManager.GetString("ATM", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:39:53&quot;&gt;
-        ///  &lt;ATMBrand&gt;
-        ///    &lt;ATMBrandNo&gt;2&lt;/ATMBrandNo&gt;
-        ///    &lt;Description&gt;DIEBOLD &lt;/Description&gt;
-        ///  &lt;/ATMBrand&gt;
-        ///  &lt;ATMBrand&gt;
-        ///    &lt;ATMBrandNo&gt;1&lt;/ATMBrandNo&gt;
-        ///    &lt;Description&gt;NCR&lt;/Description&gt;
-        ///  &lt;/ATMBrand&gt;
-        ///  &lt;ATMBrand&gt;
-        ///    &lt;ATMBrandNo&gt;3&lt;/ATMBrandNo&gt;
-        ///    &lt;Description&gt;WINCOR &lt;/Description&gt;
-        ///  &lt;/ATMBrand&gt;
-        ///&lt;/dataroot&gt;
-        ///.
-        /// </summary>
-        public static string ATMBrand {
-            get {
-                return ResourceManager.GetString("ATMBrand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:40:02&quot;&gt;
-        ///  &lt;ATMType&gt;
-        ///    &lt;ATMTypeNo&gt;60&lt;/ATMTypeNo&gt;
-        ///    &lt;Description&gt; Lobby CD-BNA3&lt;/Description&gt;
-        ///  &lt;/ATMType&gt;
-        ///  &lt;ATMType&gt;
-        ///    &lt;ATMTypeNo&gt;40&lt;/ATMTypeNo&gt;
-        ///    &lt;Description&gt; Through the wall-CD&lt;/Description&gt;
-        ///  &lt;/ATMType&gt;
-        ///  &lt;ATMType&gt;
-        ///    &lt;ATMTypeNo&gt;8&lt;/ATMTypeNo&gt;
-        ///    &lt;Description&gt;22e Lobby CD&lt;/Description&gt;
-        ///  &lt;/ATMType&gt;
-        ///  &lt;ATMType&gt;
-        ///    &lt;ATMTypeNo&gt;98&lt;/ATMTypeNo&gt;
-        ///    &lt;Description&gt;6 [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string ATMType {
-            get {
-                return ResourceManager.GetString("ATMType", resourceCulture);
             }
         }
         
@@ -201,32 +153,6 @@ namespace DWH {
         public static string CIT {
             get {
                 return ResourceManager.GetString("CIT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:42:20&quot;&gt;
-        ///  &lt;CITTeam&gt;
-        ///    &lt;CITID&gt;1&lt;/CITID&gt;
-        ///    &lt;CITTeamNo&gt;1&lt;/CITTeamNo&gt;
-        ///    &lt;CITTeamName&gt;Tamara Krstic&lt;/CITTeamName&gt;
-        ///    &lt;email&gt;
-        ///      Tamara.Krstic@ncr.com
-        ///    &lt;/email&gt;
-        ///  &lt;/CITTeam&gt;
-        ///  &lt;CITTeam&gt;
-        ///    &lt;CITID&gt;1&lt;/CITID&gt;
-        ///    &lt;CITTeamNo&gt;2&lt;/CITTeamNo&gt;
-        ///    &lt;CITTeamName&gt;Jelena Elenkov&lt;/CITTeamName&gt;
-        ///    &lt;email&gt; Jelena.Elenkov@ncr.com&lt;/email&gt;
-        ///  &lt;/CITTeam&gt;
-        ///  &lt;CITTeam&gt;
-        ///    &lt;CITID&gt;2&lt;/CI [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string CITTeam {
-            get {
-                return ResourceManager.GetString("CITTeam", resourceCulture);
             }
         }
         
@@ -330,18 +256,18 @@ namespace DWH {
         ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
         ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:43:10&quot;&gt;
         ///  &lt;Screen&gt;
-        ///    &lt;ScreenID&gt;20&lt;/ScreenID&gt;
+        ///    &lt;ScreenName&gt;ATM List&lt;/ScreenName&gt;
         ///    &lt;ScreenCategoryNo&gt;1&lt;/ScreenCategoryNo&gt;
-        ///    &lt;OrderNumber&gt;1&lt;/OrderNumber&gt;
-        ///    &lt;ScreenName&gt;ATM Type&lt;/ScreenName&gt;
+        ///    &lt;OrderNumber&gt;3&lt;/OrderNumber&gt;
+        ///    &lt;ScreenURL&gt;ATM&lt;/ScreenURL&gt;
         ///    &lt;Editable&gt;1&lt;/Editable&gt;
         ///  &lt;/Screen&gt;
         ///  &lt;Screen&gt;
-        ///    &lt;ScreenID&gt;21&lt;/ScreenID&gt;
+        ///    &lt;ScreenName&gt;Bank&lt;/ScreenName&gt;
         ///    &lt;ScreenCategoryNo&gt;1&lt;/ScreenCategoryNo&gt;
-        ///    &lt;OrderNumber&gt;2&lt;/OrderNumber&gt;
-        ///    &lt;ScreenName&gt;ATM Brand&lt;/ScreenName&gt;
-        ///    &lt;Editable&gt;1&lt;/Edita [rest of string was truncated]&quot;;.
+        ///    &lt;OrderNumber&gt;4&lt;/OrderNumber&gt;
+        ///    &lt;ScreenURL&gt;Bank&lt;/ScreenURL&gt;
+        ///    &lt;Editable&gt;1&lt;/Edi [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Screen {
             get {
