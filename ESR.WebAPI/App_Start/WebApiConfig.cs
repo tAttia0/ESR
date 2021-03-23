@@ -42,8 +42,6 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.ReplenishmentControl);
             SingleIDControllerName.Add(ControllerName.ReplenishmentType);
             SingleIDControllerName.Add(ControllerName.TransferCategory);
-            SingleIDControllerName.Add(ControllerName.CountyCity);
-            SingleIDControllerName.Add(ControllerName.CountyState);
             SingleIDControllerName.Add(ControllerName.UserAdmin);
 
             SingleIDControllerName.Add(ControllerName.Test);
@@ -74,12 +72,6 @@ namespace ESR.WebAPI
                 name: ControllerName.ReportsPDF,
                 routeTemplate: ControllerName.ReportsPDF,
                 defaults: new { controller = ControllerName.ReportsPDF }
-            );
-
-            config.Routes.MapHttpRoute(
-                name: ControllerName.CITTeam,
-                routeTemplate: ControllerName.CITTeam + "/{CITID}/{CITTeamNo}",
-                defaults: new { controller = ControllerName.CITTeam, CITID = RouteParameter.Optional, CITTeamNo = RouteParameter.Optional }
             );
 
             //config.Routes.MapHttpRoute(

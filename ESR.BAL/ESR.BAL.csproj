@@ -58,8 +58,6 @@
     <Compile Include="Tables\RepositoryTable_BAL.cs" />
     <Compile Include="Tables\StageCash_BAL.cs" />
     <Compile Include="Tables\TransferCategory_BAL.cs" />
-    <Compile Include="Tables\CountyCity_BAL.cs" />
-    <Compile Include="Tables\CountyState_BAL.cs" />
     <Compile Include="Validation.cs" />
   </ItemGroup>
   <ItemGroup>

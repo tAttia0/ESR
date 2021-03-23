@@ -239,8 +239,6 @@
     <Compile Include="Controllers\StageCashController.cs" />
     <Compile Include="Controllers\TestController.cs" />
     <Compile Include="Controllers\TransferCategoryController.cs" />
-    <Compile Include="Controllers\CountyCityController.cs" />
-    <Compile Include="Controllers\CountyStateController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

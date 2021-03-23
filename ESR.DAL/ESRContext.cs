@@ -79,8 +79,6 @@ namespace ESR.DAL
 
 
         public virtual DbSet<TransferCategory> TransferCategory_DAL { get; set; }
-        public virtual DbSet<CountyCity> CountyCity_DAL { get; set; }
-        public virtual DbSet<CountyState> CountyState_DAL { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

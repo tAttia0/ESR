@@ -17,15 +17,12 @@ namespace ESR.WebAPI
         public const string ReplenishmentControl = "ReplenishmentControl";
         public const string ReplenishmentType = "ReplenishmentType";
         public const string TransferCategory = "TransferCategory";
-        public const string CountyCity = "CountyCity";
-        public const string CountyState = "CountyState";
         public const string UserAdmin = "Admin";
 
         public const string Reports = "Reports";
         public const string ReportsPDF = "PDFReports";
 
         public const string Branch = "Branch";
-        public const string CITTeam = "CITTeam";
 
         public const string Test = "Test";
 
@@ -43,15 +40,12 @@ namespace ESR.WebAPI
             ReplenishmentControl,
             ReplenishmentType,
             TransferCategory,
-            CountyCity,
-            CountyState,
             UserAdmin,
 
             Reports,
             ReportsPDF,
 
             Branch,
-            CITTeam,
 
             Test,
             ViewAdjustmentsReport

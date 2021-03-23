@@ -193,8 +193,6 @@
     <Compile Include="Tables\Replenishment_DAL.cs" />
     <Compile Include="Tables\StageCash_DAL.cs" />
     <Compile Include="Tables\TransferCategory_DAL.cs" />
-    <Compile Include="Tables\CountyCity_DAL.cs" />
-    <Compile Include="Tables\CountyState_DAL.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DWH\ESR.DWH.csproj">

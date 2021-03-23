@@ -50,20 +50,6 @@
     <Editable>1</Editable>
   </Screen>
   <Screen>
-    <ScreenName>US State</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>12</OrderNumber>
-    <ScreenURL>CountyState</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>US City</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>13</OrderNumber>
-    <ScreenURL>CountyCity</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
     <ScreenName>Schedule Replenishment</ScreenName>
     <ScreenCategoryNo>2</ScreenCategoryNo>
     <OrderNumber>1</OrderNumber>

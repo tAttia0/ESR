@@ -158,54 +158,6 @@ namespace DWH {
         
         /// <summary>
         ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:42:28&quot;&gt;
-        ///  &lt;CountyCity&gt;
-        ///    &lt;CityNo&gt;1&lt;/CityNo&gt;
-        ///    &lt;StateCode&gt;AK&lt;/StateCode&gt;
-        ///    &lt;CityName&gt;Adak&lt;/CityName&gt;
-        ///    &lt;County&gt;Aleutians West&lt;/County&gt;
-        ///    &lt;LATITUDE&gt;55.999722&lt;/LATITUDE&gt;
-        ///    &lt;LONGITUDE&gt;-161.207778&lt;/LONGITUDE&gt;
-        ///  &lt;/CountyCity&gt;
-        ///  &lt;CountyCity&gt;
-        ///    &lt;CityNo&gt;2&lt;/CityNo&gt;
-        ///    &lt;StateCode&gt;AK&lt;/StateCode&gt;
-        ///    &lt;CityName&gt;Akiachak&lt;/CityName&gt;
-        ///    &lt;County&gt;Bethel&lt;/County&gt;
-        ///    &lt;LATITUDE [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string CountyCity {
-            get {
-                return ResourceManager.GetString("CountyCity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:42:45&quot;&gt;
-        ///  &lt;CountyState&gt;
-        ///    &lt;StateCode&gt;AK&lt;/StateCode&gt;
-        ///    &lt;StateName&gt;Alaska&lt;/StateName&gt;
-        ///    &lt;LATITUDE&gt;63.588753&lt;/LATITUDE&gt;
-        ///    &lt;LONGITUDE&gt;-154.493062&lt;/LONGITUDE&gt;
-        ///  &lt;/CountyState&gt;
-        ///  &lt;CountyState&gt;
-        ///    &lt;StateCode&gt;AL&lt;/StateCode&gt;
-        ///    &lt;StateName&gt;Alabama&lt;/StateName&gt;
-        ///    &lt;LATITUDE&gt;32.318231&lt;/LATITUDE&gt;
-        ///    &lt;LONGITUDE&gt;-86.902298&lt;/LONGITUDE&gt;
-        ///  &lt;/CountyState&gt;
-        ///  &lt;CountyState&gt;
-        ///    &lt;Stat [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string CountyState {
-            get {
-                return ResourceManager.GetString("CountyState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
         ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:42:52&quot;&gt;
         ///  &lt;MediaType&gt;
         ///    &lt;MediaTypeNo&gt;1&lt;/MediaTypeNo&gt;

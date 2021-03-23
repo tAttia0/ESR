@@ -87,8 +87,6 @@
     <Compile Include="Tables\BulkCash.cs" />
     <Compile Include="Tables\BulkCashMediaType.cs" />
     <Compile Include="Tables\CIT.cs" />
-    <Compile Include="Tables\CountyCity.cs" />
-    <Compile Include="Tables\CountyState.cs" />
     <Compile Include="Tables\EmergencyCash.cs" />
     <Compile Include="Tables\EmergencyCashMediaType.cs" />
     <Compile Include="Tables\MediaType.cs" />

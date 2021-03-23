@@ -75,12 +75,6 @@
     <None Include="Resources\CIT.xml" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\CountyCity.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\CountyState.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\MediaType.xml" />
   </ItemGroup>
   <ItemGroup>

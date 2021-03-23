@@ -41,11 +41,6 @@ namespace ESR.BOL.Tables
         //[ForeignKey(nameof(CIT))]
         //public string CITID { get; set; }
 
-        //[Required]
-        //[Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
-        //[Display(Name = "Team")]
-        //public byte CITTeamNo { get; set; }
-
         [Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Required]
         [Display(Name = "Replenishment Type")]
@@ -185,9 +180,6 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(ControlID))]
         public virtual ReplenishmentControl ReplenishmentControl { get; set; }
-
-        //[ForeignKey(nameof(CITID) + "," + nameof(CITTeamNo))]
-        //public virtual CITTeam CITTeam { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

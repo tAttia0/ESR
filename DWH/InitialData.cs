@@ -43,23 +43,6 @@ namespace ESR.DWH
             return (List<CIT>)serializer.Deserialize(reader);
         }
 
-        public static IEnumerable<CountyState> CountyStateData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<CountyState>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.CountyState);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<CountyState>)serializer.Deserialize(reader);
-        }
-
-
-        public static IEnumerable<CountyCity> CountyCityData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<CountyCity>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.CountyCity);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<CountyCity>)serializer.Deserialize(reader);
-        }
-
         public static IEnumerable<MediaType> MediaTypeData()
         {
             XmlSerializer serializer = new XmlSerializer(typeof(List<MediaType>), new XmlRootAttribute("dataroot"));
