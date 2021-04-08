@@ -93,7 +93,7 @@ namespace ESR.DAL
                 modelBuilder.Properties().Configure(c => c.HasColumnName(c.ClrPropertyInfo.Name.ToUpper()));
             }
         }
-        
+
         //public class ContextInitializer: DropCreateDatabaseIfModelChanges<ESRContext>
         //{
         //    protected override void Seed(ESRContext context)

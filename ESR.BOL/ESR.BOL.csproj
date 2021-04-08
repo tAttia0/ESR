@@ -91,6 +91,7 @@
     <Compile Include="Tables\EmergencyCashMediaType.cs" />
     <Compile Include="Tables\MediaType.cs" />
     <Compile Include="Tables\Replenishment.cs" />
+    <Compile Include="Tables\ATMscheduledCassette.cs" />
     <Compile Include="Tables\ReplenishmentCassette.cs" />
     <Compile Include="Tables\ReplenishmentControl.cs" />
     <Compile Include="Tables\ReplenishmentType.cs" />
