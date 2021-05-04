@@ -42,6 +42,9 @@ namespace ESR.BOL.Tables
         [Display(Name = "Source/Destination")]
         public string SourceDestination { get; set; }
 
+        [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        public string Comments { get; set; }
+
         public bool? WNC { get; set; }
 
         [ForeignKey(nameof(BulkCashNo))]

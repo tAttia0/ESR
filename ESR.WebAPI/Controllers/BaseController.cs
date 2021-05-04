@@ -66,9 +66,11 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreen == null) return Unauthorized();
-                if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
-
+                if (CurrentUserScreenName != "Replenishment Controller")
+                {
+                    if (CurrentUserScreen == null) return Unauthorized();
+                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
+                }
                 TEntity row = TableBAL.GetByID(ID);
                 if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
             }
@@ -82,7 +84,9 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreen == null || !CurrentUserScreen.CanAdd) return Unauthorized();
+                if (CurrentUserScreenName != "Replenishment Controller")
+
+                    if (CurrentUserScreen == null || !CurrentUserScreen.CanAdd) return Unauthorized();
 
                 if (ModelState.IsValid)
                 {

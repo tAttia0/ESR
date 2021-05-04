@@ -1,5 +1,6 @@
 ﻿using ESR.BOL.Tables;
 using ESR.DAL.Tables;
+using System;
 using System.Collections.Generic;
 
 namespace ESR.BAL.Tables
@@ -36,6 +37,21 @@ namespace ESR.BAL.Tables
         public override void Delete(object rowID)
         {
             obj_DAL.Delete(rowID);
+        }
+
+        public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath,string ControlID)
+        {
+            return obj_DAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath, ControlID);
+        }
+
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID)
+        {
+            return obj_DAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID);
+        }
+
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID)
+        {
+            return obj_DAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID);
         }
     }
 }

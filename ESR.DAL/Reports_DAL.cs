@@ -68,7 +68,7 @@ namespace ESR.DAL
                     ParentRow.AdjustmentDate,
                     ParentRow.ATMID,
                     Comments = ChiledRow.AdjustmentComments,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ReplenishmentValueAdjustment = ChiledRow.AdjustmentReplenishedValue,
                     ReplenishmentResidualAdjustment = ChiledRow.AdjustmentResidualValue
 
@@ -206,7 +206,6 @@ namespace ESR.DAL
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
                 //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
-                .Include(nameof(BulkCashMediaType) + "." + nameof(BulkCashMediaType.MediaType))
                 .Include(nameof(BulkCashMediaType) + "." + nameof(BulkCashMediaType.TransferCategory))
                 .ToList()
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
@@ -224,7 +223,7 @@ namespace ESR.DAL
                     //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
                     SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.CashIn,
                     ChiledRow.CashOut,
                     ChiledRow.TransferCategoryDescription
@@ -311,7 +310,7 @@ namespace ESR.DAL
                     ActualDate = ParentRow.SettlementDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.ReplenishedValue,
                     ParentRow.DifferentDays
                 });
@@ -370,7 +369,7 @@ namespace ESR.DAL
                     ParentRow.ScheduledDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.RequestedValue,
                     ParentRow.DaysLate
                 });
@@ -427,7 +426,7 @@ namespace ESR.DAL
                     ParentRow.ScheduledDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.RequestedValue,
                     ParentRow.Replenished
                 });
@@ -483,7 +482,7 @@ namespace ESR.DAL
                     ParentRow.AdjustmentDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ReplenishmentType = ParentRow.ReplenishmentType.Description,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
                     ParentRow.BeginBalanceValue,
@@ -551,7 +550,7 @@ namespace ESR.DAL
                     ParentRow.ControlID,
                     ParentRow.SettlementDate,
                     ParentRow.ScheduledDate,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ScheduledValue = ChiledRow.RequestedValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
                     Difference = ChiledRow.ReplenishedDifference
@@ -613,11 +612,11 @@ namespace ESR.DAL
                     ReplenishedDate = ParentRow.ReplenishedDate.GetValueOrDefault().Date,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaType.CodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaType.Currency, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaType.Currency)),
-                    DispenseValue = ParentRow.DispenseValue * Decimal.Divide(ChiledRow.MediaType.Currency, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaType.Currency)),
-                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaType.Currency, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaType.Currency)),
+                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    DispenseValue = ParentRow.DispenseValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
                     ChiledRow.ResidualValue,
                     ParentRow.OverValue,
                     ParentRow.ShortValue
@@ -689,13 +688,13 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     Date = ParentRow.SettlementDate,
 
-                    ChiledRow.MediaTypeCodeCurrency,
-                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaType.Currency, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaType.Currency)),
+                    MediaTypeCodeCurrency = "USD",
+                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
                     AdjustmentValuePlus = ChiledRow.AdjustmentReplenishedValue,
                     AdjustmentValueMinus = ChiledRow.AdjustmentResidualValue,
                     ChiledRow.ResidualValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaType.Currency, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaType.Currency))
+                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue))
                 });
 
             var BulkCashRows = db.BulkCash_DAL
@@ -716,7 +715,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.Branch.BranchName,
                     ParentRow.BulkCashDate,
 
-                    ChiledRow.MediaTypeCodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.CashIn,
                     ChiledRow.CashOut
 

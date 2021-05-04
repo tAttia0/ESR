@@ -12,7 +12,7 @@ namespace ESR.BOL.Tables
     {
         public Replenishment()
         {
-            ReplenishmentCassette = new HashSet<ReplenishmentCassette>();
+            //ReplenishmentCassette = new HashSet<ReplenishmentCassette>();
         }
 
 

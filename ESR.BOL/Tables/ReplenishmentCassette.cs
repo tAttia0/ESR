@@ -20,9 +20,8 @@ namespace ESR.BOL.Tables
         [Display(Name = "Cassette Number")]
         public byte CassetteNo { get; set; }
 
-        [ForeignKey(nameof(MediaType))]
-        [Display(Name = "Media Type")]
-        public byte MediaTypeNo { get; set; }
+        [Display(Name = "Media Type value")]
+        public byte MediaTypeValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Requested Value")]
@@ -48,13 +47,6 @@ namespace ESR.BOL.Tables
         [Display(Name = "Adjustment Comments")]
         public string AdjustmentComments { get; set; }
 
-        [ForeignKey(nameof(MediaTypeNo))]
-        public virtual MediaType MediaType { get; set; }
-
-        [NotMapped]
-        [Display(Name = "Currency")]
-        public string MediaTypeCodeCurrency => MediaType == null ? null : MediaType.CodeCurrency; 
-
         [NotMapped]
         [Display(Name = "Difference")]
         public decimal ReplenishedDifference => AdjustmentReplenishedValue.GetValueOrDefault(0) == 0 ? 0: ReplenishedValue.GetValueOrDefault(0) - AdjustmentReplenishedValue.GetValueOrDefault(0);
@@ -69,31 +61,29 @@ namespace ESR.BOL.Tables
         {
             get
             {
-                if (MediaType == null) return 0;
-
                 return AdjustmentReplenishedValue.GetValueOrDefault(0) == 0 ? RequestedValue.GetValueOrDefault(0) : AdjustmentReplenishedValue.GetValueOrDefault(0);
             }
         }
 
         [NotMapped]
         [Display(Name = "Requested Note Amount")]
-        public decimal RequestedNoteAmount => MediaType == null ? 0 : RequestedValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal RequestedNoteAmount =>  RequestedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Replenished Note Amount")]
-        public decimal ReplenishedNoteAmount => MediaType == null ? 0 : ReplenishedValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal ReplenishedNoteAmount =>  ReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Residual Note Amount")]
-        public decimal ResidualNoteAmount => MediaType == null ? 0 : ResidualValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal ResidualNoteAmount =>  ResidualValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Adjustment Replenished Note Amount")]
-        public decimal AdjustmentReplenishedNoteAmount => MediaType == null ? 0 : AdjustmentReplenishedValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal AdjustmentReplenishedNoteAmount =>  AdjustmentReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Adjusted Residual Note Amount")]
-        public decimal AdjustedResidualNoteAmount => MediaType == null ? 0 : AdjustmentResidualValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal AdjustedResidualNoteAmount => AdjustmentResidualValue.GetValueOrDefault(0) / MediaTypeValue;
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
