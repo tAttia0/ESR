@@ -18,7 +18,7 @@ namespace ESR.BOL.Tables
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Media Type")]
-        public byte MediaTypeVaue { get; set; }
+        public byte MediaTypeValue { get; set; }
 
         //[Column(TypeName = "money")]
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
@@ -35,7 +35,7 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Requested Note Amount")]
-        public decimal ValueNoteAmount => MediaValue / MediaTypeVaue;
+        public decimal ValueNoteAmount => MediaTypeValue == 0 ? 0 : MediaValue / MediaTypeValue;
 
 
         [NotMapped]

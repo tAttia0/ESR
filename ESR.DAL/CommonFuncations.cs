@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ESR.DAL.Tables;
+using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
@@ -6,8 +7,11 @@ using System.Linq.Expressions;
 
 namespace ESR.DAL
 {
+
     public static class CommonFuncations
     {
+        public static List<byte> MediaTypeValues = new List<byte>() { 1, 5, 10, 20, 50, 100 };
+
         public static dynamic[] ToPivotArray<T, TColumn, TRow, TData>(
             this IEnumerable<T> source,
             Func<T, TColumn> columnSelector,
@@ -54,6 +58,15 @@ namespace ESR.DAL
                 eo.Add(columns.ElementAt<string>(i), values.ElementAt<object>(i));
             }
             return eo;
+        }
+
+        public static decimal ConvertTextToNumber(string TextValue, ref RejectedExcelSheetRow rejectedATMRow, string FieldDescription)
+        {
+            decimal ReturnedValue;
+            if (!decimal.TryParse(TextValue, out ReturnedValue))
+                rejectedATMRow.Reason.Add(FieldDescription + " is not valid number.");
+
+            return ReturnedValue;
         }
 
 

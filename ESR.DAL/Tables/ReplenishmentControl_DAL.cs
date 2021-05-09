@@ -14,7 +14,6 @@ namespace ESR.DAL.Tables
     {
         private readonly List<string> branches;
 
-        List<byte> MediaTypeValues = new List<byte>() { 1, 5, 10, 20, 50, 100 };
         List<string> ATMIDs = new List<string>();
 
         public ReplenishmentControl_DAL(List<string> branches)
@@ -368,13 +367,13 @@ namespace ESR.DAL.Tables
 
                     List<byte> NumberOfCells_LeftTable = new List<byte>() { 4, 5, 7, 8, 9, 10 };
                     List<byte> NumberOfCells_RightTable = new List<byte>() { 27, 29 , 30, 31, 32, 33 };
-                    for (int i = 0; i < MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
                     {
                         ReplenishedValueText.Add(ATMActivityReportSheetRow.GetCell(NumberOfCells_LeftTable[i]).ToString());
-                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, MediaTypeValues[i]));
+                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
 
                         ResidualValueText.Add(ATMActivityReportSheetRow.GetCell(NumberOfCells_RightTable[i]).ToString());
-                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, MediaTypeValues[i]));
+                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -387,11 +386,11 @@ namespace ESR.DAL.Tables
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == MediaTypeValues[TempCounter])
+                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
-                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + MediaTypeValues[TempCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
+                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFuncations.MediaTypeValues[TempCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
                             else
                             {
                                 replenishmentCassette.ReplenishedValue = ReplenishedValueitem;
@@ -404,9 +403,9 @@ namespace ESR.DAL.Tables
                     if (ReplenishedValuesIsZero)
                         RejectedATMRow.Reason.Add("All amount packed values are equal zero.");
 
-                    decimal BeginBalanceValue = ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(20).ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal DispenseValue = ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(23).ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal EndingBalanceValue = ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(25).ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal BeginBalanceValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(20).ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal DispenseValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(23).ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal EndingBalanceValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(25).ToString(), ref RejectedATMRow, "Begin Balance Value");
 
 
                     replenishment.BeginBalanceValue = BeginBalanceValue;
@@ -459,57 +458,6 @@ namespace ESR.DAL.Tables
             }
         }
 
-        public RejectedExcelSheetRow ProcessBrinksExcelFile_BulkDetailReportSheet(string FilePath)
-        {
-            var Transaction = db.Database.BeginTransaction();
-
-            List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
-            List<string> ATMIDs = new List<string>();
-
-            RejectedExcelSheetRow RejectedATMRow = new RejectedExcelSheetRow();
-            RejectedATMRow.Reason = new List<string>();
-            HSSFWorkbook book1 = new HSSFWorkbook();
-
-            try
-            {
-                book1 = new HSSFWorkbook(new FileStream(FilePath, FileMode.Open));
-
-                HSSFSheet BulkDetailReportSheet = book1.GetSheetAt(2) as HSSFSheet;
-                RejectedExcelSheetRow RejectedBulkDetailReportRow = new RejectedExcelSheetRow();
-                RejectedBulkDetailReportRow.Reason = new List<string>();
-
-                IRow BulkDetailReportSheetRow = BulkDetailReportSheet.GetRow(1);
-                if (BulkDetailReportSheetRow is null)
-                    RejectedBulkDetailReportRow.Reason.Add("Unable to get branch ID.");
-
-                string BranchID = BulkDetailReportSheetRow.GetCell(5).ToString();
-
-                if (db.Set<Branch>().Find(BranchID) is null)
-                    RejectedBulkDetailReportRow.Reason.Add("cannot find Branch ID " + BranchID + " in the database");
-
-                int StartRow = 7;
-                GetBulkBoundCash(BulkDetailReportSheet, StartRow, BranchID, ref RejectedBulkDetailReportRow);
-
-                StartRow = 17;
-                GetBulkBoundCash(BulkDetailReportSheet, StartRow, BranchID, ref RejectedBulkDetailReportRow);
-
-                Save();
-                Transaction.Commit();
-                return RejectedBulkDetailReportRow;
-
-            }
-            catch (Exception e)
-            {
-                Transaction.Rollback();
-                throw e;
-            }
-            finally
-            {
-                book1.Close();
-            }
-
-        }
-
         public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID)
         {
             var Transaction = db.Database.BeginTransaction();
@@ -536,10 +484,10 @@ namespace ESR.DAL.Tables
                     List<decimal> ReplenishedValue = new List<decimal>();
 
                     List<string> NameOfCells = new List<string>() { "Bill_0001_00", "Bill_0005_00", "Bill_0010_00", "Bill_0020_00", "Bill_0050_00", "Bill_0100_00" };
-                    for (int i = 0; i < MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
                     {
                         ReplenishedValueText.Add(DataRowItem[NameOfCells[i]].ToString());
-                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, MediaTypeValues[i]));
+                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -552,11 +500,11 @@ namespace ESR.DAL.Tables
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == MediaTypeValues[TempReplenishedValueCounter])
+                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempReplenishedValueCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
-                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + MediaTypeValues[TempReplenishedValueCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
+                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFuncations.MediaTypeValues[TempReplenishedValueCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
                             else
                             {
                                 replenishmentCassette.ReplenishedValue = ReplenishedValueitem;
@@ -630,10 +578,10 @@ namespace ESR.DAL.Tables
                     List<decimal> ResidualValue = new List<decimal>();
 
                     List<string> NameOfCells = new List<string>() { "Bill_0001_00", "Bill_0005_00", "Bill_0010_00", "Bill_0020_00", "Bill_0050_00", "Bill_0100_00" };
-                    for (int i = 0; i < MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
                     {
                         ResidualValueText.Add(DataRowItem[NameOfCells[i]].ToString());
-                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, MediaTypeValues[i]));
+                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -644,7 +592,7 @@ namespace ESR.DAL.Tables
                         if (ResidualValueItem > 0)
                         {
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == MediaTypeValues[TempCounter])
+                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette != default)
@@ -653,9 +601,9 @@ namespace ESR.DAL.Tables
                         TempCounter++;
                     }
 
-                    decimal BeginBalanceValue = ConvertTextToNumber(DataRowItem["Previous_Exchange"].ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal DispenseValue = ConvertTextToNumber(DataRowItem["Atm_DispenseAmt"].ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal EndingBalanceValue = ConvertTextToNumber(DataRowItem["Residual_Expected"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal BeginBalanceValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Previous_Exchange"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal DispenseValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Atm_DispenseAmt"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal EndingBalanceValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Residual_Expected"].ToString(), ref RejectedATMRow, "Begin Balance Value");
 
 
                     replenishment.BeginBalanceValue = BeginBalanceValue;
@@ -685,69 +633,6 @@ namespace ESR.DAL.Tables
                 Transaction.Rollback();
                 throw e;
             }
-        }
-
-        private void GetBulkBoundCash(HSSFSheet BulkDetailReportSheet, int StartRow,string BranchID, ref RejectedExcelSheetRow RejectedBulkDetailReportRow)
-        {
-            IRow BulkDetailReportSheetRow = BulkDetailReportSheet.GetRow(StartRow);
-            if (BulkDetailReportSheetRow is null)
-                RejectedBulkDetailReportRow.Reason.Add("Unable to get Inbound values.");
-            List<decimal> InboundValues = new List<decimal>();
-
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(0).ToString(), ref RejectedBulkDetailReportRow, "1's Value"));
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(2).ToString(), ref RejectedBulkDetailReportRow, "5's Value"));
-
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(6).ToString(), ref RejectedBulkDetailReportRow, "10's Value"));
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(8).ToString(), ref RejectedBulkDetailReportRow, "20's Value"));
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(10).ToString(), ref RejectedBulkDetailReportRow, "50's Value"));
-            InboundValues.Add(ConvertTextToNumber(BulkDetailReportSheetRow.GetCell(13).ToString(), ref RejectedBulkDetailReportRow, "100's Value"));
-
-            BulkDetailReportSheetRow = BulkDetailReportSheet.GetRow(StartRow + 1);
-            string SourceOfShipment = BulkDetailReportSheetRow.GetCell(4).ToString();
-
-            BulkDetailReportSheetRow = BulkDetailReportSheet.GetRow(StartRow + 3);
-            string BulkCashComments = BulkDetailReportSheetRow.GetCell(4).ToString();
-
-            List<BulkCashMediaType> BulkCashMediaTypeList = new List<BulkCashMediaType>();
-
-            bool InboundValuesIsZero = false;
-            for (int i = 0; i < InboundValues.Count; i++)
-            {
-                if (InboundValues[i] > 0)
-                {
-                    InboundValuesIsZero = true;
-                    BulkCashMediaTypeList.Add(new BulkCashMediaType()
-                    {
-                        MediaTypeVaue = MediaTypeValues[i],
-                        MediaValue = InboundValues[i],
-                    });
-                }
-                else
-                    InboundValuesIsZero = false;
-            }
-
-            if (InboundValuesIsZero)
-                RejectedBulkDetailReportRow.Reason.Add("All Inbound values are equal zero.");
-
-            BulkCash bulkCashRow = new BulkCash()
-            {
-                BranchID = BranchID,
-                BankID = "27854",
-                BulkCashDate = DateTime.Now,
-                TransferCode = false,
-                SourceDestination = SourceOfShipment,
-                BulkCashMediaType = BulkCashMediaTypeList,
-                Comments = BulkCashComments
-            };
-        }
-
-        private decimal ConvertTextToNumber(string TextValue, ref RejectedExcelSheetRow rejectedATMRow, string FieldDescription)
-        {
-            decimal ReturnedValue;
-            if (!decimal.TryParse(TextValue, out ReturnedValue))
-                rejectedATMRow.Reason.Add(FieldDescription + " is not valid number.");
-
-            return ReturnedValue;
         }
 
         private decimal ConvertMediaTypeVaueTextToNumber(string mediaTypeVaueText, ref RejectedExcelSheetRow RejectedATMRow, byte mediaType)
