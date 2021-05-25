@@ -1,4 +1,5 @@
 ﻿using ESR.DAL.Tables;
+using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
 using System.Dynamic;
@@ -58,6 +59,12 @@ namespace ESR.DAL
                 eo.Add(columns.ElementAt<string>(i), values.ElementAt<object>(i));
             }
             return eo;
+        }
+
+        public static decimal ConvertCellToNumber(ICell CellValue, ref RejectedExcelSheetRow rejectedATMRow, string FieldDescription)
+        {
+            if (CellValue == null) return 0;
+            return ConvertTextToNumber(CellValue.ToString(), ref rejectedATMRow, FieldDescription);
         }
 
         public static decimal ConvertTextToNumber(string TextValue, ref RejectedExcelSheetRow rejectedATMRow, string FieldDescription)

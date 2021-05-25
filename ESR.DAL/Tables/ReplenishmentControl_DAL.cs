@@ -403,9 +403,9 @@ namespace ESR.DAL.Tables
                     if (ReplenishedValuesIsZero)
                         RejectedATMRow.Reason.Add("All amount packed values are equal zero.");
 
-                    decimal BeginBalanceValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(20).ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal DispenseValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(23).ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal EndingBalanceValue = CommonFuncations.ConvertTextToNumber(ATMActivityReportSheetRow.GetCell(25).ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal BeginBalanceValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(20), ref RejectedATMRow, "Begin Balance Value");
+                    decimal DispenseValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(23), ref RejectedATMRow, "Begin Balance Value");
+                    decimal EndingBalanceValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(25), ref RejectedATMRow, "Begin Balance Value");
 
 
                     replenishment.BeginBalanceValue = BeginBalanceValue;
