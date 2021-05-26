@@ -37,7 +37,6 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.EmergencyCash);
             SingleIDControllerName.Add(ControllerName.StageCash);
             SingleIDControllerName.Add(ControllerName.CIT);
-            SingleIDControllerName.Add(ControllerName.MediaType);
             SingleIDControllerName.Add(ControllerName.Replenishment);
             SingleIDControllerName.Add(ControllerName.ReplenishmentControl);
             SingleIDControllerName.Add(ControllerName.ReplenishmentType);

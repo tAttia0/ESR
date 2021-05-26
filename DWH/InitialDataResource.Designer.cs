@@ -158,33 +158,6 @@ namespace DWH {
         
         /// <summary>
         ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-        ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:42:52&quot;&gt;
-        ///  &lt;MediaType&gt;
-        ///    &lt;MediaTypeNo&gt;1&lt;/MediaTypeNo&gt;
-        ///    &lt;Code&gt;US&lt;/Code&gt;
-        ///    &lt;Currency&gt;20&lt;/Currency&gt;
-        ///  &lt;/MediaType&gt;
-        ///  &lt;MediaType&gt;
-        ///    &lt;MediaTypeNo&gt;2&lt;/MediaTypeNo&gt;
-        ///    &lt;Code&gt;US&lt;/Code&gt;
-        ///    &lt;Currency&gt;50&lt;/Currency&gt;
-        ///  &lt;/MediaType&gt;
-        ///  &lt;MediaType&gt;
-        ///    &lt;MediaTypeNo&gt;3&lt;/MediaTypeNo&gt;
-        ///    &lt;Code&gt;US&lt;/Code&gt;
-        ///    &lt;Currency&gt;100&lt;/Currency&gt;
-        ///  &lt;/MediaType&gt;
-        ///  &lt;MediaType&gt;
-        ///    &lt;MediaTypeNo&gt;4&lt; [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string MediaType {
-            get {
-                return ResourceManager.GetString("MediaType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
         ///&lt;dataroot xmlns:od=&quot;urn:schemas-microsoft-com:officedata&quot; generated=&quot;2020-05-30T09:43:01&quot;&gt;
         ///  &lt;ReplenishmentType&gt;
         ///    &lt;ReplenishmentTypeNo&gt;2&lt;/ReplenishmentTypeNo&gt;

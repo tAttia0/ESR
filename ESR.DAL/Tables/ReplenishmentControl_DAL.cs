@@ -635,12 +635,12 @@ namespace ESR.DAL.Tables
             }
         }
 
-        private decimal ConvertMediaTypeVaueTextToNumber(string mediaTypeVaueText, ref RejectedExcelSheetRow RejectedATMRow, byte mediaType)
+        private decimal ConvertMediaTypeVaueTextToNumber(string mediaTypeVaueText, ref RejectedExcelSheetRow RejectedATMRow, byte Value)
         {
             decimal ReturnedValue;
             if (!decimal.TryParse(mediaTypeVaueText, out ReturnedValue))
             {
-                RejectedATMRow.Reason.Add("Total amount packed for service $" + mediaType + ", is not valid number.");
+                RejectedATMRow.Reason.Add("Total amount packed for service $" + Value + ", is not valid number.");
                 return -1;
             }
 

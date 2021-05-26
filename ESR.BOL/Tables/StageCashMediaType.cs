@@ -17,8 +17,7 @@ namespace ESR.BOL.Tables
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Media Type")]
-        [ForeignKey(nameof(MediaType))]
-        public byte MediaTypeNo { get; set; }
+        public byte MediaTypeValue { get; set; }
 
         //[Column(TypeName = "money")]
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
@@ -28,16 +27,9 @@ namespace ESR.BOL.Tables
         [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         public string Comments { get; set; }
 
-        [ForeignKey(nameof(MediaTypeNo))]
-        public virtual MediaType MediaType { get; set; }
-
-        [NotMapped]
-        [Display(Name = "Currency")]
-        public string MediaTypeCodeCurrency => MediaType == null ? null : MediaType.CodeCurrency;
-
         [NotMapped]
         [Display(Name = "Emergency Cash Note Amount")]
-        public decimal MediaNoteAmount => MediaType == null ? 0 : MediaValue.GetValueOrDefault(0) / MediaType.Currency;
+        public decimal MediaNoteAmount => MediaTypeValue == 0 ? 0 : MediaValue.GetValueOrDefault(0) / MediaTypeValue;
 
     }
 }

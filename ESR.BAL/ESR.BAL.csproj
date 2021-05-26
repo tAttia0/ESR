@@ -51,7 +51,6 @@
     <Compile Include="Tables\CIT_BAL.cs" />
     <Compile Include="Tables\EmergencyCash_BAL.cs" />
     <Compile Include="Tables\Home_BAL.cs" />
-    <Compile Include="Tables\MediaType_BAL.cs" />
     <Compile Include="Tables\ReplenishmentControl_BAL.cs" />
     <Compile Include="Tables\ReplenishmentType_BAL.cs" />
     <Compile Include="Tables\Replenishment_BAL.cs" />

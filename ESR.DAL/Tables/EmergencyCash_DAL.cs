@@ -32,7 +32,6 @@ namespace ESR.DAL.Tables
 
             return db.EmergencyCash_DAL
                 .Include(nameof(EmergencyCashMediaType))
-                .Include(nameof(EmergencyCashMediaType) + "." + nameof(MediaType))
                 .Where(x => branches.Any(y => y == x.BranchID))
                 .FirstOrDefault(x => x.EmergencyCashNo == tempRowID);
         }
@@ -43,19 +42,13 @@ namespace ESR.DAL.Tables
                 .Where(x => branches.Any(y => y == x.BranchID))
                 .Max(p => (short?)p.EmergencyCashNo) ?? 0;
         }
-        
+
         public override void Insert(EmergencyCash row)
         {
-            if (branches.Any(x => x == row.BranchID))
-            {
-                foreach (var item in row.EmergencyCashMediaType)
-                    item.MediaType = null;
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauzrized");
 
-                db.EmergencyCash_DAL.Add(row);
-                Save();
-            }
-            else
-                throw new Exception("Unauzrized");
+            db.EmergencyCash_DAL.Add(row);
+            Save();
 
         }
 
@@ -66,16 +59,13 @@ namespace ESR.DAL.Tables
             var Transaction = db.Database.BeginTransaction();
             try
             {
-                foreach (var item in row.EmergencyCashMediaType)
-                    item.MediaType = null;
-
                 row.Bank = null;
                 row.Branch = null;
 
 
                 foreach (var item in row.EmergencyCashMediaType)
                 {
-                    var EmergencyCashMediaType = db.Set<EmergencyCashMediaType>().Find(item.EmergencyCashNo, item.MediaTypeNo);
+                    var EmergencyCashMediaType = db.Set<EmergencyCashMediaType>().Find(item.EmergencyCashNo, item.MediaTypeValue);
                     if (EmergencyCashMediaType is null)
                         db.Entry<EmergencyCashMediaType>(item).State = System.Data.Entity.EntityState.Added;
                     else
@@ -88,7 +78,7 @@ namespace ESR.DAL.Tables
                 var EmergencyCashMediaTypes = db.Set<EmergencyCashMediaType>().Where(WhereRow => WhereRow.EmergencyCashNo == row.EmergencyCashNo);
                 foreach (var item in EmergencyCashMediaTypes)
                 {
-                    if (row.EmergencyCashMediaType.FirstOrDefault(FirstWhere => FirstWhere.EmergencyCashNo == item.EmergencyCashNo && FirstWhere.MediaTypeNo == item.MediaTypeNo) == default)
+                    if (row.EmergencyCashMediaType.FirstOrDefault(FirstWhere => FirstWhere.EmergencyCashNo == item.EmergencyCashNo && FirstWhere.MediaTypeValue == item.MediaTypeValue) == default)
                         db.Entry<EmergencyCashMediaType>(item).State = System.Data.Entity.EntityState.Deleted;
                 }
                 db.Entry<EmergencyCash>(row).State = System.Data.Entity.EntityState.Modified;

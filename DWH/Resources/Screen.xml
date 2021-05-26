@@ -36,13 +36,6 @@
     <Editable>1</Editable>
   </Screen>
   <Screen>
-    <ScreenName>Media Type</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>10</OrderNumber>
-    <ScreenURL>MediaType</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
     <ScreenName>Replenishment Type</ScreenName>
     <ScreenCategoryNo>1</ScreenCategoryNo>
     <OrderNumber>11</OrderNumber>

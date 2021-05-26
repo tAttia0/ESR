@@ -332,7 +332,7 @@ namespace ESR.BOL
         public FilteredFields filteredFields { get; set; }
         public bool IsEditable { get; set; }
         public int NoOfReplenishedATMs { get; set; }
-        public int NoOfBankATMs { get; set; }
+        public int NoOfBranchATMs { get; set; }
         public List<dynamic> PivotTable { get; set; }
     }
 }

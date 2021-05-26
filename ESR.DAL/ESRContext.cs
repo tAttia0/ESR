@@ -67,7 +67,6 @@ namespace ESR.DAL
         public virtual DbSet<BulkCash> BulkCash_DAL { get; set; }
         public virtual DbSet<BulkCashMediaType> BulkCashMediaType_DAL { get; set; }
         public virtual DbSet<CIT> CIT_DAL { get; set; }
-        public virtual DbSet<MediaType> MediaType_DAL { get; set; }
         public virtual DbSet<ReplenishmentControl> ReplenishmentControl_DAL { get; set; }
         public virtual DbSet<Replenishment> Replenishment_DAL { get; set; }
         public virtual DbSet<ReplenishmentCassette> ReplenishmentCassette_DAL { get; set; }

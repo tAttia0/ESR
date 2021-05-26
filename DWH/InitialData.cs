@@ -43,14 +43,6 @@ namespace ESR.DWH
             return (List<CIT>)serializer.Deserialize(reader);
         }
 
-        public static IEnumerable<MediaType> MediaTypeData()
-        {
-            XmlSerializer serializer = new XmlSerializer(typeof(List<MediaType>), new XmlRootAttribute("dataroot"));
-            TextReader textReader = new StringReader(InitialDataResource.MediaType);
-            XmlTextReader reader = new XmlTextReader(textReader);
-            return (List<MediaType>)serializer.Deserialize(reader);
-        }
-
         public static IEnumerable<ReplenishmentType> ReplenishmentTypeData()
         {
             XmlSerializer serializer = new XmlSerializer(typeof(List<ReplenishmentType>), new XmlRootAttribute("dataroot"));

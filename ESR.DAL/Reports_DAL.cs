@@ -22,13 +22,11 @@ namespace ESR.DAL
             List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
                 .Include(nameof(ATM))
                 .Include(nameof(ATM) + "." + nameof(Bank))
-                //.Include(nameof(CIT))
                 .Include(nameof(ReplenishmentType))
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
                 .Include(nameof(ReplenishmentCassette))
-                .Include(nameof(ReplenishmentCassette) + "." + nameof(MediaType))
                 //.Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
                 //.Where(WhereRow => WhereRow.ReplenishmentControl.BranchID == filteredFields.BranchID)
                 //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
@@ -53,7 +51,7 @@ namespace ESR.DAL
             CheckfilteredFields(filteredFields);
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.AdjustmentDate != null)
+                //.Where(WhereRow => WhereRow.AdjustmentDate != null)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
                 {
                     ParentRow.ATM.BankID,
@@ -674,7 +672,6 @@ namespace ESR.DAL
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
                 .Include(nameof(ReplenishmentCassette))
-                .Include(nameof(ReplenishmentCassette) + "." + nameof(MediaType))
                 .ToList()
                 .Where(WhereRow => WhereRow.SettlementDate != null)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
@@ -703,7 +700,6 @@ namespace ESR.DAL
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
                 //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
-                .Include(nameof(BulkCashMediaType) + "." + nameof(MediaType))
                 .ToList()
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
                 {
@@ -724,7 +720,6 @@ namespace ESR.DAL
             var EmergencyCashRows = db.EmergencyCash_DAL
                 .Include(nameof(Bank))
                 .Include(nameof(EmergencyCashMediaType))
-                .Include(nameof(EmergencyCashMediaType) + "." + nameof(MediaType))
                 .ToList()
                 .SelectMany(ParentRow => ParentRow.EmergencyCashMediaType, (ParentRow, ChiledRow) => new
                 {
@@ -736,7 +731,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.Branch.BranchName,
                     ParentRow.EmergencyCashDate,
 
-                    ChiledRow.MediaTypeCodeCurrency,
+                    MediaTypeCodeCurrency = "USD",
                     ChiledRow.MediaValue,
                 });
 

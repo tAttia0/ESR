@@ -75,9 +75,6 @@
     <None Include="Resources\CIT.xml" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\MediaType.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\ReplenishmentType.xml" />
   </ItemGroup>
   <ItemGroup>

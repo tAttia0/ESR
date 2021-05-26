@@ -12,7 +12,6 @@ namespace ESR.WebAPI
         public const string EmergencyCash = "EmergencyCash";
         public const string StageCash = "StageCash";
         public const string CIT = "CIT";
-        public const string MediaType = "MediaType";
         public const string Replenishment = "Replenishment";
         public const string ReplenishmentControl = "ReplenishmentControl";
         public const string ReplenishmentType = "ReplenishmentType";
@@ -35,7 +34,6 @@ namespace ESR.WebAPI
             EmergencyCash,
             StageCash,
             CIT,
-            MediaType,
             Replenishment,
             ReplenishmentControl,
             ReplenishmentType,

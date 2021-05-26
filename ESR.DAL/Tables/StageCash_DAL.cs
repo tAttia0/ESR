@@ -29,7 +29,6 @@ namespace ESR.DAL.Tables
             var tempRowID = int.Parse(rowID.ToString());
             return db.StageCash_DAL
                 .Include(nameof(StageCashMediaType))
-                .Include(nameof(StageCashMediaType) + "." + nameof(MediaType))
                 .Where(x => branches.Any(y => y == x.BranchID))
                 .FirstOrDefault(x => x.StageCashNo == tempRowID);
         }
@@ -45,9 +44,6 @@ namespace ESR.DAL.Tables
         {
             if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauzrized");
 
-            foreach (var item in row.StageCashMediaType)
-                item.MediaType = null;
-
             db.StageCash_DAL.Add(row);
             Save();
         }
@@ -59,16 +55,13 @@ namespace ESR.DAL.Tables
             var Transaction = db.Database.BeginTransaction();
             try
             {
-                foreach (var item in row.StageCashMediaType)
-                    item.MediaType = null;
-
                 row.Bank = null;
                 row.Branch = null;
 
 
                 foreach (var item in row.StageCashMediaType)
                 {
-                    var StageCashMediaType = db.Set<StageCashMediaType>().Find(item.StageCashNo, item.MediaTypeNo);
+                    var StageCashMediaType = db.Set<StageCashMediaType>().Find(item.StageCashNo, item.MediaTypeValue);
                     if (StageCashMediaType is null)
                         db.Entry<StageCashMediaType>(item).State = System.Data.Entity.EntityState.Added;
                     else
@@ -81,7 +74,7 @@ namespace ESR.DAL.Tables
                 var StageCashMediaTypes = db.Set<StageCashMediaType>().Where(WhereRow => WhereRow.StageCashNo == row.StageCashNo);
                 foreach (var item in StageCashMediaTypes)
                 {
-                    if (row.StageCashMediaType.FirstOrDefault(FirstWhere => FirstWhere.StageCashNo == item.StageCashNo && FirstWhere.MediaTypeNo == item.MediaTypeNo) == default)
+                    if (row.StageCashMediaType.FirstOrDefault(FirstWhere => FirstWhere.StageCashNo == item.StageCashNo && FirstWhere.MediaTypeValue == item.MediaTypeValue) == default)
                         db.Entry<StageCashMediaType>(item).State = System.Data.Entity.EntityState.Deleted;
                 }
                 db.Entry<StageCash>(row).State = System.Data.Entity.EntityState.Modified;
