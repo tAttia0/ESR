@@ -38,6 +38,10 @@ namespace ESR.BOL.Tables
         //plus value= false or null, minus value = true
         public bool? TransferCode { get; set; }
 
+        [Display(Name = "Transfer Category")]
+        [ForeignKey(nameof(TransferCategory))]
+        public byte TransferCategoryNo { get; set; }
+
         [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Source/Destination")]
         public string SourceDestination { get; set; }
@@ -55,6 +59,14 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(BranchID))]
         public virtual Branch Branch { get; set; }
+
+        [ForeignKey(nameof(TransferCategoryNo))]
+        public virtual TransferCategory TransferCategory { get; set; }
+
+        [NotMapped]
+        [Display(Name = "Transfer Category Description")]
+        public string TransferCategoryDescription => TransferCategory == null ? null : TransferCategory.Description;
+
     }
 
 

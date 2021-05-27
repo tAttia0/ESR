@@ -25,10 +25,6 @@ namespace ESR.BOL.Tables
         [Display(Name = "Value")]
         public decimal MediaValue { get; set; }
 
-        [Display(Name = "Transfer Category")]
-        [ForeignKey(nameof(TransferCategory))]
-        public byte TransferCategoryNo { get; set; }
-
         [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         public string Comments { get; set; }
 
@@ -36,11 +32,6 @@ namespace ESR.BOL.Tables
         [NotMapped]
         [Display(Name = "Requested Note Amount")]
         public decimal ValueNoteAmount => MediaTypeValue == 0 ? 0 : MediaValue / MediaTypeValue;
-
-
-        [NotMapped]
-        [Display(Name = "Transfer Category Description")]
-        public string TransferCategoryDescription => TransferCategory == null ? null : TransferCategory.Description;
 
         [NotMapped]
         [Display(Name = "Transfer Code")]
@@ -64,7 +55,5 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(BulkCashNo))]
         public virtual BulkCash BulkCash { get; set; }
 
-        [ForeignKey(nameof(TransferCategoryNo))]
-        public virtual TransferCategory TransferCategory { get; set; }
     }
 }

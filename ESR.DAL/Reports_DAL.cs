@@ -201,10 +201,9 @@ namespace ESR.DAL
             var ViewBulkCashRows = db.BulkCash_DAL
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
+                .Include(nameof(TransferCategory))
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
-                .Include(nameof(BulkCashMediaType) + "." + nameof(BulkCashMediaType.TransferCategory))
                 .ToList()
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
                 {
@@ -224,7 +223,7 @@ namespace ESR.DAL
                     MediaTypeCodeCurrency = "USD",
                     ChiledRow.CashIn,
                     ChiledRow.CashOut,
-                    ChiledRow.TransferCategoryDescription
+                    ParentRow.TransferCategoryDescription
 
                 });
 
