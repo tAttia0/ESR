@@ -315,7 +315,7 @@ namespace ESR.BOL
 
         [Column(TypeName = "date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? Date { get; set; }
+        public DateTime? VaultRecapDate { get; set; }
 
         [Column(TypeName = "date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]

@@ -35,12 +35,6 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(ATM))]        
         public string ATMID { get; set; }
 
-        //[Required]
-        //[StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        //[Display(Name = "CIT")]
-        //[ForeignKey(nameof(CIT))]
-        //public string CITID { get; set; }
-
         [Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Required]
         [Display(Name = "Replenishment Type")]

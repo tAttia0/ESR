@@ -57,7 +57,7 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Actual Value")]
-        public decimal ActualValue
+        public decimal ActualReplenishedValue
         {
             get
             {

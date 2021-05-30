@@ -97,6 +97,8 @@
     <Compile Include="Tables\StageCash.cs" />
     <Compile Include="Tables\StageCashMediaType.cs" />
     <Compile Include="Tables\TransferCategory.cs" />
+    <Compile Include="Tables\VaultRecapSummary.cs" />
+    <Compile Include="Tables\VaultRecapSummaryValues.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.editorconfig">

@@ -13,7 +13,7 @@ namespace ESR.DAL
             if (filteredFields == null) throw new ArgumentException("Please select filtered Fields");
             if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
             if (filteredFields.BranchID == null || filteredFields.BranchID.Trim() == "") throw new ArgumentException("Please select filtered Branch");
-            if (filteredFields.Date == null && filteredFields.FromDate == null) throw new ArgumentException("Please select Date");
+            if (filteredFields.VaultRecapDate == null && filteredFields.FromDate == null) throw new ArgumentException("Please select Date");
 
         }
 
@@ -32,7 +32,7 @@ namespace ESR.DAL
                 //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
                 .ToList();
             //DbFunctions.TruncateTime()
-            if (filteredFields.Date == null)
+            if (filteredFields.VaultRecapDate == null)
             {
                 if (filteredFields.FromDate != null)
                     ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate >= filteredFields.FromDate).ToList();
@@ -41,7 +41,7 @@ namespace ESR.DAL
                     ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate <= filteredFields.ToDate).ToList();
             }
             else
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate == filteredFields.Date).ToList();
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate == filteredFields.VaultRecapDate).ToList();
 
             return ReplenishmentRows;
         }
@@ -50,61 +50,64 @@ namespace ESR.DAL
         {
             CheckfilteredFields(filteredFields);
 
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                //.Where(WhereRow => WhereRow.AdjustmentDate != null)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
+            List<AdjustmentsReportTable> AdjustmentsReportRows = GetReplenishmentRows(filteredFields)
+                .Where(WhereRow => WhereRow.AdjustmentDate != null)
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new AdjustmentsReportTable
                 {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
+                    BankID = ParentRow.ATM.BankID,
+                    BankName = ParentRow.ATM.Bank.BankName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
                     //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ReplenishmentDate = ParentRow.ScheduledDate,
-                    ParentRow.AdjustmentDate,
-                    ParentRow.ATMID,
-                    Comments = ChiledRow.AdjustmentComments,
+                    AdjustmentDate = ParentRow.AdjustmentDate,
+                    ATMID = ParentRow.ATMID,
                     MediaTypeCodeCurrency = "USD",
+                    Comments = ChiledRow.AdjustmentComments,
                     ReplenishmentValueAdjustment = ChiledRow.AdjustmentReplenishedValue,
                     ReplenishmentResidualAdjustment = ChiledRow.AdjustmentResidualValue
 
-                });
+                })
+                .OrderBy(x => x.ReplenishmentDate)
+                .OrderBy(x => x.ATMID)
+                .ToList();
 
 
             //To be Continue
             //List<AdjustmentsReportTable> AdjustmentsReportRows = SetReportRows<AdjustmentsReportTable>(ViewReplenishmentRows) ;
 
-            List<AdjustmentsReportTable> AdjustmentsReportRows = new List<AdjustmentsReportTable>();
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
+            //List<AdjustmentsReportTable> AdjustmentsReportRows = new List<AdjustmentsReportTable>();
+            //if (ReplenishmentRows.Count() > 0)
+            //{
+            //    foreach (var item in ReplenishmentRows)
+            //    {
 
-                    AdjustmentsReportRows.Add(new AdjustmentsReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+            //        AdjustmentsReportRows.Add(new AdjustmentsReportTable
+            //        {
+            //            BankID = item.BankID,
+            //            BankName = item.BankName,
+            //            BranchID = item.BranchID,
+            //            BranchCity = item.BranchCity,
+            //            CITID = item.CITID,
+            //            CITName = item.CITName,
+            //            FromDate = filteredFields?.FromDate,
+            //            ToDate = filteredFields?.ToDate,
+            //            Date = filteredFields?.Date,
 
-                        ReplenishmentDate = item.ReplenishmentDate.Date,
-                        AdjustmentDate = item.AdjustmentDate,
-                        ATMID = item.ATMID,
-                        Comments = item.Comments,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        ReplenishmentValueAdjustment = item.ReplenishmentValueAdjustment,
-                        ReplenishmentResidualAdjustment = item.ReplenishmentResidualAdjustment,
-                    });
-                }
+            //            ReplenishmentDate = item.ReplenishmentDate.Date,
+            //            AdjustmentDate = item.AdjustmentDate,
+            //            ATMID = item.ATMID,
+            //            Comments = item.Comments,
+            //            MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
+            //            ReplenishmentValueAdjustment = item.ReplenishmentValueAdjustment,
+            //            ReplenishmentResidualAdjustment = item.ReplenishmentResidualAdjustment,
+            //        });
+            //    }
 
-            }
+            //}
             return AdjustmentsReportRows;
         }
 
@@ -180,7 +183,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         ReplenishmentDate = item.ReplenishmentDate.Date,
                         ATMID = item.ATMID,
@@ -238,7 +241,7 @@ namespace ESR.DAL
                 if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
                     ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
 
-                if (filteredFields.Date == null)
+                if (filteredFields.VaultRecapDate == null)
                 {
                     if (filteredFields.FromDate != null)
                         ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate >= filteredFields.FromDate);
@@ -247,7 +250,7 @@ namespace ESR.DAL
                         ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate <= filteredFields.ToDate);
                 }
                 else
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate == filteredFields.Date);
+                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate == filteredFields.VaultRecapDate);
 
             }
 
@@ -268,7 +271,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         RecapDate = item.RecapDate.Date,
                         CurrencySourceOrDestination = item.SourceDestination,
@@ -330,7 +333,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.ScheduledDate,
                         ActualDate = item.ActualDate,
@@ -389,7 +392,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.ScheduledDate,
                         ATMID = item.ATMID,
@@ -443,7 +446,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.ScheduledDate,
                         ATMID = item.ATMID,
@@ -479,7 +482,7 @@ namespace ESR.DAL
                     ParentRow.AdjustmentDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     ReplenishmentType = ParentRow.ReplenishmentType.Description,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
                     ParentRow.BeginBalanceValue,
@@ -570,7 +573,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
@@ -636,7 +639,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.Date,
+                        Date = filteredFields?.VaultRecapDate,
 
                         SettlementDate = item.SettlementDate,
                         VRDate = item.ReplenishedDate,
@@ -665,14 +668,13 @@ namespace ESR.DAL
             var ReplenishmentRows = db.Replenishment_DAL
                 .Include(nameof(ATM))
                 .Include(nameof(ATM) + "." + nameof(Bank))
-                .Include(nameof(CIT))
                 .Include(nameof(ReplenishmentType))
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
                 .Include(nameof(ReplenishmentCassette))
                 .ToList()
-                .Where(WhereRow => WhereRow.SettlementDate != null)
+                //.Where(WhereRow => WhereRow.ReplenishedDate != null)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
                 {
                     ParentRow.ATM.BankID,
@@ -684,7 +686,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     Date = ParentRow.SettlementDate,
 
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
                     AdjustmentValuePlus = ChiledRow.AdjustmentReplenishedValue,
                     AdjustmentValueMinus = ChiledRow.AdjustmentResidualValue,
@@ -697,7 +699,6 @@ namespace ESR.DAL
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                //.Include(nameof(Branch) + "." + nameof(Branch.CountyCity))
                 .Include(nameof(BulkCashMediaType))
                 .ToList()
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
@@ -710,7 +711,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.Branch.BranchName,
                     ParentRow.BulkCashDate,
 
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     ChiledRow.CashIn,
                     ChiledRow.CashOut
 
@@ -730,7 +731,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.Branch.BranchName,
                     ParentRow.EmergencyCashDate,
 
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     ChiledRow.MediaValue,
                 });
 
@@ -760,7 +761,8 @@ namespace ESR.DAL
 
 
             var ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashTable
-                .Join(EmergencyCashRows,
+                .DefaultIfEmpty()
+                .Join(EmergencyCashRows.DefaultIfEmpty(),
                     LeftTable => LeftTable.MediaTypeCodeCurrency,
                     RightTable => RightTable.MediaTypeCodeCurrency, (LeftTable, RightTable) => new
                     {
@@ -796,16 +798,16 @@ namespace ESR.DAL
                 if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
                     ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
 
-                if (filteredFields.Date == null)
-                {
-                    if (filteredFields.FromDate != null)
-                        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date >= filteredFields.FromDate);
+                //if (filteredFields.VaultRecapDate == null)
+                //{
+                //    if (filteredFields.FromDate != null)
+                //        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date >= filteredFields.FromDate);
 
-                    if (filteredFields.ToDate != null)
-                        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date <= filteredFields.ToDate);
-                }
-                else
-                    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date == filteredFields.Date);
+                //    if (filteredFields.ToDate != null)
+                //        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date <= filteredFields.ToDate);
+                //}
+                //else
+                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date == filteredFields.VaultRecapDate);
 
             }
 
@@ -862,7 +864,7 @@ namespace ESR.DAL
                             CITName = item.CITName,
                             FromDate = filteredFields?.FromDate,
                             ToDate = filteredFields?.ToDate,
-                            Date = filteredFields?.Date,
+                            Date = filteredFields?.VaultRecapDate,
 
                             MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
                             BeginBalanceValue = item.BeginBalanceValue,
