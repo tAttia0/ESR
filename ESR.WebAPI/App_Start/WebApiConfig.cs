@@ -34,8 +34,6 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.Bank);
             SingleIDControllerName.Add(ControllerName.Branch);
             SingleIDControllerName.Add(ControllerName.BulkCash);
-            SingleIDControllerName.Add(ControllerName.EmergencyCash);
-            SingleIDControllerName.Add(ControllerName.StageCash);
             SingleIDControllerName.Add(ControllerName.CIT);
             SingleIDControllerName.Add(ControllerName.Replenishment);
             SingleIDControllerName.Add(ControllerName.ReplenishmentControl);

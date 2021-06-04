@@ -717,23 +717,23 @@ namespace ESR.DAL
 
                 });
 
-            var EmergencyCashRows = db.EmergencyCash_DAL
-                .Include(nameof(Bank))
-                .Include(nameof(EmergencyCashMediaType))
-                .ToList()
-                .SelectMany(ParentRow => ParentRow.EmergencyCashMediaType, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.BankID,
-                    ParentRow.Bank.BankName,
-                    ParentRow.Branch.CIT.CITName,
-                    ParentRow.BranchID,
-                    ParentRow.Branch.CITID,
-                    BranchCity = ParentRow.Branch.BranchName,
-                    ParentRow.EmergencyCashDate,
+            //var EmergencyCashRows = db.EmergencyCash_DAL
+            //    .Include(nameof(Bank))
+            //    .Include(nameof(EmergencyCashMediaType))
+            //    .ToList()
+            //    .SelectMany(ParentRow => ParentRow.EmergencyCashMediaType, (ParentRow, ChiledRow) => new
+            //    {
+            //        ParentRow.BankID,
+            //        ParentRow.Bank.BankName,
+            //        ParentRow.Branch.CIT.CITName,
+            //        ParentRow.BranchID,
+            //        ParentRow.Branch.CITID,
+            //        BranchCity = ParentRow.Branch.BranchName,
+            //        ParentRow.EmergencyCashDate,
 
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
-                    ChiledRow.MediaValue,
-                });
+            //        MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+            //        ChiledRow.MediaValue,
+            //    });
 
             var ReplenishmentBulkCashTable = ReplenishmentRows
                 .Join(BulkCashRows,
@@ -760,43 +760,43 @@ namespace ESR.DAL
                     });
 
 
-            var ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashTable
-                .DefaultIfEmpty()
-                .Join(EmergencyCashRows.DefaultIfEmpty(),
-                    LeftTable => LeftTable.MediaTypeCodeCurrency,
-                    RightTable => RightTable.MediaTypeCodeCurrency, (LeftTable, RightTable) => new
-                    {
-                        LeftTable.BankID,
-                        LeftTable.BankName,
-                        LeftTable.CITName,
-                        LeftTable.BranchID,
-                        LeftTable.CITID,
-                        LeftTable.BranchCity,
-                        LeftTable.Date,
+            //var ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashTable
+            //    .DefaultIfEmpty()
+            //    .Join(EmergencyCashRows.DefaultIfEmpty(),
+            //        LeftTable => LeftTable.MediaTypeCodeCurrency,
+            //        RightTable => RightTable.MediaTypeCodeCurrency, (LeftTable, RightTable) => new
+            //        {
+            //            LeftTable.BankID,
+            //            LeftTable.BankName,
+            //            LeftTable.CITName,
+            //            LeftTable.BranchID,
+            //            LeftTable.CITID,
+            //            LeftTable.BranchCity,
+            //            LeftTable.Date,
 
-                        LeftTable.MediaTypeCodeCurrency,
-                        LeftTable.BeginBalanceValue,
-                        LeftTable.CashIn,
-                        LeftTable.CashOut,
-                        LeftTable.AdjustmentValueMinus,
-                        LeftTable.AdjustmentValuePlus,
-                        LeftTable.ResidualValue,
-                        LeftTable.ReplenishmentValue,
-                        LeftTable.EndingBalanceValue,
-                        RightTable.MediaValue,
-                    });
+            //            LeftTable.MediaTypeCodeCurrency,
+            //            LeftTable.BeginBalanceValue,
+            //            LeftTable.CashIn,
+            //            LeftTable.CashOut,
+            //            LeftTable.AdjustmentValueMinus,
+            //            LeftTable.AdjustmentValuePlus,
+            //            LeftTable.ResidualValue,
+            //            LeftTable.ReplenishmentValue,
+            //            LeftTable.EndingBalanceValue,
+            //            RightTable.MediaValue,
+            //        });
 
 
             if (filteredFields != null)
             {
-                if (filteredFields.BankID != null && filteredFields.BankID.Trim() != "")
-                    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BankID == filteredFields.BankID);
+                //if (filteredFields.BankID != null && filteredFields.BankID.Trim() != "")
+                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BankID == filteredFields.BankID);
 
-                if (filteredFields.BranchID != null && filteredFields.BranchID.Trim() != "")
-                    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BranchID == filteredFields.BranchID);
+                //if (filteredFields.BranchID != null && filteredFields.BranchID.Trim() != "")
+                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BranchID == filteredFields.BranchID);
 
-                if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
-                    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
+                //if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
+                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
 
                 //if (filteredFields.VaultRecapDate == null)
                 //{
@@ -811,73 +811,73 @@ namespace ESR.DAL
 
             }
 
-            var FinalTble = ReplenishmentBulkCashEmergencyCashTable
-                .GroupBy(GroupRow => new
-                {
-                    GroupRow.BankID,
-                    GroupRow.BankName,
-                    GroupRow.BranchID,
-                    GroupRow.CITID,
-                    GroupRow.CITName,
-                    GroupRow.BranchCity,
-                    GroupRow.MediaTypeCodeCurrency
+            //var FinalTble = ReplenishmentBulkCashEmergencyCashTable
+            //    .GroupBy(GroupRow => new
+            //    {
+            //        GroupRow.BankID,
+            //        GroupRow.BankName,
+            //        GroupRow.BranchID,
+            //        GroupRow.CITID,
+            //        GroupRow.CITName,
+            //        GroupRow.BranchCity,
+            //        GroupRow.MediaTypeCodeCurrency
 
-                })
-                .Select(SelectRow => new
-                {
+            //    })
+            //    .Select(SelectRow => new
+            //    {
 
-                    SelectRow.Key.BankID,
-                    SelectRow.Key.BankName,
-                    SelectRow.Key.BranchID,
-                    SelectRow.Key.CITID,
-                    SelectRow.Key.CITName,
-                    SelectRow.Key.BranchCity,
+            //        SelectRow.Key.BankID,
+            //        SelectRow.Key.BankName,
+            //        SelectRow.Key.BranchID,
+            //        SelectRow.Key.CITID,
+            //        SelectRow.Key.CITName,
+            //        SelectRow.Key.BranchCity,
 
-                    SelectRow.Key.MediaTypeCodeCurrency,
-                    BeginBalanceValue = SelectRow.Sum(SumRow => SumRow.BeginBalanceValue),
-                    CashIn = SelectRow.Sum(SumRow => SumRow.CashIn),
-                    CashOut = SelectRow.Sum(SumRow => SumRow.CashOut),
-                    AdjustmentValueMinus = SelectRow.Sum(SumRow => SumRow.AdjustmentValueMinus),
-                    AdjustmentValuePlus = SelectRow.Sum(SumRow => SumRow.AdjustmentValuePlus),
-                    ResidualValue = SelectRow.Sum(SumRow => SumRow.ResidualValue),
-                    ReplenishmentValue = SelectRow.Sum(SumRow => SumRow.ReplenishmentValue),
-                    EndingBalanceValue = SelectRow.Sum(SumRow => SumRow.EndingBalanceValue),
-                    EmergencyCashValue = SelectRow.Sum(SumRow => SumRow.MediaValue)
-                });
+            //        SelectRow.Key.MediaTypeCodeCurrency,
+            //        BeginBalanceValue = SelectRow.Sum(SumRow => SumRow.BeginBalanceValue),
+            //        CashIn = SelectRow.Sum(SumRow => SumRow.CashIn),
+            //        CashOut = SelectRow.Sum(SumRow => SumRow.CashOut),
+            //        AdjustmentValueMinus = SelectRow.Sum(SumRow => SumRow.AdjustmentValueMinus),
+            //        AdjustmentValuePlus = SelectRow.Sum(SumRow => SumRow.AdjustmentValuePlus),
+            //        ResidualValue = SelectRow.Sum(SumRow => SumRow.ResidualValue),
+            //        ReplenishmentValue = SelectRow.Sum(SumRow => SumRow.ReplenishmentValue),
+            //        EndingBalanceValue = SelectRow.Sum(SumRow => SumRow.EndingBalanceValue),
+            //        EmergencyCashValue = SelectRow.Sum(SumRow => SumRow.MediaValue)
+            //    });
 
             List<VaultRecapReportTable> VaultRecapReportRows = new List<VaultRecapReportTable>();
 
-            if (FinalTble.Count() > 0)
+            //if (FinalTble.Count() > 0)
             {
-                if (ReplenishmentBulkCashEmergencyCashTable.Count() > 0)
+                //if (ReplenishmentBulkCashEmergencyCashTable.Count() > 0)
                 {
-                    foreach (var item in FinalTble)
-                    {
+                    //foreach (var item in FinalTble)
+                    //{
 
-                        VaultRecapReportRows.Add(new VaultRecapReportTable
-                        {
-                            BankID = item.BankID,
-                            BankName = item.BankName,
-                            BranchID = item.BranchID,
-                            BranchCity = item.BranchCity,
-                            CITID = item.CITID,
-                            CITName = item.CITName,
-                            FromDate = filteredFields?.FromDate,
-                            ToDate = filteredFields?.ToDate,
-                            Date = filteredFields?.VaultRecapDate,
+                    //    VaultRecapReportRows.Add(new VaultRecapReportTable
+                    //    {
+                    //        BankID = item.BankID,
+                    //        BankName = item.BankName,
+                    //        BranchID = item.BranchID,
+                    //        BranchCity = item.BranchCity,
+                    //        CITID = item.CITID,
+                    //        CITName = item.CITName,
+                    //        FromDate = filteredFields?.FromDate,
+                    //        ToDate = filteredFields?.ToDate,
+                    //        Date = filteredFields?.VaultRecapDate,
 
-                            MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                            BeginBalanceValue = item.BeginBalanceValue,
-                            CashIn = item.CashIn,
-                            CashOut = item.CashOut,
-                            AdjustmentValueMinus = item.AdjustmentValueMinus,
-                            AdjustmentValuePlus = item.AdjustmentValuePlus,
-                            ResidualValue = item.ResidualValue,
-                            ReplenishmentValue = item.ReplenishmentValue,
-                            EndingBalanceValue = item.EndingBalanceValue,
-                            EmergencyCashValue = item.EmergencyCashValue,
-                        });
-                    }
+                    //        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
+                    //        BeginBalanceValue = item.BeginBalanceValue,
+                    //        CashIn = item.CashIn,
+                    //        CashOut = item.CashOut,
+                    //        AdjustmentValueMinus = item.AdjustmentValueMinus,
+                    //        AdjustmentValuePlus = item.AdjustmentValuePlus,
+                    //        ResidualValue = item.ResidualValue,
+                    //        ReplenishmentValue = item.ReplenishmentValue,
+                    //        EndingBalanceValue = item.EndingBalanceValue,
+                    //        EmergencyCashValue = item.EmergencyCashValue,
+                    //    });
+                    //}
 
                 }
             }

@@ -51,6 +51,11 @@ namespace ESR.BOL.Tables
 
         public bool? WNC { get; set; }
 
+        [Column(TypeName = "date")]
+        [Display(Name = "Closed Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? ClosedDate { get; set; }
+
         [ForeignKey(nameof(BulkCashNo))]
         public virtual ICollection<BulkCashMediaType> BulkCashMediaType { get; set; }
 

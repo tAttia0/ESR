@@ -87,15 +87,11 @@
     <Compile Include="Tables\BulkCash.cs" />
     <Compile Include="Tables\BulkCashMediaType.cs" />
     <Compile Include="Tables\CIT.cs" />
-    <Compile Include="Tables\EmergencyCash.cs" />
-    <Compile Include="Tables\EmergencyCashMediaType.cs" />
     <Compile Include="Tables\Replenishment.cs" />
     <Compile Include="Tables\ATMscheduledCassette.cs" />
     <Compile Include="Tables\ReplenishmentCassette.cs" />
     <Compile Include="Tables\ReplenishmentControl.cs" />
     <Compile Include="Tables\ReplenishmentType.cs" />
-    <Compile Include="Tables\StageCash.cs" />
-    <Compile Include="Tables\StageCashMediaType.cs" />
     <Compile Include="Tables\TransferCategory.cs" />
     <Compile Include="Tables\VaultRecapSummary.cs" />
     <Compile Include="Tables\VaultRecapSummaryValues.cs" />

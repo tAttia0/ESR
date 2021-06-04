@@ -71,11 +71,9 @@ namespace ESR.DAL
         public virtual DbSet<Replenishment> Replenishment_DAL { get; set; }
         public virtual DbSet<ReplenishmentCassette> ReplenishmentCassette_DAL { get; set; }
         public virtual DbSet<ReplenishmentType> ReplenishmentType_DAL { get; set; }
-        public virtual DbSet<EmergencyCash> EmergencyCash_DAL { get; set; }
-        public virtual DbSet<EmergencyCashMediaType> EmergencyCashMediaType_DAL { get; set; }
-        public virtual DbSet<StageCash> StageCash_DAL { get; set; }
-        public virtual DbSet<StageCashMediaType> StageCashMediaType_DAL { get; set; }
 
+        public virtual DbSet<VaultRecapSummary> VaultRecapSummary_DAL { get; set; }
+        public virtual DbSet<VaultRecapSummaryValues> VaultRecapSummaryValues_DAL { get; set; }
 
         public virtual DbSet<TransferCategory> TransferCategory_DAL { get; set; }
 

@@ -227,7 +227,6 @@
     <Compile Include="Controllers\BranchController.cs" />
     <Compile Include="Controllers\BulkCashController.cs" />
     <Compile Include="Controllers\CITController.cs" />
-    <Compile Include="Controllers\EmergencyCashController.cs" />
     <Compile Include="Controllers\G_Functions.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\PDFReportsController.cs" />
@@ -235,7 +234,6 @@
     <Compile Include="Controllers\ReplenishmentController.cs" />
     <Compile Include="Controllers\ReplenishmentTypeController.cs" />
     <Compile Include="Controllers\ReportsController.cs" />
-    <Compile Include="Controllers\StageCashController.cs" />
     <Compile Include="Controllers\TestController.cs" />
     <Compile Include="Controllers\TransferCategoryController.cs" />
     <Compile Include="Global.asax.cs">

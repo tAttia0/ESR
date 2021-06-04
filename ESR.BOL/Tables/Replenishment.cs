@@ -86,6 +86,11 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}", ConvertEmptyStringToNull = true)]
         public DateTime? UpdatedDate { get; set; }
 
+        [Column(TypeName = "date")]
+        [Display(Name = "Closed Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? ClosedDate { get; set; }
+
         [NotMapped]
         public bool Replenished => ReplenishedDate is null ? false : true;
 

@@ -184,13 +184,11 @@
     <Compile Include="Tables\Branch_DAL.cs" />
     <Compile Include="Tables\BulkCash_DAL.cs" />
     <Compile Include="Tables\CIT_DAL.cs" />
-    <Compile Include="Tables\EmergencyCash_DAL.cs" />
     <Compile Include="Tables\Home_DAL.cs" />
     <Compile Include="Tables\ReplenishmentControl_DAL.cs" />
     <Compile Include="Tables\ReplenishmentType_DAL.cs" />
     <Compile Include="Tables\RepositoryTable_DAL.cs" />
     <Compile Include="Tables\Replenishment_DAL.cs" />
-    <Compile Include="Tables\StageCash_DAL.cs" />
     <Compile Include="Tables\TransferCategory_DAL.cs" />
   </ItemGroup>
   <ItemGroup>

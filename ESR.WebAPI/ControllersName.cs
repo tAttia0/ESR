@@ -9,8 +9,6 @@ namespace ESR.WebAPI
         public const string ATM = "ATM";
         public const string Bank = "Bank";
         public const string BulkCash = "BulkCash";
-        public const string EmergencyCash = "EmergencyCash";
-        public const string StageCash = "StageCash";
         public const string CIT = "CIT";
         public const string Replenishment = "Replenishment";
         public const string ReplenishmentControl = "ReplenishmentControl";
@@ -31,8 +29,6 @@ namespace ESR.WebAPI
             ATM,
             Bank,
             BulkCash,
-            EmergencyCash,
-            StageCash,
             CIT,
             Replenishment,
             ReplenishmentControl,

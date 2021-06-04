@@ -71,20 +71,6 @@
     <Editable>1</Editable>
   </Screen>
   <Screen>
-    <ScreenName>Stage Cash</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>4</OrderNumber>
-    <ScreenURL>StageCash</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Emergency Cash</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>5</OrderNumber>
-    <ScreenURL>EmergencyCash</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
     <ScreenName>Vault Recap Summary</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>0</OrderNumber>

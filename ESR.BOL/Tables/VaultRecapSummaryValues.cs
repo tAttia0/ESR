@@ -1,0 +1,55 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace ESR.BOL.Tables
+{
+    [Table("VAULTRECAPSUMMARYVALUES")]
+    public partial class VaultRecapSummaryValues
+    {
+        [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Column(Order = 0)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public byte VaultRecapSummaryNo { get; set; }
+
+        [Key]
+        [Display(Name = "Media Type")]
+        [Column(Order = 1)]
+        public byte MediaTypeValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(+) Inbound Bulk Value")]
+        public decimal InboundBulkPlusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(+) Inbound Residual Value")]
+        public decimal InboundResidualPlusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(+) Cash Deposit Value")]
+        public decimal CashDepositPlusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(+) Adjustment Value")]
+        public decimal AdjustmentPlusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(-) Adjustment Value")]
+        public decimal AdjustmentMinusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(-) Outbound Replenishment Value")]
+        public decimal OutboundReplenishmentMinusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(-) Outbound Bulk Value")]
+        public decimal OutboundBulkMinusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(-) Emergency Cash Value")]
+        public decimal EmergencyCashMinusValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "(-) Stage Cash Value")]
+        public decimal StageCashMinusValue { get; set; }
+    }
+}
