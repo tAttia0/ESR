@@ -9,8 +9,8 @@ namespace ESR.BOL.Tables
     public partial class VaultRecapSummary
     {
         [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public byte VaultRecapSummaryNo { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public int VaultRecapSummaryNo { get; set; }
 
         [Required]
         [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
@@ -27,6 +27,12 @@ namespace ESR.BOL.Tables
         [Column(TypeName = "date")]
         [Display(Name = "Date")]
         public DateTime VaultRecapSummaryDate { get; set; }
+
+        [Display(Name = "Total number Of Replenished ATMs")]
+        public byte NoOfReplenishedATMs { get; set; }
+
+        [StringLength(250, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        public string Comments { get; set; }
 
         [Column(TypeName = "date")]
         [Display(Name = "Closed Date")]

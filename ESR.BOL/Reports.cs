@@ -331,8 +331,12 @@ namespace ESR.BOL
     {
         public FilteredFields filteredFields { get; set; }
         public bool IsEditable { get; set; }
-        public int NoOfReplenishedATMs { get; set; }
+        public byte NoOfReplenishedATMs { get; set; }
         public int NoOfBranchATMs { get; set; }
+        public DateTime? ClosedDate { get; set; }
+        public DateTime? PreviousDayClosedDate { get; set; }
+        public bool IsAdmin { get; set; }
+        public string Comments { get; set; }
         public List<dynamic> PivotTable { get; set; }
     }
 }

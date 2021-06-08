@@ -8,13 +8,17 @@ namespace ESR.BOL.Tables
     {
         [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Column(Order = 0)]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public byte VaultRecapSummaryNo { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public int VaultRecapSummaryNo { get; set; }
 
         [Key]
         [Display(Name = "Media Type")]
         [Column(Order = 1)]
         public byte MediaTypeValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "Beginning Bulk Cash Position")]
+        public decimal BeginningBulkCashPositionValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "(+) Inbound Bulk Value")]

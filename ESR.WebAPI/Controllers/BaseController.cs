@@ -26,6 +26,7 @@ namespace ESR.WebAPI.Controllers
                     .FirstOrDefault();
             }
         }
+        public bool IsAdminUser => UserManager.FindByNameAsync(Username).Result.AppAdmin;
 
         public List<string> CurrentUserBranchs
         {
