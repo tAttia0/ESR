@@ -10,7 +10,7 @@ namespace ESR.DAL.Tables
         {
             return db.Set<Replenishment>()
                 .AsEnumerable()
-                .Where(WhereRow => WhereRow.Replenished == false)
+                .Where(WhereRow => WhereRow.vaultRecapDate != null)
                 .GroupBy(GroupByRow =>  GroupByRow.ScheduledDate.ToString("yyyy-MMM"))
                 .Select(SelectRow => new CountOfReplenishment
                 {
@@ -27,7 +27,7 @@ namespace ESR.DAL.Tables
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
                 .AsEnumerable()
-                .Where(WhereRow => WhereRow.Replenished == false)
+                .Where(WhereRow => WhereRow.vaultRecapDate.HasValue == false)
                 .GroupBy(GroupByRow => GroupByRow.ReplenishmentControl.Branch.CIT.CITName)
                 .Select(SelectRow => new CountOfReplenishment
                 {
@@ -43,7 +43,7 @@ namespace ESR.DAL.Tables
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
                 .AsEnumerable()
-                .Where(WhereRow => WhereRow.Replenished == false)
+                .Where(WhereRow => WhereRow.vaultRecapDate.HasValue == false)
                 .GroupBy(GroupByRow => GroupByRow.ReplenishmentControl.Branch.BranchName)
                 .Select(SelectRow => new CountOfReplenishment
                 {

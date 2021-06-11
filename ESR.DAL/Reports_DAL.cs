@@ -51,7 +51,7 @@ namespace ESR.DAL
             CheckfilteredFields(filteredFields);
 
             List<AdjustmentsReportTable> AdjustmentsReportRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.AdjustmentDate != null)
+                .Where(WhereRow => WhereRow.vaultRecapAdjustmentDate != null)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new AdjustmentsReportTable
                 {
                     BankID = ParentRow.ATM.BankID,
@@ -63,7 +63,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ReplenishmentDate = ParentRow.ScheduledDate,
-                    AdjustmentDate = ParentRow.AdjustmentDate,
+                    AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
                     ATMID = ParentRow.ATMID,
                     MediaTypeCodeCurrency = "USD",
                     Comments = ChiledRow.AdjustmentComments,
@@ -427,8 +427,7 @@ namespace ESR.DAL
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     MediaTypeCodeCurrency = "USD",
-                    ChiledRow.RequestedValue,
-                    ParentRow.Replenished
+                    ChiledRow.RequestedValue
                 });
 
             List<ReplenishmentScheduledReportTable> ReplenishmentScheduledReportRows = new List<ReplenishmentScheduledReportTable>();
@@ -452,8 +451,7 @@ namespace ESR.DAL
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        RequestedValue = item.RequestedValue,
-                        Replenished = item.Replenished
+                        RequestedValue = item.RequestedValue
                     });
                     //ReplenishmentScheduledReportRows.TotalRequestedValue = ReplenishmentScheduledReportRows.ReplenishmentScheduledReportTable.Sum(SumRow => SumRow.RequestedValue);
                 }
@@ -479,7 +477,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.SettlementDate,
-                    ParentRow.AdjustmentDate,
+                    ParentRow.vaultRecapAdjustmentDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
@@ -507,7 +505,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
 
                         SettlementDate = item.SettlementDate,
-                        AdjustmentDate = item.AdjustmentDate,
+                        AdjustmentDate = item.vaultRecapAdjustmentDate,
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
@@ -609,7 +607,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ParentRow.SettlementDate,
-                    ReplenishedDate = ParentRow.ReplenishedDate.GetValueOrDefault().Date,
+                    ReplenishedDate = ParentRow.vaultRecapDate.GetValueOrDefault().Date,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     MediaTypeCodeCurrency = "USD",

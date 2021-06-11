@@ -64,18 +64,18 @@ namespace ESR.BOL.Tables
         public decimal? EndingBalanceValue { get; set; } = 0;
 
         [Column(TypeName = "date")]
-        [Display(Name = "Replenished Date")]
+        [Display(Name = "vault Recap Date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
-        public DateTime? ReplenishedDate { get; set; }
+        public DateTime? vaultRecapDate { get; set; }
 
         [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Comments")]
         public string Comments { get; set; }
 
         [Column(TypeName = "date")]
-        [Display(Name = "Adjustment Date")]
+        [Display(Name = "vault Recap Adjustment Date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
-        public DateTime? AdjustmentDate { get; set; }
+        public DateTime? vaultRecapAdjustmentDate { get; set; }
 
 
         [Display(Name = "CreatedDate")]
@@ -91,8 +91,8 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? ClosedDate { get; set; }
 
-        [NotMapped]
-        public bool Replenished => ReplenishedDate is null ? false : true;
+        //[NotMapped]
+        //public bool Replenished => vaultRecapDate is null ? false : true;
 
         [NotMapped]
         public int DifferentDays

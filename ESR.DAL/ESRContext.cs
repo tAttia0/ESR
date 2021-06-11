@@ -127,27 +127,27 @@ namespace ESR.DAL
                 .Where(WhereRow => WhereRow.Entity is Replenishment)
                 .FirstOrDefault();
 
-            if (ReplenishmentRows != default)
-            {
-                foreach (var item in ChangeTracker.Entries<Replenishment>().ToList())
-                {
-                    item.Entity.UpdatedDate = DateTime.Now;
-                    if (item.State == EntityState.Added)
-                        item.Entity.CreatedDate = DateTime.Now;
+            //if (ReplenishmentRows != default)
+            //{
+            //    foreach (var item in ChangeTracker.Entries<Replenishment>().ToList())
+            //    {
+            //        item.Entity.UpdatedDate = DateTime.Now;
+            //        if (item.State == EntityState.Added)
+            //            item.Entity.CreatedDate = DateTime.Now;
 
-                    if (item.State == EntityState.Modified)
-                    {
-                        item.Entity.CreatedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.CreatedDate));
-                        DateTime? ReplenishedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
-                        if (ReplenishedDate.HasValue)
-                        {
-                            item.Entity.ReplenishedDate = ReplenishedDate;
-                            item.Entity.AdjustmentDate = DateTime.Now;
-                        }
-                    }
+            //        if (item.State == EntityState.Modified)
+            //        {
+            //            item.Entity.CreatedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.CreatedDate));
+            //            DateTime? ReplenishedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
+            //            if (ReplenishedDate.HasValue)
+            //            {
+            //                item.Entity.ReplenishedDate = ReplenishedDate;
+            //                item.Entity.AdjustmentDate = DateTime.Now;
+            //            }
+            //        }
 
-                }
-            }
+            //    }
+            //}
 
             //var modifiedEntries = ChangeTracker.Entries()
             //    .Where(WhereRow => WhereRow.State == EntityState.Modified)
@@ -169,59 +169,59 @@ namespace ESR.DAL
 
             if (entityEntry.Entity is Replenishment && entityEntry.State != EntityState.Added)
             {
-                DateTime? ReplenishedDate = entityEntry.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
+                //DateTime? ReplenishedDate = entityEntry.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
 
-                if (ReplenishedDate.HasValue)
-                {
-                    bool canUpdate = true;
-                    if (entityEntry.State == EntityState.Deleted) canUpdate = false;
+                //if (ReplenishedDate.HasValue)
+                //{
+                //    bool canUpdate = true;
+                //    if (entityEntry.State == EntityState.Deleted) canUpdate = false;
 
-                    if (entityEntry.State == EntityState.Modified)
-                    {
-                        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ControlID))
-                            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.ControlID)))
-                            canUpdate = false;
+                //    if (entityEntry.State == EntityState.Modified)
+                //    {
+                //        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ControlID))
+                //            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.ControlID)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ATMID))
-                            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.ATMID)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ATMID))
+                //            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.ATMID)))
+                //            canUpdate = false;
 
-                        //if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.CITID))
-                        //    != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.CITID)))
-                        //    canUpdate = false;
+                //        //if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.CITID))
+                //        //    != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.CITID)))
+                //        //    canUpdate = false;
 
-                        //if (entityEntry.CurrentValues.GetValue<byte>(nameof(Replenishment.CITTeamNo))
-                        //    != entityEntry.GetDatabaseValues().GetValue<byte>(nameof(Replenishment.CITTeamNo)))
-                        //    canUpdate = false;
+                //        //if (entityEntry.CurrentValues.GetValue<byte>(nameof(Replenishment.CITTeamNo))
+                //        //    != entityEntry.GetDatabaseValues().GetValue<byte>(nameof(Replenishment.CITTeamNo)))
+                //        //    canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<byte>(nameof(Replenishment.ReplenishmentTypeNo))
-                            != entityEntry.GetDatabaseValues().GetValue<byte>(nameof(Replenishment.ReplenishmentTypeNo)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<byte>(nameof(Replenishment.ReplenishmentTypeNo))
+                //            != entityEntry.GetDatabaseValues().GetValue<byte>(nameof(Replenishment.ReplenishmentTypeNo)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<DateTime>(nameof(Replenishment.ScheduledDate))
-                            != entityEntry.GetDatabaseValues().GetValue<DateTime>(nameof(Replenishment.ScheduledDate)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<DateTime>(nameof(Replenishment.ScheduledDate))
+                //            != entityEntry.GetDatabaseValues().GetValue<DateTime>(nameof(Replenishment.ScheduledDate)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<DateTime?>(nameof(Replenishment.SettlementDate))
-                            != entityEntry.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.SettlementDate)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<DateTime?>(nameof(Replenishment.SettlementDate))
+                //            != entityEntry.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.SettlementDate)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<decimal?>(nameof(Replenishment.BeginBalanceValue))
-                            != entityEntry.GetDatabaseValues().GetValue<decimal?>(nameof(Replenishment.BeginBalanceValue)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<decimal?>(nameof(Replenishment.BeginBalanceValue))
+                //            != entityEntry.GetDatabaseValues().GetValue<decimal?>(nameof(Replenishment.BeginBalanceValue)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<decimal?>(nameof(Replenishment.DispenseValue))
-                            != entityEntry.GetDatabaseValues().GetValue<decimal?>(nameof(Replenishment.DispenseValue)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<decimal?>(nameof(Replenishment.DispenseValue))
+                //            != entityEntry.GetDatabaseValues().GetValue<decimal?>(nameof(Replenishment.DispenseValue)))
+                //            canUpdate = false;
 
-                        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.Comments))
-                            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.Comments)))
-                            canUpdate = false;
+                //        if (entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.Comments))
+                //            != entityEntry.GetDatabaseValues().GetValue<string>(nameof(Replenishment.Comments)))
+                //            canUpdate = false;
 
-                        if (!canUpdate) ValidationErrorlist.Add(new DbValidationError(nameof(Replenishment.ReplenishmentNo), "Unable to update of delete any Replenishment Schedule row after the Replenishment"));
+                //        if (!canUpdate) ValidationErrorlist.Add(new DbValidationError(nameof(Replenishment.ReplenishmentNo), "Unable to update of delete any Replenishment Schedule row after the Replenishment"));
 
-                    }
-                }
+                //    }
+                //}
 
                 string ATMID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ATMID));
                 string ControlID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ControlID));
