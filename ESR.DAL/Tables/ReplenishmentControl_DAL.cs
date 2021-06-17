@@ -1,4 +1,5 @@
 ﻿using ESR.BOL.Tables;
+using ESR.DAL.ProcessUploadedFiles;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
@@ -16,6 +17,7 @@ namespace ESR.DAL.Tables
 
         List<string> ATMIDs = new List<string>();
 
+        
         public ReplenishmentControl_DAL(List<string> branches)
         {
             this.branches = branches;
@@ -225,7 +227,7 @@ namespace ESR.DAL.Tables
         public override void Insert(ReplenishmentControl row)
         {
             //donot use row.ScheduledDate field until fixing the ISO date type
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauzrized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
             
 
             if (db.Set<ReplenishmentControl>().Any(x => x.ControlID == row.ControlID))
@@ -235,6 +237,7 @@ namespace ESR.DAL.Tables
             if (!DateTime.TryParse(row.ControlID, out ScheduledDate))
                 throw new Exception("Unable to get Scheduled Date.");
 
+            row.ScheduledDate = ScheduledDate;
             List<ATM> WeeklyATMs = GetWeeklySchedule(ScheduledDate,row.BranchID);
             List<ATM> EveryOtherWeekATMs = GetEveryOtherWeekSchedule(ScheduledDate, row.BranchID);
             List<ATM> MonthlyATMs = GetMonthlySchedule(ScheduledDate, row.BranchID);
@@ -257,18 +260,15 @@ namespace ESR.DAL.Tables
             {
                 List<ReplenishmentCassette> replenishmentCassettes = new List<ReplenishmentCassette>();
 
-                byte tempCounter = 1;
                 foreach (var ATMscheduledCassetteItem in ScheduleATMItem.ATMscheduledCassette)
                 {                    
                     ReplenishmentCassette replenishmentCassette = new ReplenishmentCassette()
                     {
                         ReplenishmentNo = ReplenishmentNoCounter,
-                        CassetteNo = tempCounter,
-                        MediaTypeValue = ATMscheduledCassetteItem.MediaTypeVaue,
+                        MediaTypeValue = ATMscheduledCassetteItem.MediaTypeValue,
                         RequestedValue = ATMscheduledCassetteItem.ScheduledValue
                     };
                     replenishmentCassettes.Add(replenishmentCassette);
-                    tempCounter++;
                 }
 
                 Replenishment replenishment = new Replenishment()
@@ -289,7 +289,7 @@ namespace ESR.DAL.Tables
 
         public override void Update(ReplenishmentControl row)
         {
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauzrized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
 
             base.Update(row);
         }
@@ -297,7 +297,7 @@ namespace ESR.DAL.Tables
         public override void Delete(object rowID)
         {
             ReplenishmentControl row = db.Set<ReplenishmentControl>().Find(rowID);
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauzrized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
 
             db.Set<ReplenishmentControl>().Remove(row);
             Save();

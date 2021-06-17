@@ -14,12 +14,9 @@ namespace ESR.BOL.Tables
         [Display(Name = "Replenishment number")]
         public short ReplenishmentNo { get; set; }
 
-        [Key, Range(1, 9, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Key, Range(1, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        [Display(Name = "Cassette Number")]
-        public byte CassetteNo { get; set; }
-
         [Display(Name = "Media Type value")]
         public byte MediaTypeValue { get; set; }
 
@@ -67,31 +64,31 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Requested Note Amount")]
-        public decimal RequestedNoteAmount =>  RequestedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal RequestedNoteAmount => MediaTypeValue == 0 ? 0 : RequestedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Replenished Note Amount")]
-        public decimal ReplenishedNoteAmount =>  ReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal ReplenishedNoteAmount => MediaTypeValue == 0 ? 0 : ReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Residual Note Amount")]
-        public decimal ResidualNoteAmount =>  ResidualValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal ResidualNoteAmount => MediaTypeValue == 0 ? 0 : ResidualValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Adjustment Replenished Note Amount")]
-        public decimal AdjustmentReplenishedNoteAmount =>  AdjustmentReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal AdjustmentReplenishedNoteAmount => MediaTypeValue == 0 ? 0 : AdjustmentReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
 
         [NotMapped]
         [Display(Name = "Adjusted Residual Note Amount")]
-        public decimal AdjustedResidualNoteAmount => AdjustmentResidualValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal AdjustedResidualNoteAmount => MediaTypeValue == 0 ? 0 : AdjustmentResidualValue.GetValueOrDefault(0) / MediaTypeValue;
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if ((RequestedNoteAmount % 1) != 0)
-                yield return new ValidationResult("Requested Note Amount Should be integer for cassette number " + CassetteNo, new[] { nameof(RequestedNoteAmount) });
+                yield return new ValidationResult("Requested Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(RequestedNoteAmount) });
 
             if ((AdjustmentReplenishedNoteAmount % 1) != 0)
-                yield return new ValidationResult("Adjusted Note Amount Should be integer for cassette number " + CassetteNo, new[] { nameof(AdjustmentReplenishedNoteAmount) });
+                yield return new ValidationResult("Adjusted Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(AdjustmentReplenishedNoteAmount) });
         }
     }
 }

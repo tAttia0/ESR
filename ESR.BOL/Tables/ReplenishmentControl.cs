@@ -11,11 +11,19 @@ namespace ESR.BOL.Tables
     public partial class ReplenishmentControl
     {
         [Key]
+        [Column(Order = 0)]
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Control ID")]
-        [ForeignKey(nameof(Replenishment))]
+        //[ForeignKey(nameof(Replenishment))]
         public string ControlID { get; set; }
+
+        [Key]
+        [Column(Order = 1)]
+        [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Branch")]
+        [ForeignKey(nameof(Branch))]
+        public string BranchID { get; set; }
 
         [Column(TypeName = "date")]
         [Display(Name = "Date")]
@@ -29,13 +37,8 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(Bank))]
         public string BankID { get; set; }
 
-        [Required]
-        [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        [Display(Name = "Branch")]
-        [ForeignKey(nameof(Branch))]
-        public string BranchID { get; set; }
-
-        [ForeignKey(nameof(ControlID))]
+        [ForeignKey(nameof(ControlID) + ", " + nameof(BranchID))]
+        //[ForeignKey(nameof(ControlID))]
         public virtual ICollection<Replenishment> Replenishment { get; set; }
 
         [ForeignKey(nameof(BankID))]

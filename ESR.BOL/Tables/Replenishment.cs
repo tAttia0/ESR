@@ -25,9 +25,13 @@ namespace ESR.BOL.Tables
 
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Control ID")]
-        [Required]
-        [ForeignKey(nameof(ReplenishmentControl))]
+        //[ForeignKey(nameof(ReplenishmentControl))]
         public string ControlID { get; set; }
+
+        [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Branch")]
+        //[ForeignKey(nameof(Branch))]
+        public string BranchID { get; set; }
 
         [Required]
         [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
@@ -177,7 +181,7 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(ATMID))]
         public virtual ATM ATM { get; set; }
 
-        [ForeignKey(nameof(ControlID))]
+        [ForeignKey(nameof(ControlID) + ", " + nameof(BranchID))]
         public virtual ReplenishmentControl ReplenishmentControl { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

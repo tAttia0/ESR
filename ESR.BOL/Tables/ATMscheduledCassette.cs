@@ -18,7 +18,7 @@ namespace ESR.BOL.Tables
         [Key]
         [Column(Order = 1)]
         [Display(Name = "Media Type value")]
-        public byte MediaTypeVaue { get; set; }
+        public byte MediaTypeValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Scheduled Value")]
@@ -26,7 +26,7 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Scheduled Note Amount")]
-        public decimal ScheduledNoteAmount => MediaTypeVaue == 0 ? 0 : ScheduledValue.GetValueOrDefault(0) / MediaTypeVaue;
+        public decimal ScheduledNoteAmount => MediaTypeValue == 0 ? 0 : ScheduledValue.GetValueOrDefault(0) / MediaTypeValue;
 
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -34,7 +34,7 @@ namespace ESR.BOL.Tables
             if ((ScheduledValue % 1) != 0 || ScheduledValue <= 0)
                 yield return new ValidationResult("Scheduled Value Should be integer and greater than zero");
 
-            if ((MediaTypeVaue % 1) != 0 || MediaTypeVaue <= 0 )
+            if ((MediaTypeValue % 1) != 0 || MediaTypeValue <= 0 )
                 yield return new ValidationResult("Media Type Vaue Should be integer and greater than zero");
         }
     }
