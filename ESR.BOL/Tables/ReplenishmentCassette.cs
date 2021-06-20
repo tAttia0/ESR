@@ -49,6 +49,10 @@ namespace ESR.BOL.Tables
         public decimal ReplenishedDifference => AdjustmentReplenishedValue.GetValueOrDefault(0) == 0 ? 0: ReplenishedValue.GetValueOrDefault(0) - AdjustmentReplenishedValue.GetValueOrDefault(0);
 
         [NotMapped]
+        [Display(Name = "Difference between Requested value and Replenished value")]
+        public decimal RequestedReplenishedDifference =>  RequestedValue.GetValueOrDefault(0) - ReplenishedValue.GetValueOrDefault(0);
+
+        [NotMapped]
         [Display(Name = "Residual Difference")]
         public decimal ResidualDifference => AdjustmentResidualValue.GetValueOrDefault(0) == 0 ? 0 : ResidualValue.GetValueOrDefault(0) - AdjustmentResidualValue.GetValueOrDefault(0);
 

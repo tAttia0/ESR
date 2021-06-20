@@ -172,9 +172,6 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(ReplenishmentNo))]
         public virtual ICollection<ReplenishmentCassette> ReplenishmentCassette { get; set; }
 
-        //[ForeignKey(nameof(CITID))]
-        //public virtual CIT CIT { get; set; }
-
         [ForeignKey(nameof(ReplenishmentTypeNo))]
         public virtual ReplenishmentType ReplenishmentType { get; set; }
 

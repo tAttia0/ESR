@@ -20,9 +20,9 @@ namespace ESR.BAL.Tables
             return obj_DAL.GetAll();
         }
 
-        public override ReplenishmentControl GetByID(object ID)
+        public override ReplenishmentControl GetByID(object ID, object BranchID)
         {
-            return obj_DAL.GetByID(ID);
+            return obj_DAL.GetByID(ID, BranchID);
         }
 
         public override void Insert(ReplenishmentControl row)
@@ -40,19 +40,19 @@ namespace ESR.BAL.Tables
             obj_DAL.Delete(rowID);
         }
 
-        public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath,string ControlID)
+        public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath,string ControlID,string BranchID)
         {
-            return obj_DAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath, ControlID);
+            return obj_DAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath, ControlID, BranchID);
         }
 
-        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID)
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID, string BranchID)
         {
-            return obj_DAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID);
+            return obj_DAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID);
         }
 
-        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID)
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID, string BranchID)
         {
-            return obj_DAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID);
+            return obj_DAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID);
         }
     }
 }

@@ -36,7 +36,7 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.BulkCash);
             SingleIDControllerName.Add(ControllerName.CIT);
             SingleIDControllerName.Add(ControllerName.Replenishment);
-            SingleIDControllerName.Add(ControllerName.ReplenishmentControl);
+            //SingleIDControllerName.Add(ControllerName.ReplenishmentControl);
             SingleIDControllerName.Add(ControllerName.ReplenishmentType);
             SingleIDControllerName.Add(ControllerName.TransferCategory);
             SingleIDControllerName.Add(ControllerName.UserAdmin);
@@ -52,6 +52,12 @@ namespace ESR.WebAPI
                 );
 
             }
+
+            config.Routes.MapHttpRoute(
+                name: ControllerName.ReplenishmentControl,
+                routeTemplate: ControllerName.ReplenishmentControl + "/{ControlID}/{BranchID}",
+                defaults: new { controller = ControllerName.ReplenishmentControl, ControlID = RouteParameter.Optional, BranchID = RouteParameter.Optional }
+            );
 
             config.Routes.MapHttpRoute(
                 name: ControllerName.Home,

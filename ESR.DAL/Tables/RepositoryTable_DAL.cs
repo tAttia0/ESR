@@ -16,7 +16,7 @@ namespace ESR.DAL.Tables
             return db.Set<TEntity>().Find(rowID);
         }
 
-        public TEntity GetByID(object RowID1, object RowID2)
+        public virtual TEntity GetByID(object RowID1, object RowID2)
         {
             return db.Set<TEntity>().Find(RowID1, RowID2);
         }

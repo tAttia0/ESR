@@ -31,11 +31,13 @@ namespace ESR.BAL.Tables
         {
             obj_DAL.Insert(row);
         }
+        
         public virtual void Update(TEntity row)
         {
             obj_DAL.Update(row);
 
         }
+        
         public virtual void Delete(object rowID)
         {
             obj_DAL.Delete(rowID);

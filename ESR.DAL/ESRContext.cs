@@ -223,14 +223,14 @@ namespace ESR.DAL
                 //    }
                 //}
 
-                string ATMID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ATMID));
-                string ControlID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ControlID));
-                //string CITID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.CITID));
-                ATM ATMRow = this.ATM_DAL.Find(ATMID);
-                ReplenishmentControl ReplenishmentControlRow = this.ReplenishmentControl_DAL.Find(ControlID);
+                //string ATMID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ATMID));
+                //string ControlID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.ControlID));
+                ////string CITID = entityEntry.CurrentValues.GetValue<string>(nameof(Replenishment.CITID));
+                //ATM ATMRow = this.ATM_DAL.Find(ATMID);
+                //ReplenishmentControl ReplenishmentControlRow = this.ReplenishmentControl_DAL.Find(ControlID);
 
-                if (ATMRow.BankID != ReplenishmentControlRow.BankID)
-                    ValidationErrorlist.Add(new DbValidationError(nameof(Replenishment.ATMID), "Bank of control ID should be the same as the Bank of the ATM of Replenishment row"));
+                //if (ATMRow.BankID != ReplenishmentControlRow.BankID)
+                //    ValidationErrorlist.Add(new DbValidationError(nameof(Replenishment.ATMID), "Bank of control ID should be the same as the Bank of the ATM of Replenishment row"));
 
                 //if (ATMRow.BranchID != ReplenishmentControlRow.BranchID)
                 //    ValidationErrorlist.Add(new DbValidationError(nameof(Replenishment.ATMID), "Branch of control ID should be the same as the Branch of the ATM of Replenishment row"));

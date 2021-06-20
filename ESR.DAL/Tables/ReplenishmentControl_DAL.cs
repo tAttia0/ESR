@@ -5,6 +5,7 @@ using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -29,11 +30,12 @@ namespace ESR.DAL.Tables
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(CIT))
                 .ToList()
-                .Where(x => branches.Any(y => y == x.BranchID));
+                .Where(x => branches.Any(y => y == x.BranchID))
+                .OrderByDescending(x=> x.ScheduledDate);
 
         }
 
-        public override ReplenishmentControl GetByID(object rowID)
+        public override ReplenishmentControl GetByID(object RowID1, object RowID2)
         {
             return db.ReplenishmentControl_DAL
                 .Include(nameof(Replenishment))
@@ -43,8 +45,9 @@ namespace ESR.DAL.Tables
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(CIT))
+                .ToList()
                 .Where(x => branches.Any(y => y == x.BranchID))
-                .FirstOrDefault(x => x.ControlID.ToString() == rowID.ToString())
+                .FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString())
                 ;
         }
         
@@ -227,7 +230,7 @@ namespace ESR.DAL.Tables
         public override void Insert(ReplenishmentControl row)
         {
             //donot use row.ScheduledDate field until fixing the ISO date type
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
             
 
             if (db.Set<ReplenishmentControl>().Any(x => x.ControlID == row.ControlID))
@@ -289,7 +292,7 @@ namespace ESR.DAL.Tables
 
         public override void Update(ReplenishmentControl row)
         {
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
 
             base.Update(row);
         }
@@ -297,7 +300,7 @@ namespace ESR.DAL.Tables
         public override void Delete(object rowID)
         {
             ReplenishmentControl row = db.Set<ReplenishmentControl>().Find(rowID);
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized");
+            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
 
             db.Set<ReplenishmentControl>().Remove(row);
             Save();
@@ -329,35 +332,73 @@ namespace ESR.DAL.Tables
         //    }
         //}
         
-        public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath, string ControlID)
+        public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath, string ControlID, string BranchID)
         {
-            var Transaction = db.Database.BeginTransaction();
+            if(ControlID == null || ControlID.Trim() == "") throw new Exception("Please select control ID.");
+            if (BranchID == null || BranchID.Trim() == "") throw new Exception("Please select Branch ID.");
+            if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
+
             ATMIDs.Clear();
 
             List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
 
             HSSFWorkbook book1 = new HSSFWorkbook();
+            var Transaction = db.Database.BeginTransaction();
+
             try
             {
                 book1 = new HSSFWorkbook(new FileStream(FilePath, FileMode.Open));
 
                 HSSFSheet ATMActivityReportSheet = book1.GetSheetAt(0) as HSSFSheet;
 
+                CheckBranchID(ATMActivityReportSheet, BranchID, ControlID);
+
+                DateTime SettlementDate = GetSettlementDate(ATMActivityReportSheet);
+
                 for (int RowNumber = 9; RowNumber < ATMActivityReportSheet.PhysicalNumberOfRows; RowNumber++)
                 {
                     IRow ATMActivityReportSheetRow = ATMActivityReportSheet.GetRow(RowNumber);
 
                     if (ATMActivityReportSheetRow is null) continue;
-                    if (ATMActivityReportSheetRow.GetCell(0).ToString() == "SubTotal - ") break;
+                    if (ATMActivityReportSheetRow.GetCell(0)?.ToString() == "Grand Total") break;
+                    if (ATMActivityReportSheetRow.GetCell(2)?.ToString() == "Branch") continue;
+                    if (ATMActivityReportSheetRow.GetCell(2)?.ToString() == "Branch ID") continue;
+                    if (ATMActivityReportSheetRow.GetCell(2)?.ToString() == "Treasury") continue;
 
-                    string ATMID = ATMActivityReportSheetRow.GetCell(3).ToString();
+                    string ATMID = ATMActivityReportSheetRow.GetCell(3)?.ToString();
 
                     RejectedExcelSheetRow RejectedATMRow = new RejectedExcelSheetRow();
                     RejectedATMRow.Reason = new List<string>();
 
-                    if (!ValidATMID(ref ATMID, ref RejectedATMRow,ref RejectedATMList, RowNumber)) continue;
+                    List<byte> ColumnsNumber_LeftTable = new List<byte>() { 4, 5, 7, 8, 9, 10 };
+                    List<byte> ColumnsNumber_Cassette_RightTable = new List<byte>() { 27, 29, 30, 31, 32, 33 };
+                    List<byte> ColumnsNumber_BalanceValue_RightTable = new List<byte>() { 20, 23, 25 };
 
-                    Replenishment replenishment = getReplenishment(ATMID, ControlID, ref RejectedATMRow, ref RejectedATMList);
+                    if (!ValidATMID(ref ATMID, ref RejectedATMRow, ref RejectedATMList, RowNumber))
+                    {
+                        ATMID = ATMActivityReportSheetRow.GetCell(4)?.ToString();
+
+                        if (ValidATMID(ref ATMID, ref RejectedATMRow, ref RejectedATMList, RowNumber))
+                        {
+                            for (int i = 0; i < ColumnsNumber_LeftTable.Count(); i++)                            
+                                ColumnsNumber_LeftTable[i]++;
+
+                            for (int i = 0; i < ColumnsNumber_Cassette_RightTable.Count(); i++)
+                                ColumnsNumber_Cassette_RightTable[i]++;
+
+                            for (int i = 0; i < ColumnsNumber_BalanceValue_RightTable.Count(); i++)
+                                ColumnsNumber_BalanceValue_RightTable[i]++;
+                        }
+                        else
+                        {
+                            string TempSettlementDateString = ATMActivityReportSheetRow?.GetCell(0)?.ToString();
+                            DateTime TempSettlementDate;
+                            if (DateTime.TryParse(TempSettlementDateString, out TempSettlementDate)) SettlementDate = TempSettlementDate;
+                            continue;
+                        }
+                    };
+
+                    Replenishment replenishment = getReplenishment(ATMID, ControlID, BranchID, ref RejectedATMRow, ref RejectedATMList);
                     if (replenishment == default) continue;
 
                     List<string> ReplenishedValueText = new List<string>();
@@ -365,14 +406,12 @@ namespace ESR.DAL.Tables
                     List<string> ResidualValueText = new List<string>();
                     List<decimal> ResidualValue = new List<decimal>();
 
-                    List<byte> NumberOfCells_LeftTable = new List<byte>() { 4, 5, 7, 8, 9, 10 };
-                    List<byte> NumberOfCells_RightTable = new List<byte>() { 27, 29 , 30, 31, 32, 33 };
                     for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
                     {
-                        ReplenishedValueText.Add(ATMActivityReportSheetRow.GetCell(NumberOfCells_LeftTable[i]).ToString());
+                        ReplenishedValueText.Add(ATMActivityReportSheetRow.GetCell(ColumnsNumber_LeftTable[i]).ToString());
                         ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
 
-                        ResidualValueText.Add(ATMActivityReportSheetRow.GetCell(NumberOfCells_RightTable[i]).ToString());
+                        ResidualValueText.Add(ATMActivityReportSheetRow.GetCell(ColumnsNumber_Cassette_RightTable[i]).ToString());
                         ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
                     }
 
@@ -385,7 +424,7 @@ namespace ESR.DAL.Tables
                         if (ReplenishedValueitem > 0)
                         {
                             ReplenishedValuesIsZero = false;
-                            ReplenishmentCassette replenishmentCassette = replenishmentCassettes
+                            ReplenishmentCassette replenishmentCassette = replenishmentCassettes                                
                                 .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
@@ -395,6 +434,7 @@ namespace ESR.DAL.Tables
                             {
                                 replenishmentCassette.ReplenishedValue = ReplenishedValueitem;
                                 replenishmentCassette.ResidualValue = ResidualValue[TempCounter];
+                                db.Entry<ReplenishmentCassette>(replenishmentCassette).State = System.Data.Entity.EntityState.Modified;
                             }
                         }
                         TempCounter++;
@@ -403,27 +443,34 @@ namespace ESR.DAL.Tables
                     if (ReplenishedValuesIsZero)
                         RejectedATMRow.Reason.Add("All amount packed values are equal zero.");
 
-                    decimal BeginBalanceValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(20), ref RejectedATMRow, "Begin Balance Value");
-                    decimal DispenseValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(23), ref RejectedATMRow, "Begin Balance Value");
-                    decimal EndingBalanceValue = CommonFuncations.ConvertCellToNumber(ATMActivityReportSheetRow.GetCell(25), ref RejectedATMRow, "Begin Balance Value");
+                    var tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[0]);
+                    decimal BeginBalanceValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
+
+                    tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[1]); 
+                    decimal DispenseValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
+
+                    tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[2]);
+                    decimal EndingBalanceValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
 
 
                     replenishment.BeginBalanceValue = BeginBalanceValue;
                     replenishment.DispenseValue = DispenseValue;
-                    replenishment.EndingBalanceValue = EndingBalanceValue;                   
+                    replenishment.EndingBalanceValue = EndingBalanceValue;
+                    replenishment.SettlementDate = SettlementDate;
 
                     if (RejectedATMRow.Reason.Count > 0)
                     {
                         RejectedATMList.Add(RejectedATMRow);
                         continue;
                     }
+                    
                     db.Entry<Replenishment>(replenishment).State = System.Data.Entity.EntityState.Modified;
 
                 }
 
-                getreplenishmentNotInTheExcelSheet(ControlID,ref RejectedATMList);
-
+                getreplenishmentNotInTheExcelSheet(ControlID,BranchID, ref RejectedATMList);
                 Save();
+
                 Transaction.Commit();
                 return RejectedATMList;
             }
@@ -438,10 +485,31 @@ namespace ESR.DAL.Tables
             }
         }
 
-        private void getreplenishmentNotInTheExcelSheet(string ControlID, ref List<RejectedExcelSheetRow> RejectedATMList)
+        private DateTime GetSettlementDate(HSSFSheet ATMActivityReportSheet)
+        {
+            string SettlementDateString = ATMActivityReportSheet.GetRow(7)?.GetCell(0)?.ToString();
+
+            if (SettlementDateString == null) 
+                throw new Exception("No Settlement Date has been defined in the excel sheet.");
+            
+            DateTime SettlementDate;
+            if(!DateTime.TryParse(SettlementDateString ,out SettlementDate))
+                throw new Exception("The Settlement Date (" + SettlementDateString + ") is not in the correct format.");
+
+            return SettlementDate;
+        }
+
+        private void CheckBranchID(HSSFSheet ATMActivityReportSheet, string BranchID, string ControlID)
+        {
+            string ExcelsheetBranchID = ATMActivityReportSheet.GetRow(1)?.GetCell(4)?.ToString();
+            if (ExcelsheetBranchID == null) throw new Exception("No branch ID has been defined in the excel sheet. The Branch ID should defined in row number 2 column E.");
+            if (ExcelsheetBranchID != BranchID) throw new Exception("The branch ID (" + ExcelsheetBranchID + ") of the excel sheet is not the same as the branch ID (" + BranchID + ") of the control ID (" + ControlID + ").");
+        }
+
+        private void getreplenishmentNotInTheExcelSheet(string ControlID, string branchID, ref List<RejectedExcelSheetRow> RejectedATMList)
         {
             List<Replenishment> replenishmentNotInTheExcelSheet = db.Set<Replenishment>()
-            .Where(x => x.ControlID == ControlID)
+            .Where(x => x.ControlID == ControlID && x.BranchID == branchID)
             .ToList();
 
             foreach (var replenishmentNotInTheExcelSheetItem in replenishmentNotInTheExcelSheet)
@@ -452,13 +520,13 @@ namespace ESR.DAL.Tables
                 if (!ATMIDs.Any(x => x == replenishmentNotInTheExcelSheetItem.ATMID))
                 {
                     RejectedATMRow.ATMID = replenishmentNotInTheExcelSheetItem.ATMID;
-                    RejectedATMRow.Reason.Add("cannot find scheduled ATM ID " + replenishmentNotInTheExcelSheetItem.ATMID + " for control ID " + ControlID + " in Excel sheet.");
+                    RejectedATMRow.Reason.Add("cannot find scheduled ATM ID " + replenishmentNotInTheExcelSheetItem.ATMID + " for control ID " + ControlID + " and branch ID (" + branchID + ") in Excel sheet.");
                     RejectedATMList.Add(RejectedATMRow);
                 }
             }
         }
 
-        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID)
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID, string BranchID)
         {
             var Transaction = db.Database.BeginTransaction();
             List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
@@ -477,7 +545,7 @@ namespace ESR.DAL.Tables
 
                     if (!ValidATMID(ref ATMID, ref RejectedATMRow, ref RejectedATMList, TempDataRowCounter)) continue;
 
-                    Replenishment replenishment = getReplenishment(ATMID, ControlID, ref RejectedATMRow, ref RejectedATMList);
+                    Replenishment replenishment = getReplenishment(ATMID, ControlID, BranchID, ref RejectedATMRow, ref RejectedATMList);
                     if (replenishment == default) continue;
 
                     List<string> ReplenishedValueText = new List<string>();
@@ -527,7 +595,7 @@ namespace ESR.DAL.Tables
                     TempDataRowCounter++;
                 }
 
-                getreplenishmentNotInTheExcelSheet(ControlID, ref RejectedATMList);
+                getreplenishmentNotInTheExcelSheet(ControlID,BranchID, ref RejectedATMList);
 
                 dt.Dispose();
                 Save();
@@ -541,7 +609,7 @@ namespace ESR.DAL.Tables
             }
         }
 
-        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID)
+        public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID,string BranchID)
         {
             var Transaction = db.Database.BeginTransaction();
             List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
@@ -571,7 +639,7 @@ namespace ESR.DAL.Tables
 
                     if (!ValidATMID(ref ATMID, ref RejectedATMRow, ref RejectedATMList, TempDataRowCounter)) continue;
 
-                    Replenishment replenishment = getReplenishment(ATMID, ControlID, ref RejectedATMRow, ref RejectedATMList);
+                    Replenishment replenishment = getReplenishment(ATMID, ControlID, BranchID, ref RejectedATMRow, ref RejectedATMList);
                     if (replenishment == default) continue;
 
                     List<string> ResidualValueText = new List<string>();
@@ -621,7 +689,7 @@ namespace ESR.DAL.Tables
 
                 }
 
-                getreplenishmentNotInTheExcelSheet(ControlID, ref RejectedATMList);
+                getreplenishmentNotInTheExcelSheet(ControlID, BranchID, ref RejectedATMList);
 
                 dt.Dispose();
                 Save();
@@ -650,6 +718,8 @@ namespace ESR.DAL.Tables
         private bool ValidATMID(ref string ATMID, ref RejectedExcelSheetRow RejectedATMRow, ref List<RejectedExcelSheetRow> RejectedATMList, int RowNumber)
         {
             if (string.IsNullOrEmpty(ATMID)) return false;
+            if (ATMID.ToLower() == "Swaps".ToLower()) return false;
+            if (ATMID.ToLower() == ".".ToLower()) return false;
             ATMID = "NF-" + ATMID;
 
             RejectedATMRow.ATMID = ATMID;
@@ -673,16 +743,16 @@ namespace ESR.DAL.Tables
 
         }
 
-        private Replenishment getReplenishment(string ATMID, string ControlID, ref RejectedExcelSheetRow RejectedATMRow, ref List<RejectedExcelSheetRow> RejectedATMList)
+        private Replenishment getReplenishment(string ATMID, string ControlID, string BranchID, ref RejectedExcelSheetRow RejectedATMRow, ref List<RejectedExcelSheetRow> RejectedATMList)
         {
             Replenishment replenishment = db.Set<Replenishment>()
                 .Include(nameof(Replenishment.ReplenishmentCassette))
-                .Where(x => x.ATMID == ATMID && x.ControlID == ControlID)
-                .FirstOrDefault();
+                .AsNoTracking()
+                .FirstOrDefault(x => x.ATMID == ATMID && x.ControlID == ControlID && x.BranchID == BranchID);
 
             if (replenishment == default)
             {
-                RejectedATMRow.Reason.Add("cannot find scheduled ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
+                RejectedATMRow.Reason.Add("cannot find scheduled ATM ID " + ATMID + " for control ID " + ControlID + " and Branch ID " + BranchID + " in the database");
                 RejectedATMList.Add(RejectedATMRow);
                 return default;
             }

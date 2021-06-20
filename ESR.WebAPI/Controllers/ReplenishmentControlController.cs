@@ -23,10 +23,30 @@ namespace ESR.WebAPI.Controllers
             CurrentUserScreenName = "Replenishment Controller";
         }
 
+        [HttpGet]
+        public IHttpActionResult GetByID(string ControlID, string BranchID)
+        {
+            try
+            {
+                if (CurrentUserScreenName != "Replenishment Controller")
+                {
+                    if (CurrentUserScreen == null) return Unauthorized();
+                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
+                }
+                ReplenishmentControl row = TableBAL.GetByID(ControlID, BranchID);
+                if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+
         [HttpPost]
         [Route(ControllerName.ReplenishmentControl + "/UploadBrinksExcelFile_ATMActivityReportSheet")]
         [ResponseType(typeof(string))]
-        public IHttpActionResult UploadBrinksExcelFile_ATMActivityReportSheet(string ControlID)
+        public IHttpActionResult UploadBrinksExcelFile_ATMActivityReportSheet(string ControlID, string BranchID)
         {
             try
             {
@@ -49,7 +69,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath,ControlID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath,ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 
@@ -63,7 +83,7 @@ namespace ESR.WebAPI.Controllers
         [HttpPost]
         [Route(ControllerName.ReplenishmentControl + "/UploadLoomisCSVFile_ATMOrderActivityReport")]
         [ResponseType(typeof(string))]
-        public IHttpActionResult UploadLoomisCSVFile_ATMOrderActivityReport(string ControlID)
+        public IHttpActionResult UploadLoomisCSVFile_ATMOrderActivityReport(string ControlID, String BranchID)
         {
             try
             {
@@ -86,7 +106,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 
@@ -100,7 +120,7 @@ namespace ESR.WebAPI.Controllers
         [HttpPost]
         [Route(ControllerName.ReplenishmentControl + "/UploadLoomisCSVFile_ATMDepositReport")]
         [ResponseType(typeof(string))]
-        public IHttpActionResult UploadLoomisCSVFile_ATMDepositReport(string ControlID)
+        public IHttpActionResult UploadLoomisCSVFile_ATMDepositReport(string ControlID, String BranchID)
         {
             try
             {
@@ -123,7 +143,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 
