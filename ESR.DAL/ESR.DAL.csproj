@@ -117,6 +117,7 @@
     <Compile Include="ESRContext.cs" />
     <Compile Include="CommonFuncations.cs" />
     <Compile Include="PDFReports_DAL.cs" />
+    <Compile Include="ProcessUploadedFiles\ATMActivityFiles.cs" />
     <Compile Include="ProcessUploadedFiles\ScheduleExcelFile.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reports\Documents\AdjustmentsReport.cs">

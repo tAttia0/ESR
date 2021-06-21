@@ -3,12 +3,12 @@ using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
 namespace ESR.DAL.ProcessUploadedFiles
 {
+
     static class DaySymbol
     {
         public static string Monday = "M";
@@ -54,7 +54,14 @@ namespace ESR.DAL.ProcessUploadedFiles
 
     public class ScheduleExcelFile : ContextBase
     {
-        public List<RejectedExcelSheetRow> ProcessScheduleExcelFile(string FilePath, List<string> UserBranchs)
+        private readonly List<string> branches;
+
+        public ScheduleExcelFile(List<string> branches)
+        {
+            this.branches = branches;
+        }
+
+        public List<RejectedExcelSheetRow> ProcessScheduleExcelFile(string FilePath)
         {
             var Transaction = db.Database.BeginTransaction();
 
@@ -107,7 +114,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         RejectedATMList.Add(RejectedATMRow);
                         continue;
                     }
-                    else if (!UserBranchs.Any(x => x == excelFileColumns.BranchID))
+                    else if (!branches.Any(x => x == excelFileColumns.BranchID))
                     {
                         RejectedATMRow.Reason.Add("You Unauthorized to update The branch ID (" + excelFileColumns.BranchID + ")");
                         RejectedATMList.Add(RejectedATMRow);
