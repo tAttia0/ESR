@@ -37,6 +37,7 @@ namespace ESR.DAL.Tables
 
         public override ReplenishmentControl GetByID(object RowID1, object RowID2)
         {
+            //TODO: ajdust order by ReplenishmentCassette
             return db.ReplenishmentControl_DAL
                 .Include(nameof(Replenishment))
                 .Include(nameof(Replenishment) + "." + nameof(ATM))
@@ -278,6 +279,7 @@ namespace ESR.DAL.Tables
                 {
                     ReplenishmentNo = ReplenishmentNoCounter,
                     ScheduledDate = ScheduledDate,
+                    BranchID = row.BranchID,                    
                     ATMID = ScheduleATMItem.ATMID,
                     ControlID = row.ControlID,
                     ReplenishmentTypeNo = 3,
