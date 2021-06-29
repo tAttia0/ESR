@@ -25,6 +25,11 @@ namespace ESR.BAL.Tables
             return obj_DAL.GetByID(ID, BranchID);
         }
 
+        public IEnumerable<ReplenishmentControl> GetByBranchID(string BranchID)
+        {
+            return obj_DAL.GetByBranchID(BranchID);
+        }
+
         public override void Insert(ReplenishmentControl row)
         {
             obj_DAL.Insert(row);

@@ -52,6 +52,15 @@ namespace ESR.DAL.Tables
                 ;
         }
 
+        public IEnumerable<ReplenishmentControl> GetByBranchID(string BranchID)
+        {
+            return db.ReplenishmentControl_DAL
+                .ToList()
+                .Where(x => branches.Any(y => y == x.BranchID))
+                .Where(x => x.BranchID == BranchID)
+                .OrderByDescending(x => x.ScheduledDate);
+        }
+
         private List<ATM> GetMonthlySchedule(DateTime scheduleControl, string BranchID)
         {
             DayOfWeek scheduleControlDayOfWeek = scheduleControl.DayOfWeek;

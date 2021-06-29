@@ -42,6 +42,25 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
+        [HttpGet]
+        [Route(ControllerName.ReplenishmentControl + "/GetByBranchID/{BranchID}")]
+        public IHttpActionResult GetByBranchID(string BranchID)
+        {
+            try
+            {
+                if (CurrentUserScreenName != "Replenishment Controller")
+                {
+                    if (CurrentUserScreen == null) return Unauthorized();
+                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
+                }
+                IEnumerable<ReplenishmentControl> rows = TableBAL.GetByBranchID(BranchID);
+                if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
 
         [HttpPost]
         [Route(ControllerName.ReplenishmentControl + "/UploadBrinksExcelFile_ATMActivityReportSheet")]
