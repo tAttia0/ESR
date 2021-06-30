@@ -3,6 +3,7 @@ using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -46,9 +47,10 @@ namespace ESR.DAL.ProcessUploadedFiles
         public string BranchID { get; set; }
         public string ControlID { get; set; }
         public string Frequency { get; set; }
-        public string MediaTypeVaueText1 { get; set; }
+        public string NoOfMediaType { get; set; }
+        public string MediaTypeValueText1 { get; set; }
         public string ScheduledValueText1 { get; set; }
-        public string MediaTypeVaueText2 { get; set; }
+        public string MediaTypeValueText2 { get; set; }
         public string ScheduledValueText2 { get; set; }
     }
 
@@ -96,9 +98,10 @@ namespace ESR.DAL.ProcessUploadedFiles
                         ControlID = row.GetCell(5)?.ToString(),
                         Frequency = row.GetCell(15)?.ToString(),
 
-                        MediaTypeVaueText1 = row.GetCell(23)?.ToString(),
+                        NoOfMediaType = row.GetCell(22)?.ToString(),
+                        MediaTypeValueText1 = row.GetCell(23)?.ToString(),
                         ScheduledValueText1 = row.GetCell(24)?.ToString(),
-                        MediaTypeVaueText2 = row.GetCell(25)?.ToString(),
+                        MediaTypeValueText2 = row.GetCell(25)?.ToString(),
                         ScheduledValueText2 = row.GetCell(26)?.ToString()
                     };
 
@@ -167,17 +170,67 @@ namespace ESR.DAL.ProcessUploadedFiles
                         RejectedATMRow.Reason.Add("Frequency column is not in the correct format example: (2 x wk = M-F), (Even (A) = T), (Odd (B) = Th) or (Mthly = Last Thu of Month)");
                     }
 
+
+
                     const byte MediaTypeVaueTextLength = 4;
-                    if (excelFileColumns.MediaTypeVaueText1.Length < MediaTypeVaueTextLength) RejectedATMRow.Reason.Add("First media Type column width is less than 4 character");
-                    if (excelFileColumns.MediaTypeVaueText2.Length < MediaTypeVaueTextLength) RejectedATMRow.Reason.Add("Second media Type column width is less than 4 character");
-
                     byte MediaTypeValue1 = 0, MediaTypeValue2 = 0;
-                    if (!byte.TryParse(excelFileColumns.MediaTypeVaueText1.Substring(MediaTypeVaueTextLength - 1), out MediaTypeValue1)) RejectedATMRow.Reason.Add("First media Type column is not valid number (after removing the first three character)");
-                    if (!byte.TryParse(excelFileColumns.MediaTypeVaueText2.Substring(MediaTypeVaueTextLength - 1), out MediaTypeValue2)) RejectedATMRow.Reason.Add("Second media Type column is not valid number (after removing the first three character)");
-
                     decimal ScheduledValue1 = 0, ScheduledValue2 = 0;
-                    if (!decimal.TryParse(excelFileColumns.ScheduledValueText1, out ScheduledValue1)) RejectedATMRow.Reason.Add("First media Type value column is not valid number");
-                    if (!decimal.TryParse(excelFileColumns.ScheduledValueText2, out ScheduledValue2)) RejectedATMRow.Reason.Add("Second media Type value column is not valid number");
+                    bool ProceedMediaType1 = false;
+                    bool ProceedMediaType2 = false;
+                    int NoOfMediaType = 0;
+                    int.TryParse(excelFileColumns.NoOfMediaType, out NoOfMediaType);
+
+                    if (NoOfMediaType == 1)
+                    {
+                        ProceedMediaType1 = true;
+                    }
+                    else if (NoOfMediaType == 2)
+                    {
+                        ProceedMediaType1 = true;
+                        ProceedMediaType2 = true;
+                    }
+                    else
+                    {
+                        RejectedATMRow.Reason.Add("Unable to determine the number of Media Type");
+                    }
+
+
+                    if (ProceedMediaType1)
+                    {
+                        if (string.IsNullOrEmpty(excelFileColumns.MediaTypeValueText1)) 
+                            RejectedATMRow.Reason.Add("First media Type column is empty");
+                        else if (excelFileColumns.MediaTypeValueText1.Length < MediaTypeVaueTextLength)
+                            RejectedATMRow.Reason.Add("First media Type column width is less than 4 character");
+                        else if (!byte.TryParse(excelFileColumns.MediaTypeValueText1.Substring(MediaTypeVaueTextLength - 1), out MediaTypeValue1))
+                            RejectedATMRow.Reason.Add("First media Type column is not valid number (after removing the first three character)");
+                        else if (MediaTypeValue1 == 0)
+                            RejectedATMRow.Reason.Add("First media Type column is equal to zero");
+                        else if (string.IsNullOrEmpty(excelFileColumns.ScheduledValueText1))
+                            RejectedATMRow.Reason.Add("First media Type value column is empty");
+                        else if (!decimal.TryParse(excelFileColumns.ScheduledValueText1, out ScheduledValue1))
+                            RejectedATMRow.Reason.Add("First media Type value column is not valid number");
+                        else if (ScheduledValue1 == 0)
+                            RejectedATMRow.Reason.Add("First media Type value column is equal to zero");
+
+                    }
+
+                    if (ProceedMediaType2)
+                    {
+                        if (string.IsNullOrEmpty(excelFileColumns.MediaTypeValueText2)) 
+                            RejectedATMRow.Reason.Add("Second media Type column is empty");
+                        else if (excelFileColumns.MediaTypeValueText2.Length < MediaTypeVaueTextLength)
+                            RejectedATMRow.Reason.Add("Second media Type column width is less than 4 character");
+                        else if (!byte.TryParse(excelFileColumns.MediaTypeValueText2.Substring(MediaTypeVaueTextLength - 1), out MediaTypeValue2))
+                            RejectedATMRow.Reason.Add("Second media Type column is not valid number (after removing the first three character)");
+                        else if (MediaTypeValue2 == 0)
+                            RejectedATMRow.Reason.Add("Second media Type column is equal to zero");
+                        else if (string.IsNullOrEmpty(excelFileColumns.ScheduledValueText2))
+                            RejectedATMRow.Reason.Add("Second media Type value column is empty");
+                        else if (!decimal.TryParse(excelFileColumns.ScheduledValueText2, out ScheduledValue2))
+                            RejectedATMRow.Reason.Add("Second media Type value column is not valid number");
+                        else if (ScheduledValue2 == 0)
+                            RejectedATMRow.Reason.Add("Second media Type value column is equal to zero");
+                    }
 
                     if (RejectedATMRow.Reason.Count > 0)
                     {
@@ -310,19 +363,26 @@ namespace ESR.DAL.ProcessUploadedFiles
         private void UpdateATMDatabase(ATM ATMDbRow, ATM ATMRow, byte MediaTypeValue1, decimal ScheduledValue1, byte MediaTypeValue2, decimal ScheduledValue2)
         {
             List<ATMscheduledCassette> ATMscheduledCassettes = new List<ATMscheduledCassette>();
-            ATMscheduledCassettes.Add(new ATMscheduledCassette()
-            {
-                ATMID = ATMRow.ATMID,
-                MediaTypeValue = MediaTypeValue1,
-                ScheduledValue = ScheduledValue1
-            });
 
-            ATMscheduledCassettes.Add(new ATMscheduledCassette()
+            if (MediaTypeValue1 != 0 && ScheduledValue1 != 0)
             {
-                ATMID = ATMRow.ATMID,
-                MediaTypeValue = MediaTypeValue2,
-                ScheduledValue = ScheduledValue2
-            });
+                ATMscheduledCassettes.Add(new ATMscheduledCassette()
+                {
+                    ATMID = ATMRow.ATMID,
+                    MediaTypeValue = MediaTypeValue1,
+                    ScheduledValue = ScheduledValue1
+                });
+            }
+
+            if (MediaTypeValue2 != 0 && ScheduledValue2 != 0)
+            {
+                ATMscheduledCassettes.Add(new ATMscheduledCassette()
+                {
+                    ATMID = ATMRow.ATMID,
+                    MediaTypeValue = MediaTypeValue2,
+                    ScheduledValue = ScheduledValue2
+                });
+            }
 
             if (ATMDbRow is null)
             {
@@ -492,10 +552,6 @@ namespace ESR.DAL.ProcessUploadedFiles
             if (string.IsNullOrEmpty(excelFileColumns.BankID)) rejectedATMRow.Reason.Add("Bank ID column is empty");
             if (string.IsNullOrEmpty(excelFileColumns.BranchID)) rejectedATMRow.Reason.Add("Branch ID column is empty");
             if (string.IsNullOrEmpty(excelFileColumns.Frequency)) rejectedATMRow.Reason.Add("Frequency column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.MediaTypeVaueText1)) rejectedATMRow.Reason.Add("First media Type column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.ScheduledValueText1)) rejectedATMRow.Reason.Add("First media Type value column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.MediaTypeVaueText2)) rejectedATMRow.Reason.Add("Second media Type column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.ScheduledValueText2)) rejectedATMRow.Reason.Add("Second media Type value column is empty");
 
             if (db.Set<Bank>().Find(excelFileColumns.BankID) is null)
                 rejectedATMRow.Reason.Add("cannot find Bank ID " + excelFileColumns.BankID + " in the database");

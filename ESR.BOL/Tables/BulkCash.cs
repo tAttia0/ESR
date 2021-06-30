@@ -54,7 +54,7 @@ namespace ESR.BOL.Tables
         [Column(TypeName = "date")]
         [Display(Name = "Closed Date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
-        public DateTime? ClosedDate { get; set; }
+        public DateTime WorkingDay { get; set; }
 
         [ForeignKey(nameof(BulkCashNo))]
         public virtual ICollection<BulkCashMediaType> BulkCashMediaType { get; set; }
