@@ -11,7 +11,7 @@ namespace ESR.DAL.Tables
             return db.Set<Replenishment>()
                 .AsEnumerable()
                 .Where(WhereRow => WhereRow.vaultRecapDate != null)
-                .GroupBy(GroupByRow =>  GroupByRow.ScheduledDate.ToString("yyyy-MMM"))
+                .GroupBy(GroupByRow =>  GroupByRow.WorkingDay.GetValueOrDefault().ToString("yyyy-MMM"))
                 .Select(SelectRow => new CountOfReplenishment
                 {
                     GroupByFiled = SelectRow.Key,

@@ -46,9 +46,14 @@ namespace ESR.BOL.Tables
         public byte ReplenishmentTypeNo { get; set; }
 
         [Column(TypeName = "date")]
-        [Display(Name = "Scheduled Date")]
+        [Display(Name = "Working Day")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
-        public DateTime ScheduledDate { get; set; }
+        public DateTime? WorkingDay { get; set; }
+
+        [Column(TypeName = "date")]
+        [Display(Name = "Adjustment Working Day")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? AdjustmentWorkingDay { get; set; }
 
         [Column(TypeName = "date")]
         [Display(Name = "Settlement Date")]
@@ -103,9 +108,9 @@ namespace ESR.BOL.Tables
         {
             get
             {
-                if (ScheduledDate == null || SettlementDate == null) return 0;
+                if (WorkingDay == null || SettlementDate == null) return 0;
                 DateTime tempDate = (DateTime)SettlementDate;
-                return ScheduledDate.Subtract(tempDate).Days;
+                return WorkingDay.GetValueOrDefault().Subtract(tempDate).Days;
             }
         }
 
@@ -114,8 +119,8 @@ namespace ESR.BOL.Tables
         {
             get
             {
-                if (ScheduledDate == null) return 0;
-                return ScheduledDate.Subtract(DateTime.Now).Days;
+                if (WorkingDay.GetValueOrDefault() == default) return 0;
+                return WorkingDay.GetValueOrDefault().Subtract(DateTime.Now).Days;
             }
         }
 

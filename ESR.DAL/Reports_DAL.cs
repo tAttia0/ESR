@@ -35,13 +35,13 @@ namespace ESR.DAL
             if (filteredFields.VaultRecapDate == null)
             {
                 if (filteredFields.FromDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate >= filteredFields.FromDate).ToList();
+                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
 
                 if (filteredFields.ToDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate <= filteredFields.ToDate).ToList();
+                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
             }
             else
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.ScheduledDate == filteredFields.VaultRecapDate).ToList();
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.VaultRecapDate).ToList();
 
             return ReplenishmentRows;
         }
@@ -62,7 +62,7 @@ namespace ESR.DAL
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
-                    ReplenishmentDate = ParentRow.ScheduledDate,
+                    ReplenishmentDate = ParentRow.WorkingDay,
                     AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
                     ATMID = ParentRow.ATMID,
                     MediaTypeCodeCurrency = "USD",
@@ -154,7 +154,7 @@ namespace ESR.DAL
                     //BranchCity = SelectRow.ReplenishmentControl.Branch.CountyCity.CityName,
                     BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
 
-                    ReplenishmentDate = SelectRow.ScheduledDate,
+                    ReplenishmentDate = SelectRow.WorkingDay,
                     SelectRow.ATMID,
                     SelectRow.ControlID,
                     Cur = "US",
@@ -185,7 +185,7 @@ namespace ESR.DAL
                         ToDate = filteredFields?.ToDate,
                         Date = filteredFields?.VaultRecapDate,
 
-                        ReplenishmentDate = item.ReplenishmentDate.Date,
+                        ReplenishmentDate = item.ReplenishmentDate.GetValueOrDefault().Date,
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         CUR = item.Cur,
@@ -306,7 +306,7 @@ namespace ESR.DAL
                     //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
-                    ParentRow.ScheduledDate,
+                    ParentRow.WorkingDay,
                     ActualDate = ParentRow.SettlementDate,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
@@ -335,7 +335,7 @@ namespace ESR.DAL
                         ToDate = filteredFields?.ToDate,
                         Date = filteredFields?.VaultRecapDate,
 
-                        ScheduledDate = item.ScheduledDate,
+                        ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ActualDate = item.ActualDate,
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
@@ -366,7 +366,7 @@ namespace ESR.DAL
                     //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
-                    ParentRow.ScheduledDate,
+                    ParentRow.WorkingDay,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     MediaTypeCodeCurrency = "USD",
@@ -394,7 +394,7 @@ namespace ESR.DAL
                         ToDate = filteredFields?.ToDate,
                         Date = filteredFields?.VaultRecapDate,
 
-                        ScheduledDate = item.ScheduledDate,
+                        ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
@@ -423,7 +423,7 @@ namespace ESR.DAL
                     //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
-                    ParentRow.ScheduledDate,
+                    ParentRow.WorkingDay,
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     MediaTypeCodeCurrency = "USD",
@@ -447,7 +447,7 @@ namespace ESR.DAL
                         ToDate = filteredFields?.ToDate,
                         Date = filteredFields?.VaultRecapDate,
 
-                        ScheduledDate = item.ScheduledDate,
+                        ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
@@ -547,7 +547,7 @@ namespace ESR.DAL
                     ParentRow.ATMID,
                     ParentRow.ControlID,
                     ParentRow.SettlementDate,
-                    ParentRow.ScheduledDate,
+                    ParentRow.WorkingDay,
                     MediaTypeCodeCurrency = "USD",
                     ScheduledValue = ChiledRow.RequestedValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
@@ -576,7 +576,7 @@ namespace ESR.DAL
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
                         SettlementDate = item.SettlementDate,
-                        ScheduledDate = item.ScheduledDate,
+                        ScheduledDate = item.WorkingDay,
                         MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
                         ReplenishmentValue = item.ReplenishmentValue,
                         ScheduledValue = item.ScheduledValue,

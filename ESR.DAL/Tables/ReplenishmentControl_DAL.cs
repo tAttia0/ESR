@@ -287,7 +287,7 @@ namespace ESR.DAL.Tables
                 Replenishment replenishment = new Replenishment()
                 {
                     ReplenishmentNo = ReplenishmentNoCounter,
-                    ScheduledDate = ScheduledDate,
+                    //ScheduledDate = ScheduledDate,
                     BranchID = row.BranchID,                    
                     ATMID = ScheduleATMItem.ATMID,
                     ControlID = row.ControlID,
