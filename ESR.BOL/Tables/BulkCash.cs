@@ -72,7 +72,20 @@ namespace ESR.BOL.Tables
         [Display(Name = "Transfer Category Description")]
         public string TransferCategoryDescription => TransferCategory == null ? null : TransferCategory.Description;
 
+        [NotMapped]
+        public decimal BulkCashMediaTypeTotal
+        {
+            get
+            {
+                if (BulkCashMediaType == default) return 0;
+                if (BulkCashMediaType.Count == 0) return 0;
+                decimal Total = 0;
+                foreach (var item in BulkCashMediaType)
+                    Total += item.MediaValue;
+
+                return Total;
+            }
+        }
+
     }
-
-
 }
