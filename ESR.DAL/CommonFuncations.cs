@@ -13,9 +13,9 @@ namespace ESR.DAL
     public static class CommonFuncations
     {
         public static List<byte> MediaTypeValues = new List<byte>() { 1, 5, 10, 20, 50, 100 };
-        
-        //https://techbrij.com/pivot-c-array-datatable-convert-column-to-row-linq
-        
+
+        //https://stackoverflow.com/questions/35745186/c-sharp-linq-rows-to-column        
+
         public static dynamic[] ToPivotArray<T, TColumn, TRow, TData>(
             this IEnumerable<T> source,
             Func<T, TColumn> columnSelector,

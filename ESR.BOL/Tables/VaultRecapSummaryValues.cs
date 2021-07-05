@@ -1,10 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ESR.BOL.Tables
 {
     [Table("VAULTRECAPSUMMARYVALUES")]
-    public partial class VaultRecapSummaryValues
+    public partial class VaultRecapSummaryValues : IValidatableObject
     {
         [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Column(Order = 0)]
@@ -49,11 +50,36 @@ namespace ESR.BOL.Tables
         public decimal OutboundBulkMinusValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Display(Name = "Expected Physical Count")]
+        public decimal ExpectedPhysicalCountValue { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "(-) Emergency Cash Value")]
         public decimal EmergencyCashMinusValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "(-) Stage Cash Value")]
         public decimal StageCashMinusValue { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            var ValidExpectedPhysicalCount = ExpectedPhysicalCountValue == 
+                                            BeginningBulkCashPositionValue 
+                                            + InboundBulkPlusValue
+                                            + InboundResidualPlusValue
+                                            + AdjustmentPlusValue
+                                            - AdjustmentMinusValue
+                                            - OutboundReplenishmentMinusValue
+                                            - OutboundBulkMinusValue;
+
+            if (!ValidExpectedPhysicalCount)
+                yield return new ValidationResult("Expected Physical Count for media type (" + MediaTypeValue + ") not equal to Beginning Bulk Cash Position + Inbound Bulk + Inbound Residual + Adjustment - Adjustment - Outbound Replenishment - Outbound Bulk");
+
+
+            var ValidCashAvailable = ExpectedPhysicalCountValue - EmergencyCashMinusValue - StageCashMinusValue > 0;
+
+            if (!ValidCashAvailable)
+                yield return new ValidationResult("Cash Available for media type (" + MediaTypeValue + ") cannot be less than zero.");
+        }
     }
 }
