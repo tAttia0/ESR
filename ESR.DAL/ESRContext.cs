@@ -39,7 +39,7 @@ namespace ESR.DAL
                 string DatabaseServerName = ConfigurationManager.AppSettings["DatabaseServerName"];
                 if (isOracleDB)
                     //to be used with live server or production
-                    //return "DATA SOURCE=" + DatabaseServerName + ":1521/ESRT_NEW;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=ESRNCRDev$202006";
+                    //return "DATA SOURCE=" + DatabaseServerName + ":1521/ESRT_NEW;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=ESRNCRDev$202106";
 
                     //to be used with development
                     return "DATA SOURCE=localhost:1521/ORCLPDB;PERSIST SECURITY INFO=True;USER ID=ESR;PASSWORD=esr";

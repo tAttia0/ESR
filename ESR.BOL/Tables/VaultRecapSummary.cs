@@ -39,6 +39,9 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? ClosedDate { get; set; }
 
+        [ForeignKey(nameof(BranchID))]
+        public virtual Branch branch { get; set; }
+
         [ForeignKey(nameof(VaultRecapSummaryNo))]
         public virtual ICollection<VaultRecapSummaryValues> VaultRecapSummaryValues { get; set; }
 
