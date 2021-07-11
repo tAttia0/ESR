@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Xml.Serialization;
@@ -28,8 +29,21 @@ namespace ESR.BOL.Tables
         //[Index(IsUnique = true)]
         public string BranchName { get; set; }
 
+        [ForeignKey(nameof(BranchID))]
+        public virtual ICollection<ATM> ATMs { get; set; }
+
         [XmlIgnore]
         [ForeignKey(nameof(CITID))]
         public virtual CIT CIT { get; set; }
+
+        [NotMapped]
+        public int NoOfATMs
+        {
+            get
+            {
+                if (ATMs == null) return 0;
+                return ATMs.Count;
+            }
+        }
     }
 }
