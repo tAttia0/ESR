@@ -19,6 +19,18 @@ namespace ESR.DAL
 
         //}
 
+        public Stream GetVaultRecapReportPDF(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            var ReportData = ReportsObj.GetVaultRecapReport(filteredFields);
+            DataTable reportDataTable = GetReportDataTable(ReportData);
+
+            var reportDocument = new Reports.Documents.VaultRecapReport();
+
+            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+        }
+
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {
             var ReportData = ReportsObj.GetAdjustmentsReport(filteredFields);
@@ -112,16 +124,6 @@ namespace ESR.DAL
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
 
-        public Stream GetVaultRecapReportPDF(FilteredFields filteredFields)
-        {
-            var ReportData = ReportsObj.GetVaultRecapReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
-            var reportDocument = new Reports.Documents.VaultRecapReport();
-
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
-        }
-
         private Stream GenerateReport(ReportDocument reportDocument, DataTable reportDataTable, FilteredFields filteredFields)
         {
             if (reportDataTable.Rows.Count <= 0) throw new Exception("No Data are available to generate the report.");
@@ -129,16 +131,16 @@ namespace ESR.DAL
             reportDocument.SetDataSource(reportDataTable);
             reportDocument.Refresh();
 
-            if (filteredFields.FromDate != null)
-            {
-                TextObject TxtBeginDate = (TextObject)reportDocument.ReportDefinition.ReportObjects["TxtBeginDate"];
-                TxtBeginDate.Text = filteredFields.FromDate.GetValueOrDefault().ToString("MM/dd/yyyy");
-            }
-            if (filteredFields.ToDate != null)
-            {
-                TextObject TxtEndDate = (TextObject)reportDocument.ReportDefinition.ReportObjects["TxtEndDate"];
-                TxtEndDate.Text = filteredFields.ToDate.GetValueOrDefault().ToString("MM/dd/yyyy");
-            }
+            //if (filteredFields.FromDate != null)
+            //{
+            //    TextObject TxtBeginDate = (TextObject)reportDocument.ReportDefinition.ReportObjects["TxtBeginDate"];
+            //    TxtBeginDate.Text = filteredFields.FromDate.GetValueOrDefault().ToString("MM/dd/yyyy");
+            //}
+            //if (filteredFields.ToDate != null)
+            //{
+            //    TextObject TxtEndDate = (TextObject)reportDocument.ReportDefinition.ReportObjects["TxtEndDate"];
+            //    TxtEndDate.Text = filteredFields.ToDate.GetValueOrDefault().ToString("MM/dd/yyyy");
+            //}
 
             return reportDocument.ExportToStream(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat);
         }

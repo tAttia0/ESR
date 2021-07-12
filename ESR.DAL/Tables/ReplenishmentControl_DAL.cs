@@ -23,6 +23,7 @@ namespace ESR.DAL.Tables
         {
             this.branches = branches;
         }
+        
         public override IEnumerable<ReplenishmentControl> GetAll()
         {
             return db.ReplenishmentControl_DAL
@@ -243,7 +244,7 @@ namespace ESR.DAL.Tables
             if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
 
 
-            if (db.Set<ReplenishmentControl>().Any(x => x.ControlID == row.ControlID))
+            if (db.Set<ReplenishmentControl>().Any(x => x.ControlID == row.ControlID && x.BranchID == row.BranchID))
                 throw new Exception("Control ID for the selected date is already exists.");
 
             DateTime ScheduledDate;

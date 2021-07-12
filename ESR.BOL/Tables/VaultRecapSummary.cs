@@ -42,6 +42,9 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(BranchID))]
         public virtual Branch branch { get; set; }
 
+        [ForeignKey(nameof(BankID))]
+        public virtual Bank Bank { get; set; }
+
         [ForeignKey(nameof(VaultRecapSummaryNo))]
         public virtual ICollection<VaultRecapSummaryValues> VaultRecapSummaryValues { get; set; }
 

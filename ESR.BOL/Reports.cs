@@ -30,7 +30,7 @@ namespace ESR.BOL
 
         [Column(TypeName = "date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? Date { get; set; }
+        public DateTime? VaultRecapDate { get; set; }
 
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}")]
         public static DateTime? RunTime => DateTime.Now;
@@ -279,14 +279,16 @@ namespace ESR.BOL
     [NotMapped]
     public partial class VaultRecapReportTable : ReportHeader
     {        
-        public string MediaTypeCodeCurrency { get; set; }
+        public int MediaTypeValue { get; set; }
         
         public decimal? BeginBalanceValue { get; set; } = 0;
 
         public decimal? CashIn { get; set; } = 0;
 
         public decimal? CashOut { get; set; } = 0;
-        
+
+        public decimal? CashDepositIn { get; set; } = 0;
+
         public decimal? AdjustmentValuePlus { get; set; } = 0;
 
         public decimal? AdjustmentValueMinus { get; set; } = 0;

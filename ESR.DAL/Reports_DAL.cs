@@ -17,6 +17,64 @@ namespace ESR.DAL
 
         }
 
+        public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+
+            var vaultRecapSummary = db.Set<VaultRecapSummary>()
+                .Include(nameof(VaultRecapSummaryValues))
+                .Include(nameof(Bank))
+                .Include(nameof(Branch) + "." + nameof(CIT))
+                .Where(x => x.BranchID == filteredFields.BranchID)
+                .Where(x => x.BankID == filteredFields.BankID);
+
+            if (filteredFields.FromDate != null)
+                vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate);
+
+            if (filteredFields.ToDate != null)
+                vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate);
+
+            if (filteredFields.VaultRecapDate != null)
+                vaultRecapSummary.Where(x => x.VaultRecapSummaryDate == filteredFields.VaultRecapDate);
+
+            //vaultRecapSummary = vaultRecapSummary.ToList();
+
+            List<VaultRecapReportTable> VaultRecapReportRows = new List<VaultRecapReportTable>();
+
+            foreach (var vaultRecapRow in vaultRecapSummary)
+            {
+                foreach (var vaultRecapValueRow in vaultRecapRow.VaultRecapSummaryValues)
+                {
+                    VaultRecapReportRows.Add(new VaultRecapReportTable
+                    {
+                        BankID = vaultRecapRow.BankID,
+                        BankName = vaultRecapRow.Bank.BankName,
+                        CITName = vaultRecapRow.branch.CIT.CITName,
+                        BranchID = vaultRecapRow.BranchID,
+                        BranchCity = vaultRecapRow.branch.BranchName,
+                        FromDate = filteredFields.FromDate,
+                        ToDate = filteredFields.ToDate,
+                        VaultRecapDate = filteredFields.VaultRecapDate,
+                        
+                        MediaTypeValue = vaultRecapValueRow.MediaTypeValue,
+                        BeginBalanceValue = vaultRecapValueRow.BeginningBulkCashPositionValue,
+                        CashIn = vaultRecapValueRow.InboundBulkPlusValue,
+                        CashOut = vaultRecapValueRow.OutboundBulkMinusValue,
+                        CashDepositIn = vaultRecapValueRow.CashDepositPlusValue,
+                        AdjustmentValuePlus = vaultRecapValueRow.AdjustmentPlusValue,
+                        AdjustmentValueMinus = vaultRecapValueRow.AdjustmentMinusValue,
+                        ResidualValue = vaultRecapValueRow.InboundResidualPlusValue,
+                        ReplenishmentValue = vaultRecapValueRow.OutboundReplenishmentMinusValue,
+                        EndingBalanceValue = vaultRecapValueRow.ExpectedPhysicalCountValue,
+                        EmergencyCashValue = vaultRecapValueRow.EmergencyCashMinusValue,
+                        StageCashValue = vaultRecapValueRow.StageCashMinusValue,
+                        CashAvailableValue = vaultRecapValueRow.ExpectedPhysicalCountValue - vaultRecapValueRow.EmergencyCashMinusValue - vaultRecapValueRow.StageCashMinusValue
+                    });
+                }
+            }
+            return VaultRecapReportRows;
+        }
+
         private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)
         {
             List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
@@ -183,7 +241,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         ReplenishmentDate = item.ReplenishmentDate.GetValueOrDefault().Date,
                         ATMID = item.ATMID,
@@ -271,7 +329,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         RecapDate = item.RecapDate.Date,
                         CurrencySourceOrDestination = item.SourceDestination,
@@ -333,7 +391,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ActualDate = item.ActualDate,
@@ -392,7 +450,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
@@ -445,7 +503,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
@@ -571,7 +629,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
@@ -637,7 +695,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        Date = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.VaultRecapDate,
 
                         SettlementDate = item.SettlementDate,
                         VRDate = item.ReplenishedDate,
@@ -657,229 +715,6 @@ namespace ESR.DAL
 
             }
             return UnmatchedSettlementReportRows;
-        }
-
-        public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = db.Replenishment_DAL
-                .Include(nameof(ATM))
-                .Include(nameof(ATM) + "." + nameof(Bank))
-                .Include(nameof(ReplenishmentType))
-                .Include(nameof(ReplenishmentControl))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
-                .Include(nameof(ReplenishmentCassette))
-                .ToList()
-                //.Where(WhereRow => WhereRow.ReplenishedDate != null)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-                    Date = ParentRow.SettlementDate,
-
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
-                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    AdjustmentValuePlus = ChiledRow.AdjustmentReplenishedValue,
-                    AdjustmentValueMinus = ChiledRow.AdjustmentResidualValue,
-                    ChiledRow.ResidualValue,
-                    ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue))
-                });
-
-            var BulkCashRows = db.BulkCash_DAL
-                .Include(nameof(Bank))
-                .Include(nameof(Branch))
-                .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                .Include(nameof(BulkCashMediaType))
-                .ToList()
-                .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.BankID,
-                    ParentRow.Bank.BankName,
-                    ParentRow.Branch.CIT.CITName,
-                    ParentRow.BranchID,
-                    ParentRow.Branch.CITID,
-                    BranchCity = ParentRow.Branch.BranchName,
-                    ParentRow.BulkCashDate,
-
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
-                    ChiledRow.CashIn,
-                    ChiledRow.CashOut
-
-                });
-
-            //var EmergencyCashRows = db.EmergencyCash_DAL
-            //    .Include(nameof(Bank))
-            //    .Include(nameof(EmergencyCashMediaType))
-            //    .ToList()
-            //    .SelectMany(ParentRow => ParentRow.EmergencyCashMediaType, (ParentRow, ChiledRow) => new
-            //    {
-            //        ParentRow.BankID,
-            //        ParentRow.Bank.BankName,
-            //        ParentRow.Branch.CIT.CITName,
-            //        ParentRow.BranchID,
-            //        ParentRow.Branch.CITID,
-            //        BranchCity = ParentRow.Branch.BranchName,
-            //        ParentRow.EmergencyCashDate,
-
-            //        MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
-            //        ChiledRow.MediaValue,
-            //    });
-
-            var ReplenishmentBulkCashTable = ReplenishmentRows
-                .Join(BulkCashRows,
-                    LeftTable => LeftTable.MediaTypeCodeCurrency,
-                    RightTable => RightTable.MediaTypeCodeCurrency, (LeftTable, RightTable) => new
-                    {
-                        LeftTable.BankID,
-                        LeftTable.BankName,
-                        LeftTable.CITName,
-                        LeftTable.BranchID,
-                        LeftTable.CITID,
-                        LeftTable.BranchCity,
-                        LeftTable.Date,
-
-                        LeftTable.MediaTypeCodeCurrency,
-                        LeftTable.BeginBalanceValue,
-                        RightTable.CashIn,
-                        RightTable.CashOut,
-                        LeftTable.AdjustmentValueMinus,
-                        LeftTable.AdjustmentValuePlus,
-                        LeftTable.ResidualValue,
-                        LeftTable.ReplenishmentValue,
-                        LeftTable.EndingBalanceValue
-                    });
-
-
-            //var ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashTable
-            //    .DefaultIfEmpty()
-            //    .Join(EmergencyCashRows.DefaultIfEmpty(),
-            //        LeftTable => LeftTable.MediaTypeCodeCurrency,
-            //        RightTable => RightTable.MediaTypeCodeCurrency, (LeftTable, RightTable) => new
-            //        {
-            //            LeftTable.BankID,
-            //            LeftTable.BankName,
-            //            LeftTable.CITName,
-            //            LeftTable.BranchID,
-            //            LeftTable.CITID,
-            //            LeftTable.BranchCity,
-            //            LeftTable.Date,
-
-            //            LeftTable.MediaTypeCodeCurrency,
-            //            LeftTable.BeginBalanceValue,
-            //            LeftTable.CashIn,
-            //            LeftTable.CashOut,
-            //            LeftTable.AdjustmentValueMinus,
-            //            LeftTable.AdjustmentValuePlus,
-            //            LeftTable.ResidualValue,
-            //            LeftTable.ReplenishmentValue,
-            //            LeftTable.EndingBalanceValue,
-            //            RightTable.MediaValue,
-            //        });
-
-
-            if (filteredFields != null)
-            {
-                //if (filteredFields.BankID != null && filteredFields.BankID.Trim() != "")
-                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BankID == filteredFields.BankID);
-
-                //if (filteredFields.BranchID != null && filteredFields.BranchID.Trim() != "")
-                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.BranchID == filteredFields.BranchID);
-
-                //if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
-                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
-
-                //if (filteredFields.VaultRecapDate == null)
-                //{
-                //    if (filteredFields.FromDate != null)
-                //        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date >= filteredFields.FromDate);
-
-                //    if (filteredFields.ToDate != null)
-                //        ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date <= filteredFields.ToDate);
-                //}
-                //else
-                //    ReplenishmentBulkCashEmergencyCashTable = ReplenishmentBulkCashEmergencyCashTable.Where(WhereRow => WhereRow.Date == filteredFields.VaultRecapDate);
-
-            }
-
-            //var FinalTble = ReplenishmentBulkCashEmergencyCashTable
-            //    .GroupBy(GroupRow => new
-            //    {
-            //        GroupRow.BankID,
-            //        GroupRow.BankName,
-            //        GroupRow.BranchID,
-            //        GroupRow.CITID,
-            //        GroupRow.CITName,
-            //        GroupRow.BranchCity,
-            //        GroupRow.MediaTypeCodeCurrency
-
-            //    })
-            //    .Select(SelectRow => new
-            //    {
-
-            //        SelectRow.Key.BankID,
-            //        SelectRow.Key.BankName,
-            //        SelectRow.Key.BranchID,
-            //        SelectRow.Key.CITID,
-            //        SelectRow.Key.CITName,
-            //        SelectRow.Key.BranchCity,
-
-            //        SelectRow.Key.MediaTypeCodeCurrency,
-            //        BeginBalanceValue = SelectRow.Sum(SumRow => SumRow.BeginBalanceValue),
-            //        CashIn = SelectRow.Sum(SumRow => SumRow.CashIn),
-            //        CashOut = SelectRow.Sum(SumRow => SumRow.CashOut),
-            //        AdjustmentValueMinus = SelectRow.Sum(SumRow => SumRow.AdjustmentValueMinus),
-            //        AdjustmentValuePlus = SelectRow.Sum(SumRow => SumRow.AdjustmentValuePlus),
-            //        ResidualValue = SelectRow.Sum(SumRow => SumRow.ResidualValue),
-            //        ReplenishmentValue = SelectRow.Sum(SumRow => SumRow.ReplenishmentValue),
-            //        EndingBalanceValue = SelectRow.Sum(SumRow => SumRow.EndingBalanceValue),
-            //        EmergencyCashValue = SelectRow.Sum(SumRow => SumRow.MediaValue)
-            //    });
-
-            List<VaultRecapReportTable> VaultRecapReportRows = new List<VaultRecapReportTable>();
-
-            //if (FinalTble.Count() > 0)
-            {
-                //if (ReplenishmentBulkCashEmergencyCashTable.Count() > 0)
-                {
-                    //foreach (var item in FinalTble)
-                    //{
-
-                    //    VaultRecapReportRows.Add(new VaultRecapReportTable
-                    //    {
-                    //        BankID = item.BankID,
-                    //        BankName = item.BankName,
-                    //        BranchID = item.BranchID,
-                    //        BranchCity = item.BranchCity,
-                    //        CITID = item.CITID,
-                    //        CITName = item.CITName,
-                    //        FromDate = filteredFields?.FromDate,
-                    //        ToDate = filteredFields?.ToDate,
-                    //        Date = filteredFields?.VaultRecapDate,
-
-                    //        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                    //        BeginBalanceValue = item.BeginBalanceValue,
-                    //        CashIn = item.CashIn,
-                    //        CashOut = item.CashOut,
-                    //        AdjustmentValueMinus = item.AdjustmentValueMinus,
-                    //        AdjustmentValuePlus = item.AdjustmentValuePlus,
-                    //        ResidualValue = item.ResidualValue,
-                    //        ReplenishmentValue = item.ReplenishmentValue,
-                    //        EndingBalanceValue = item.EndingBalanceValue,
-                    //        EmergencyCashValue = item.EmergencyCashValue,
-                    //    });
-                    //}
-
-                }
-            }
-            return VaultRecapReportRows;
         }
 
         private string GetDifferentDaysString(int DifferentDays)
