@@ -12,7 +12,7 @@ namespace ESR.DAL
         {
             if (filteredFields == null) throw new ArgumentException("Please select filtered Fields");
             if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
-            if (filteredFields.BranchID == null || filteredFields.BranchID.Trim() == "") throw new ArgumentException("Please select filtered Branch");
+            if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0) throw new ArgumentException("Please select filtered Branch");
             if (filteredFields.VaultRecapDate == null && filteredFields.FromDate == null) throw new ArgumentException("Please select Date");
 
         }
@@ -25,7 +25,7 @@ namespace ESR.DAL
                 .Include(nameof(VaultRecapSummaryValues))
                 .Include(nameof(Bank))
                 .Include(nameof(Branch) + "." + nameof(CIT))
-                .Where(x => x.BranchID == filteredFields.BranchID)
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .Where(x => x.BankID == filteredFields.BankID);
 
             if (filteredFields.FromDate != null)
@@ -293,11 +293,9 @@ namespace ESR.DAL
                 if (filteredFields.BankID != null && filteredFields.BankID.Trim() != "")
                     ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.BankID == filteredFields.BankID);
 
-                if (filteredFields.BranchID != null && filteredFields.BranchID.Trim() != "")
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.BranchID == filteredFields.BranchID);
+                if (filteredFields.BranchIDs != null && filteredFields.BranchIDs.Count() != 0)
+                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID));
 
-                if (filteredFields.CITID != null && filteredFields.CITID.Trim() != "")
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.CITID == filteredFields.CITID);
 
                 if (filteredFields.VaultRecapDate == null)
                 {

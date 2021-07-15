@@ -1,10 +1,8 @@
 namespace ESR.DAL
 {
     using ESR.BOL.Tables;
-    using ESR.DWH;
     using Oracle.ManagedDataAccess.Client;
     using Oracle.ManagedDataAccess.EntityFramework;
-    using System;
     using System.Collections.Generic;
     using System.Configuration;
     using System.Data.Entity;

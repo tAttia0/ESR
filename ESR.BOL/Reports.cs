@@ -311,9 +311,7 @@ namespace ESR.BOL
     {
         public string BankID { get; set; }
 
-        public string BranchID { get; set; }
-
-        public string CITID { get; set; }
+        public List<string> BranchIDs { get; set; }
 
         [Column(TypeName = "date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
