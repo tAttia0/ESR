@@ -38,6 +38,30 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetVaultRecapReport")]
+        public IHttpActionResult GetVaultRecapReport([FromUri] FilteredFields filteredFields)
+        {
+            CurrentUserScreenName = "Vault Recap Report";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                Stream streamPDF = Obj_BAL.GetVaultRecapReportPDF(filteredFields);
+                string FileNamePDF = "VaultRecapReport.pdf";
+
+                SetResponse(FileNamePDF, streamPDF);
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                //return BadRequest(this.InternalServerError(G_Functions.GetExceptionError(e)));
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetAdjustmentsReport")]
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetAdjustmentsReport([FromUri]FilteredFields filteredFields)
@@ -256,34 +280,11 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        [HttpGet]
-        [Route(ControllerName.ReportsPDF + "/GetVaultRecapReport")]
-        [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetVaultRecapReport([FromUri]FilteredFields filteredFields)
-        {
-            CurrentUserScreenName = "Vault Recap Report";
-            //if (CurrentUserScreen == null) return Unauthorized();
-
-            try
-            {
-
-                Stream streamPDF = Obj_BAL.GetVaultRecapReportPDF(filteredFields);
-                string FileNamePDF = "VaultRecapReport.pdf";
-
-                SetResponse(FileNamePDF, streamPDF);
-                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
-            }
-
-            catch (System.Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
-
         private static void SetResponse(string fileNamePDF, Stream streamPDF)
         {
             HttpContext.Current.Response.Clear();
             streamPDF.CopyTo(HttpContext.Current.Response.OutputStream);
+            HttpContext.Current.Response.Headers.Set("access-control-allow-origin", "*");
 
             HttpContext.Current.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileNamePDF);
             HttpContext.Current.Response.ContentType = "application/pdf";

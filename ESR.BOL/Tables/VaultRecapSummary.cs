@@ -23,7 +23,6 @@ namespace ESR.BOL.Tables
         public string BranchID { get; set; }
 
         [Required]
-        [Index(IsUnique = true)]
         [Column(TypeName = "date")]
         [Display(Name = "Date")]
         public DateTime VaultRecapSummaryDate { get; set; }
