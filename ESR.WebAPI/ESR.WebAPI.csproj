@@ -233,7 +233,6 @@
     <Compile Include="Controllers\ReplenishmentControlController.cs" />
     <Compile Include="Controllers\ReplenishmentController.cs" />
     <Compile Include="Controllers\ReplenishmentTypeController.cs" />
-    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\TestController.cs" />
     <Compile Include="Controllers\TransferCategoryController.cs" />
     <Compile Include="Global.asax.cs">

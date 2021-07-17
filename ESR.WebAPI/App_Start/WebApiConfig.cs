@@ -66,12 +66,6 @@ namespace ESR.WebAPI
             );
 
             config.Routes.MapHttpRoute(
-                name: ControllerName.Reports,
-                routeTemplate: ControllerName.Reports,
-                defaults: new { controller = ControllerName.Reports }
-            );
-
-            config.Routes.MapHttpRoute(
                 name: ControllerName.ReportsPDF,
                 routeTemplate: ControllerName.ReportsPDF,
                 defaults: new { controller = ControllerName.ReportsPDF }

@@ -16,7 +16,6 @@ namespace ESR.WebAPI
         public const string TransferCategory = "TransferCategory";
         public const string UserAdmin = "Admin";
 
-        public const string Reports = "Reports";
         public const string ReportsPDF = "PDFReports";
 
         public const string Branch = "Branch";
@@ -36,7 +35,6 @@ namespace ESR.WebAPI
             TransferCategory,
             UserAdmin,
 
-            Reports,
             ReportsPDF,
 
             Branch,
