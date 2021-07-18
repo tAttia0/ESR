@@ -14,12 +14,13 @@ namespace ESR.DAL
                 throw new ArgumentException("Please select filtered Fields");
             if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
             if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0) throw new ArgumentException("Please select filtered Branch");
-            var temp = filteredFields.BranchIDs[0];
-            filteredFields.BranchIDs.Clear();
-            filteredFields.BranchIDs.AddRange(temp.Split(','));
+            filteredFields.BranchIDs = CommonFuncations.ConvertStringArrayToStringList(filteredFields.BranchIDs[0]);
+            //var temp = filteredFields.BranchIDs[0];
+            //filteredFields.BranchIDs.Clear();
+            //filteredFields.BranchIDs.AddRange(temp.Split(','));
         }
 
-        public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
+        private void CheckfilteredFieldsForVaultRecap(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
 
@@ -28,30 +29,40 @@ namespace ESR.DAL
                 if (filteredFields.FromDate == null || filteredFields.ToDate == null)
                     throw new ArgumentException("Please select Date Range or Vault Recap Date");
             }
+        }
+
+        private List<VaultRecapSummary> getVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
+        {
+            vaultRecapSummary = vaultRecapSummary
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
+                .Where(x => x.BankID == filteredFields.BankID)
+                .ToList();
+            
+            if (filteredFields.VaultRecapDate == null)
+            {
+                if (filteredFields.FromDate != null)
+                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate).ToList();
+
+                if (filteredFields.ToDate != null)
+                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate).ToList();
+            }
+            else
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.VaultRecapDate.GetValueOrDefault().ToString("yyyyMMdd")).ToList();
+
+            return vaultRecapSummary;
+        }
+
+        public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFieldsForVaultRecap(filteredFields);
 
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummaryValues))
                 .Include(nameof(Bank))
                 .Include(nameof(Branch) + "." + nameof(CIT))
-                .ToList()
-                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
-                .Where(x => x.BankID == filteredFields.BankID)
                 .ToList();
 
-            if (filteredFields.VaultRecapDate == null)
-            {
-                if (filteredFields.FromDate != null)
-                    vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate);
-
-                if (filteredFields.ToDate != null)
-                    vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate);
-            }
-            else
-                vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.VaultRecapDate.GetValueOrDefault().ToString("yyyyMMdd"));
-
-
-
-            vaultRecapSummary = vaultRecapSummary.ToList();
+            vaultRecapSummary = getVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
 
             List<VaultRecapReportTable> VaultRecapReportRows = new List<VaultRecapReportTable>();
 
@@ -87,6 +98,36 @@ namespace ESR.DAL
                 }
             }
             return VaultRecapReportRows;
+        }
+
+        public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
+        {
+            CheckfilteredFieldsForVaultRecap(filteredFields);
+
+            var vaultRecapSummary = db.Set<VaultRecapSummary>()
+                .Include(nameof(VaultRecapSummary.VaultRecapSummaryValues))
+                .ToList();
+
+            vaultRecapSummary = getVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
+
+            return vaultRecapSummary
+                .SelectMany(x => x.VaultRecapSummaryValues)
+                .GroupBy(x => true)
+                .Select(SelectRow => new VaultRecapSummaryValues {
+                    //VaultRecapSummaryNo = SelectRow.Key,
+                    BeginningBulkCashPositionValue = SelectRow.Sum(x => x.BeginningBulkCashPositionValue),
+                    InboundBulkPlusValue = SelectRow.Sum(x => x.InboundBulkPlusValue),
+                    InboundResidualPlusValue = SelectRow.Sum(x => x.InboundResidualPlusValue),
+                    CashDepositPlusValue = SelectRow.Sum(x => x.CashDepositPlusValue),
+                    AdjustmentPlusValue = SelectRow.Sum(x => x.AdjustmentPlusValue),
+                    AdjustmentMinusValue = SelectRow.Sum(x => x.AdjustmentMinusValue),
+                    OutboundReplenishmentMinusValue = SelectRow.Sum(x => x.OutboundReplenishmentMinusValue),
+                    OutboundBulkMinusValue = SelectRow.Sum(x => x.OutboundBulkMinusValue),
+                    EmergencyCashMinusValue = SelectRow.Sum(x => x.EmergencyCashMinusValue),
+                    StageCashMinusValue = SelectRow.Sum(x => x.StageCashMinusValue),
+                    ExpectedPhysicalCountValue = SelectRow.Sum(x => x.ExpectedPhysicalCountValue)
+                })
+                .FirstOrDefault();                          
         }
 
         private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)

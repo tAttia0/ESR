@@ -79,6 +79,16 @@ namespace ESR.DAL
             return ReturnedValue;
         }
 
+        public static List<String> ConvertStringArrayToStringList(string stringArray)
+        {
+            var tempList = new List<string>();
+            if(string.IsNullOrEmpty(stringArray)) return tempList;
+            if (stringArray.Length == 0) return tempList;
+            if(!stringArray.Any(x => x == ',')) return tempList;
 
+            tempList.AddRange(stringArray.Split(','));
+            return tempList;
+
+        }
     }
 }

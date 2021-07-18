@@ -1,5 +1,6 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
 using ESR.BOL;
+using ESR.BOL.Tables;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -37,6 +38,14 @@ namespace ESR.DAL
 
                 throw e;
             }
+        }
+
+        public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            return ReportsObj.GetVaultRecapTotalValues(filteredFields);
+
         }
 
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
