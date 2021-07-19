@@ -1,6 +1,7 @@
 ﻿using ESR.BOL;
 using ESR.BOL.Tables;
 using ESR.DAL;
+using System.Collections.Generic;
 using System.IO;
 
 namespace ESR.BAL
@@ -22,6 +23,11 @@ namespace ESR.BAL
         public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
         {
             return obj_DAL.GetVaultRecapTotalValues(filteredFields);
+        }
+
+        public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
+        {
+            return obj_DAL.GetVaultRecapTotalValuesDetails(filteredFields);
         }
 
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)

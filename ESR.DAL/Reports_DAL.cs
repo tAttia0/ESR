@@ -31,7 +31,7 @@ namespace ESR.DAL
             }
         }
 
-        private List<VaultRecapSummary> getVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
+        private List<VaultRecapSummary> getfilteredVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
         {
             vaultRecapSummary = vaultRecapSummary
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
@@ -62,13 +62,13 @@ namespace ESR.DAL
                 .Include(nameof(Branch) + "." + nameof(CIT))
                 .ToList();
 
-            vaultRecapSummary = getVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
+            vaultRecapSummary = getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
 
             List<VaultRecapReportTable> VaultRecapReportRows = new List<VaultRecapReportTable>();
 
             foreach (var vaultRecapRow in vaultRecapSummary)
             {
-                foreach (var vaultRecapValueRow in vaultRecapRow.VaultRecapSummaryValues)
+                foreach (var vaultRecapValueRow in vaultRecapRow.vaultRecapSummaryValues)
                 {
                     VaultRecapReportRows.Add(new VaultRecapReportTable
                     {
@@ -105,13 +105,13 @@ namespace ESR.DAL
             CheckfilteredFieldsForVaultRecap(filteredFields);
 
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
-                .Include(nameof(VaultRecapSummary.VaultRecapSummaryValues))
+                .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
                 .ToList();
 
-            vaultRecapSummary = getVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
+            vaultRecapSummary = getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
 
             return vaultRecapSummary
-                .SelectMany(x => x.VaultRecapSummaryValues)
+                .SelectMany(x => x.vaultRecapSummaryValues)
                 .GroupBy(x => true)
                 .Select(SelectRow => new VaultRecapSummaryValues {
                     //VaultRecapSummaryNo = SelectRow.Key,
@@ -128,6 +128,21 @@ namespace ESR.DAL
                     ExpectedPhysicalCountValue = SelectRow.Sum(x => x.ExpectedPhysicalCountValue)
                 })
                 .FirstOrDefault();                          
+        }
+
+        public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
+        {
+            CheckfilteredFieldsForVaultRecap(filteredFields);
+
+            var vaultRecapSummary = db.Set<VaultRecapSummary>()
+                .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
+                .Include(nameof(Bank))
+                .Include(nameof(Branch) + "." + nameof(CIT))
+                .ToList();
+
+            return getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields).ToList();
+
+
         }
 
         private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)

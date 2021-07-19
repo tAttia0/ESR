@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace ESR.BOL.Tables
 {
@@ -45,7 +46,19 @@ namespace ESR.BOL.Tables
         public virtual Bank Bank { get; set; }
 
         [ForeignKey(nameof(VaultRecapSummaryNo))]
-        public virtual ICollection<VaultRecapSummaryValues> VaultRecapSummaryValues { get; set; }
+        public virtual ICollection<VaultRecapSummaryValues> vaultRecapSummaryValues { get; set; }
+
+        public virtual decimal BeginningBulkCashPositionValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.BeginningBulkCashPositionValue);
+        public virtual decimal InboundBulkPlusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.InboundBulkPlusValue);
+        public virtual decimal InboundResidualPlusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.InboundResidualPlusValue);
+        public virtual decimal CashDepositPlusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.CashDepositPlusValue);
+        public virtual decimal AdjustmentPlusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.AdjustmentPlusValue);
+        public virtual decimal AdjustmentMinusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.AdjustmentMinusValue);
+        public virtual decimal OutboundReplenishmentMinusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.OutboundReplenishmentMinusValue);
+        public virtual decimal OutboundBulkMinusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.OutboundBulkMinusValue);
+        public virtual decimal EmergencyCashMinusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.EmergencyCashMinusValue);
+        public virtual decimal StageCashMinusValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.StageCashMinusValue);
+        public virtual decimal ExpectedPhysicalCountValueTotal => vaultRecapSummaryValues == null ? 0 : vaultRecapSummaryValues.Sum(x => x.ExpectedPhysicalCountValue);
 
     }
 

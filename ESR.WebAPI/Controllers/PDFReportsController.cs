@@ -3,6 +3,7 @@ using ESR.BAL;
 using ESR.BOL;
 using ESR.BOL.AccountModels;
 using ESR.BOL.Tables;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.IO;
 using System.Linq;
@@ -70,6 +71,22 @@ namespace ESR.WebAPI.Controllers
             try
             {
                 VaultRecapSummaryValues rows = Obj_BAL.GetVaultRecapTotalValues(filteredFields);
+                if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetVaultRecapTotalValuesDetails")]
+        [ResponseType(typeof(List<VaultRecapSummary>))]
+        public IHttpActionResult GetVaultRecapTotalValuesDetails([FromUri] FilteredFields filteredFields)
+        {
+            try
+            {
+                List<VaultRecapSummary> rows = Obj_BAL.GetVaultRecapTotalValuesDetails(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)

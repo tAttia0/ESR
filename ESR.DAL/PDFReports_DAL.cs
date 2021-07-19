@@ -48,6 +48,14 @@ namespace ESR.DAL
 
         }
 
+        public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            return ReportsObj.GetVaultRecapTotalValuesDetails(filteredFields);
+
+        }
+
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {
             var ReportData = ReportsObj.GetAdjustmentsReport(filteredFields);
