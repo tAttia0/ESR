@@ -84,8 +84,11 @@ namespace ESR.DAL
             var tempList = new List<string>();
             if(string.IsNullOrEmpty(stringArray)) return tempList;
             if (stringArray.Length == 0) return tempList;
-            if(!stringArray.Any(x => x == ',')) return tempList;
-
+            if (!stringArray.Any(x => x == ','))
+            {
+                tempList.Add(stringArray);
+                return tempList;
+            }
             tempList.AddRange(stringArray.Split(','));
             return tempList;
 

@@ -15,6 +15,7 @@ namespace ESR.DAL
             if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
             if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0) throw new ArgumentException("Please select filtered Branch");
             filteredFields.BranchIDs = CommonFuncations.ConvertStringArrayToStringList(filteredFields.BranchIDs[0]);
+            
             //var temp = filteredFields.BranchIDs[0];
             //filteredFields.BranchIDs.Clear();
             //filteredFields.BranchIDs.AddRange(temp.Split(','));
@@ -145,35 +146,6 @@ namespace ESR.DAL
 
         }
 
-        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)
-        {
-            List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
-                .Include(nameof(ATM))
-                .Include(nameof(ATM) + "." + nameof(Bank))
-                .Include(nameof(ReplenishmentType))
-                .Include(nameof(ReplenishmentControl))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
-                .Include(nameof(ReplenishmentCassette))
-                //.Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
-                //.Where(WhereRow => WhereRow.ReplenishmentControl.BranchID == filteredFields.BranchID)
-                //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
-                .ToList();
-            //DbFunctions.TruncateTime()
-            if (filteredFields.VaultRecapDate == null)
-            {
-                if (filteredFields.FromDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
-
-                if (filteredFields.ToDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
-            }
-            else
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.VaultRecapDate).ToList();
-
-            return ReplenishmentRows;
-        }
-
         public ICollection<AdjustmentsReportTable> GetAdjustmentsReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
@@ -237,6 +209,35 @@ namespace ESR.DAL
 
             //}
             return AdjustmentsReportRows;
+        }
+
+        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)
+        {
+            List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
+                .Include(nameof(ATM))
+                .Include(nameof(ATM) + "." + nameof(Bank))
+                .Include(nameof(ReplenishmentType))
+                .Include(nameof(ReplenishmentControl))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
+                .Include(nameof(ReplenishmentCassette))
+                //.Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
+                //.Where(WhereRow => WhereRow.ReplenishmentControl.BranchID == filteredFields.BranchID)
+                //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
+                .ToList();
+            //DbFunctions.TruncateTime()
+            if (filteredFields.VaultRecapDate == null)
+            {
+                if (filteredFields.FromDate != null)
+                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
+
+                if (filteredFields.ToDate != null)
+                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
+            }
+            else
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.VaultRecapDate).ToList();
+
+            return ReplenishmentRows;
         }
 
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
