@@ -25,7 +25,7 @@ namespace ESR.DAL
         {
             CheckfilteredFields(filteredFields);
 
-            if (filteredFields.VaultRecapDate == null)
+            if (filteredFields.WorkingDay == null)
             {
                 if (filteredFields.FromDate == null || filteredFields.ToDate == null)
                     throw new ArgumentException("Please select Date Range or Vault Recap Date");
@@ -39,7 +39,7 @@ namespace ESR.DAL
                 .Where(x => x.BankID == filteredFields.BankID)
                 .ToList();
             
-            if (filteredFields.VaultRecapDate == null)
+            if (filteredFields.WorkingDay == null)
             {
                 if (filteredFields.FromDate != null)
                     vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate).ToList();
@@ -48,7 +48,7 @@ namespace ESR.DAL
                     vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate).ToList();
             }
             else
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.VaultRecapDate.GetValueOrDefault().ToString("yyyyMMdd")).ToList();
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.WorkingDay.GetValueOrDefault().ToString("yyyyMMdd")).ToList();
 
             return vaultRecapSummary;
         }
@@ -80,7 +80,7 @@ namespace ESR.DAL
                         BranchCity = vaultRecapRow.branch.BranchName,
                         FromDate = filteredFields.FromDate,
                         ToDate = filteredFields.ToDate,
-                        VaultRecapDate = filteredFields.VaultRecapDate,
+                        VaultRecapDate = filteredFields.WorkingDay,
                         
                         MediaTypeValue = vaultRecapValueRow.MediaTypeValue,
                         BeginBalanceValue = vaultRecapValueRow.BeginningBulkCashPositionValue,
@@ -226,7 +226,7 @@ namespace ESR.DAL
                 //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
                 .ToList();
             //DbFunctions.TruncateTime()
-            if (filteredFields.VaultRecapDate == null)
+            if (filteredFields.WorkingDay == null)
             {
                 if (filteredFields.FromDate != null)
                     ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
@@ -235,7 +235,7 @@ namespace ESR.DAL
                     ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
             }
             else
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.VaultRecapDate).ToList();
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.WorkingDay).ToList();
 
             return ReplenishmentRows;
         }
@@ -312,7 +312,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         ReplenishmentDate = item.ReplenishmentDate.GetValueOrDefault().Date,
                         ATMID = item.ATMID,
@@ -368,7 +368,7 @@ namespace ESR.DAL
                     ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID));
 
 
-                if (filteredFields.VaultRecapDate == null)
+                if (filteredFields.WorkingDay == null)
                 {
                     if (filteredFields.FromDate != null)
                         ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate >= filteredFields.FromDate);
@@ -377,7 +377,7 @@ namespace ESR.DAL
                         ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate <= filteredFields.ToDate);
                 }
                 else
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate == filteredFields.VaultRecapDate);
+                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate == filteredFields.WorkingDay);
 
             }
 
@@ -398,7 +398,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         RecapDate = item.RecapDate.Date,
                         CurrencySourceOrDestination = item.SourceDestination,
@@ -460,7 +460,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ActualDate = item.ActualDate,
@@ -519,7 +519,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
@@ -572,7 +572,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         ScheduledDate = item.WorkingDay.GetValueOrDefault(),
                         ATMID = item.ATMID,
@@ -698,7 +698,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         ATMID = item.ATMID,
                         ControlID = item.ControlID,
@@ -764,7 +764,7 @@ namespace ESR.DAL
                         CITName = item.CITName,
                         FromDate = filteredFields?.FromDate,
                         ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.VaultRecapDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
 
                         SettlementDate = item.SettlementDate,
                         VRDate = item.ReplenishedDate,
