@@ -157,10 +157,9 @@ namespace ESR.DAL
                     BankID = ParentRow.ATM.BankID,
                     BankName = ParentRow.ATM.Bank.BankName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
 
                     ReplenishmentDate = ParentRow.WorkingDay,
                     AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
@@ -175,39 +174,6 @@ namespace ESR.DAL
                 .OrderBy(x => x.ATMID)
                 .ToList();
 
-
-            //To be Continue
-            //List<AdjustmentsReportTable> AdjustmentsReportRows = SetReportRows<AdjustmentsReportTable>(ViewReplenishmentRows) ;
-
-            //List<AdjustmentsReportTable> AdjustmentsReportRows = new List<AdjustmentsReportTable>();
-            //if (ReplenishmentRows.Count() > 0)
-            //{
-            //    foreach (var item in ReplenishmentRows)
-            //    {
-
-            //        AdjustmentsReportRows.Add(new AdjustmentsReportTable
-            //        {
-            //            BankID = item.BankID,
-            //            BankName = item.BankName,
-            //            BranchID = item.BranchID,
-            //            BranchCity = item.BranchCity,
-            //            CITID = item.CITID,
-            //            CITName = item.CITName,
-            //            FromDate = filteredFields?.FromDate,
-            //            ToDate = filteredFields?.ToDate,
-            //            Date = filteredFields?.Date,
-
-            //            ReplenishmentDate = item.ReplenishmentDate.Date,
-            //            AdjustmentDate = item.AdjustmentDate,
-            //            ATMID = item.ATMID,
-            //            Comments = item.Comments,
-            //            MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-            //            ReplenishmentValueAdjustment = item.ReplenishmentValueAdjustment,
-            //            ReplenishmentResidualAdjustment = item.ReplenishmentResidualAdjustment,
-            //        });
-            //    }
-
-            //}
             return AdjustmentsReportRows;
         }
 
