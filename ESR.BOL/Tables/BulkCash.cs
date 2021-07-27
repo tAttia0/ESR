@@ -56,6 +56,11 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime WorkingDay { get; set; }
 
+        [Column(TypeName = "date")]
+        [Display(Name = "vault Recap Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? vaultRecapDate { get; set; }
+
         [ForeignKey(nameof(BulkCashNo))]
         public virtual ICollection<BulkCashMediaType> BulkCashMediaType { get; set; }
 
