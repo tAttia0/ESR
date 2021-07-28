@@ -39,7 +39,7 @@ namespace ESR.DAL.Tables
         public override ReplenishmentControl GetByID(object RowID1, object RowID2)
         {
             //TODO: ajdust order by ReplenishmentCassette
-            return db.ReplenishmentControl_DAL
+            var ReplenishmentControlRow = db.ReplenishmentControl_DAL
                 .Include(nameof(Replenishment))
                 .Include(nameof(Replenishment) + "." + nameof(ATM))
                 .Include(nameof(Replenishment) + "." + nameof(ReplenishmentType))
@@ -49,8 +49,14 @@ namespace ESR.DAL.Tables
                 .Include(nameof(Branch) + "." + nameof(CIT))
                 .ToList()
                 .Where(x => branches.Any(y => y == x.BranchID))
-                .FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString())
-                ;
+                .FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString());
+
+            foreach (var Replenishment in ReplenishmentControlRow.Replenishment)
+            {
+                Replenishment.ReplenishmentCassette = Replenishment.ReplenishmentCassette.OrderBy(x => x.MediaTypeValue).ToList();
+            }
+
+            return ReplenishmentControlRow;
         }
 
         public IEnumerable<ReplenishmentControl> GetByBranchID(string BranchID)

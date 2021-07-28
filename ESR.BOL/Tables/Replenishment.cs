@@ -163,6 +163,34 @@ namespace ESR.BOL.Tables
         }
 
         [NotMapped]
+        [Display(Name = "Total Adjustment Replenished Value")]
+        [DisplayFormat(DataFormatString = "{#,##0.00}")]
+        public decimal TotalAdjustmentReplenishedValue
+        {
+            get
+            {
+                if (ReplenishmentCassette is null) return 0;
+                return ReplenishmentCassette
+                    .Where(WhereRow => WhereRow.ReplenishmentNo == ReplenishmentNo)
+                    .Sum(SumRow => SumRow.AdjustmentReplenishedValue.GetValueOrDefault());
+            }
+        }
+
+        [NotMapped]
+        [Display(Name = "Total Adjustment Residual Value")]
+        [DisplayFormat(DataFormatString = "{#,##0.00}")]
+        public decimal TotalAdjustmentResidualValue
+        {
+            get
+            {
+                if (ReplenishmentCassette is null) return 0;
+                return ReplenishmentCassette
+                    .Where(WhereRow => WhereRow.ReplenishmentNo == ReplenishmentNo)
+                    .Sum(SumRow => SumRow.AdjustmentResidualValue.GetValueOrDefault());
+            }
+        }
+
+        [NotMapped]
         [Display(Name = "Over or short value")]
         public decimal OverOrShortValue => EndingBalanceValue.GetValueOrDefault(0) - TotalResidualValue;
 
