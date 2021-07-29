@@ -58,6 +58,8 @@ namespace ESR.DAL
 
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetAdjustmentsReport(filteredFields);
             
             DataTable reportDataTable = GetReportDataTable(ReportData);
@@ -66,6 +68,18 @@ namespace ESR.DAL
             
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
 
+        }
+
+        public Stream GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            var ReportData = ReportsObj.GetBulkAcknowledgmentReport(filteredFields);
+            DataTable reportDataTable = GetReportDataTable(ReportData);
+
+            var reportDocument = new Reports.Documents.BulkAcknowledgmentReport();
+
+            return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
 
         public Stream GetOutOfBalanceReportPDF(FilteredFields filteredFields)
@@ -77,16 +91,6 @@ namespace ESR.DAL
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
 
-        }
-
-        public Stream GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
-        {
-            var ReportData = ReportsObj.GetBulkAcknowledgmentReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
-            var reportDocument = new Reports.Documents.BulkAcknowledgmentReport();
-
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
 
         public Stream GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)

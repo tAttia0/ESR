@@ -14,22 +14,14 @@ namespace ESR.DAL
                 throw new ArgumentException("Please select filtered Fields");
             if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
             if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0) throw new ArgumentException("Please select filtered Branch");
-            filteredFields.BranchIDs = CommonFuncations.ConvertStringArrayToStringList(filteredFields.BranchIDs[0]);
-            
-            //var temp = filteredFields.BranchIDs[0];
-            //filteredFields.BranchIDs.Clear();
-            //filteredFields.BranchIDs.AddRange(temp.Split(','));
+            filteredFields.BranchIDs = CommonFuncations.ConvertStringArrayToStringList(filteredFields.BranchIDs[0]);            
         }
 
         private void CheckfilteredFieldsForVaultRecap(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
 
-            if (filteredFields.WorkingDay == null)
-            {
-                if (filteredFields.FromDate == null || filteredFields.ToDate == null)
-                    throw new ArgumentException("Please select Date Range or Vault Recap Date");
-            }
+            if (filteredFields.WorkingDay == null) CheckfilteredFieldsDateRange(filteredFields);            
         }
 
         private List<VaultRecapSummary> getfilteredVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
@@ -150,8 +142,17 @@ namespace ESR.DAL
         {
             CheckfilteredFields(filteredFields);
 
-            List<AdjustmentsReportTable> AdjustmentsReportRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.vaultRecapAdjustmentDate != null)
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            if (filteredFields.FromDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+
+            if (filteredFields.ToDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
+
+            List<AdjustmentsReportTable> AdjustmentsReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new AdjustmentsReportTable
                 {
                     BankID = ParentRow.ATM.BankID,
@@ -160,6 +161,9 @@ namespace ESR.DAL
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+                    VaultRecapDate = null,
 
                     ReplenishmentDate = ParentRow.WorkingDay,
                     AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
@@ -177,6 +181,12 @@ namespace ESR.DAL
             return AdjustmentsReportRows;
         }
 
+        private void CheckfilteredFieldsDateRange(FilteredFields filteredFields)
+        {
+            if (filteredFields.FromDate == null || filteredFields.ToDate == null)
+                throw new ArgumentException("Please select Date Range");
+        }
+
         private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)
         {
             List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
@@ -187,23 +197,93 @@ namespace ESR.DAL
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
                 .Include(nameof(ReplenishmentCassette))
-                //.Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
-                //.Where(WhereRow => WhereRow.ReplenishmentControl.BranchID == filteredFields.BranchID)
-                //.Where(WhereRow => WhereRow.CITID == filteredFields.CITID)
+                .Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
+                .ToList()
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .ToList();
             //DbFunctions.TruncateTime()
-            if (filteredFields.WorkingDay == null)
-            {
-                if (filteredFields.FromDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
-
-                if (filteredFields.ToDate != null)
-                    ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
-            }
-            else
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay == filteredFields.WorkingDay).ToList();
 
             return ReplenishmentRows;
+        }
+
+        public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            List<BulkCash> BulkCashRows = db.Set<BulkCash>()
+                .Include(nameof(Bank))
+                .Include(nameof(Branch))
+                .Include(nameof(TransferCategory))
+                .Include(nameof(Branch) + "." + nameof(Branch.CIT))
+                .Include(nameof(BulkCashMediaType))
+                .ToList()
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
+                .ToList();
+
+            if (filteredFields.FromDate != null)
+                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate >= filteredFields.FromDate).ToList();
+
+            if (filteredFields.ToDate != null)
+                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate <= filteredFields.ToDate).ToList();
+
+            var ViewBulkCashRows = BulkCashRows
+                .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
+                {
+                    ParentRow.BankID,
+                    BankName = ParentRow.Bank.BankName,
+                    CITName = ParentRow.Branch.CIT.CITName,
+                    ParentRow.BranchID,
+                    ParentRow.Branch.CIT.CITID,
+                    BranchCity = ParentRow.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+
+                    RecapDate = ParentRow.BulkCashDate,
+                    ParentRow.SourceDestination,
+                    //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
+                    SourceOrDestinationLocation = ParentRow.Branch.BranchName,
+                    TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
+                    MediaTypeCodeCurrency = "USD",
+                    ChiledRow.CashIn,
+                    ChiledRow.CashOut,
+                    ParentRow.TransferCategoryDescription
+
+                });
+
+            List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = new List<BulkAcknowledgmentReportTable>();
+
+            if (ViewBulkCashRows.Count() > 0)
+            {
+                foreach (var item in ViewBulkCashRows)
+                {
+
+                    bulkAcknowledgmentReportRows.Add(new BulkAcknowledgmentReportTable
+                    {
+                        BankID = item.BankID,
+                        BankName = item.BankName,
+                        BranchID = item.BranchID,
+                        BranchCity = item.BranchCity,
+                        CITID = item.CITID,
+                        CITName = item.CITName,
+                        FromDate = filteredFields?.FromDate,
+                        ToDate = filteredFields?.ToDate,
+                        VaultRecapDate = filteredFields?.WorkingDay,
+
+                        RecapDate = item.RecapDate.Date,
+                        CurrencySourceOrDestination = item.SourceDestination,
+                        SourceOrDestinationLocation = item.SourceOrDestinationLocation,
+                        TransferCode = item.TransferCode,
+                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
+                        CashIn = item.CashIn,
+                        CashOut = item.CashOut,
+                        TransferCategory = item.TransferCategoryDescription
+                    });
+                }
+                //bulkAcknowledgmentReportRows.TotalCashIn = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashIn);
+                //bulkAcknowledgmentReportRows.TotalCashOut = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashOut);
+            }
+            return bulkAcknowledgmentReportRows;
         }
 
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
@@ -292,94 +372,6 @@ namespace ESR.DAL
 
             }
             return OutOfBalanceReportRow;
-        }
-
-        public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
-        {
-            var ViewBulkCashRows = db.BulkCash_DAL
-                .Include(nameof(Bank))
-                .Include(nameof(Branch))
-                .Include(nameof(TransferCategory))
-                .Include(nameof(Branch) + "." + nameof(Branch.CIT))
-                .Include(nameof(BulkCashMediaType))
-                .ToList()
-                .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.BankID,
-                    BankName = ParentRow.Bank.BankName,
-                    CITName = ParentRow.Branch.CIT.CITName,
-                    ParentRow.BranchID,
-                    ParentRow.Branch.CIT.CITID,
-                    //BranchCity = ParentRow.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.Branch.BranchName,
-
-                    RecapDate = ParentRow.BulkCashDate,
-                    ParentRow.SourceDestination,
-                    //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
-                    SourceOrDestinationLocation = ParentRow.Branch.BranchName,
-                    TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
-                    MediaTypeCodeCurrency = "USD",
-                    ChiledRow.CashIn,
-                    ChiledRow.CashOut,
-                    ParentRow.TransferCategoryDescription
-
-                });
-
-            if (filteredFields != null)
-            {
-                if (filteredFields.BankID != null && filteredFields.BankID.Trim() != "")
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.BankID == filteredFields.BankID);
-
-                if (filteredFields.BranchIDs != null && filteredFields.BranchIDs.Count() != 0)
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID));
-
-
-                if (filteredFields.WorkingDay == null)
-                {
-                    if (filteredFields.FromDate != null)
-                        ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate >= filteredFields.FromDate);
-
-                    if (filteredFields.ToDate != null)
-                        ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate <= filteredFields.ToDate);
-                }
-                else
-                    ViewBulkCashRows = ViewBulkCashRows.Where(WhereRow => WhereRow.RecapDate == filteredFields.WorkingDay);
-
-            }
-
-            List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = new List<BulkAcknowledgmentReportTable>();
-
-            if (ViewBulkCashRows.Count() > 0)
-            {
-                foreach (var item in ViewBulkCashRows)
-                {
-
-                    bulkAcknowledgmentReportRows.Add(new BulkAcknowledgmentReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        RecapDate = item.RecapDate.Date,
-                        CurrencySourceOrDestination = item.SourceDestination,
-                        SourceOrDestinationLocation = item.SourceOrDestinationLocation,
-                        TransferCode = item.TransferCode,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        CashIn = item.CashIn,
-                        CashOut = item.CashOut,
-                        TransferCategory = item.TransferCategoryDescription
-                    });
-                }
-                //bulkAcknowledgmentReportRows.TotalCashIn = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashIn);
-                //bulkAcknowledgmentReportRows.TotalCashOut = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashOut);
-            }
-            return bulkAcknowledgmentReportRows;
         }
 
         public ICollection<EarlyLateSettlementReportTable> GetEarlyLateSettlementReport(FilteredFields filteredFields)

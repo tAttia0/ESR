@@ -110,10 +110,7 @@ namespace ESR.WebAPI.Controllers
                 string FileNamePDF = "AdjustmentsReport.pdf";
                 
                 SetResponse(FileNamePDF, streamPDF);
-                if (streamPDF == null) 
-                    return StatusCode(HttpStatusCode.NoContent); 
-                else 
-                    return Ok(streamPDF);
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
             catch (System.Exception e)
