@@ -96,6 +96,8 @@ namespace ESR.DAL
 
         public Stream GetOutOfBalanceReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetOutOfBalanceReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 

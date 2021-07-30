@@ -146,12 +146,6 @@ namespace ESR.DAL
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
-            if (filteredFields.FromDate != null)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
-
-            if (filteredFields.ToDate != null)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
-
             List<AdjustmentsReportTable> AdjustmentsReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new AdjustmentsReportTable
                 {
@@ -202,6 +196,11 @@ namespace ESR.DAL
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .ToList();
             //DbFunctions.TruncateTime()
+            if (filteredFields.FromDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+
+            if (filteredFields.ToDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
 
             return ReplenishmentRows;
         }
@@ -292,11 +291,6 @@ namespace ESR.DAL
             CheckfilteredFieldsDateRange(filteredFields);
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
-            if (filteredFields.FromDate != null)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
-
-            if (filteredFields.ToDate != null)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
 
             List<SettlementReportTable> SettlementReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
@@ -329,6 +323,39 @@ namespace ESR.DAL
             return SettlementReportRows;
         }
 
+        public ICollection<OutOfBalanceReportTable> GetOutOfBalanceReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            List<OutOfBalanceReportTable> OutOfBalanceReportRow = GetReplenishmentRows(filteredFields)
+                .Select(SelectRow => new OutOfBalanceReportTable
+                {
+                    BankID = SelectRow.ATM.BankID,
+                    BankName = SelectRow.ATM.Bank.BankName,
+                    CITName = SelectRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = SelectRow.ReplenishmentControl.BranchID,
+                    CITID = SelectRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+
+                    CUR = "US",
+                    ReplenishmentDate = SelectRow.WorkingDay,
+                    ATMID = SelectRow.ATMID,
+                    ControlID = SelectRow.ControlID,
+                    ReplenishmentType = SelectRow.ReplenishmentType.Description,
+                    EndingBalanceValue = SelectRow.EndingBalanceValue,
+                    ResidualValue = SelectRow.ReplenishmentCassette.Sum(SumRow => SumRow.ResidualValue)
+
+                })
+                .ToList();
+
+            return OutOfBalanceReportRow;
+        }
+
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
         {
             //To be Continue
@@ -357,66 +384,6 @@ namespace ESR.DAL
 
         }
         
-        public ICollection<OutOfBalanceReportTable> GetOutOfBalanceReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Select(SelectRow => new
-                {
-                    SelectRow.ATM.BankID,
-                    SelectRow.ATM.Bank.BankName,
-                    SelectRow.ReplenishmentControl.Branch.CIT.CITName,
-                    SelectRow.ReplenishmentControl.BranchID,
-                    SelectRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = SelectRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
-
-                    ReplenishmentDate = SelectRow.WorkingDay,
-                    SelectRow.ATMID,
-                    SelectRow.ControlID,
-                    Cur = "US",
-                    //Cur = SelectRow.ReplenishmentCassette.FirstOrDefault().MediaType.Code,
-                    ReplenishmentTypeDescription = SelectRow.ReplenishmentType.Description,
-                    SelectRow.EndingBalanceValue,
-                    TotalResidualValue = SelectRow.ReplenishmentCassette.Sum(SumRow => SumRow.ResidualValue)
-
-                });
-
-            List<OutOfBalanceReportTable> OutOfBalanceReportRow = new List<OutOfBalanceReportTable>();
-
-            if (ReplenishmentRows.Count() > 0)
-            {
-
-                foreach (var item in ReplenishmentRows)
-                {
-
-                    OutOfBalanceReportRow.Add(new OutOfBalanceReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        ReplenishmentDate = item.ReplenishmentDate.GetValueOrDefault().Date,
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        CUR = item.Cur,
-                        ReplenishmentType = item.ReplenishmentTypeDescription,
-                        EndingBalanceValue = item.EndingBalanceValue,
-                        ResidualValue = item.TotalResidualValue
-                    });
-                }
-
-            }
-            return OutOfBalanceReportRow;
-        }
-
         public ICollection<EarlyLateSettlementReportTable> GetEarlyLateSettlementReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
