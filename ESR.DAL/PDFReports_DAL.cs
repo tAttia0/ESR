@@ -109,6 +109,8 @@ namespace ESR.DAL
 
         public Stream GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetEarlyLateSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 

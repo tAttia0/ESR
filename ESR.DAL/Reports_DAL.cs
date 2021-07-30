@@ -330,7 +330,7 @@ namespace ESR.DAL
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
-            List<OutOfBalanceReportTable> OutOfBalanceReportRow = GetReplenishmentRows(filteredFields)
+            List<OutOfBalanceReportTable> OutOfBalanceReportRow = ReplenishmentRows
                 .Select(SelectRow => new OutOfBalanceReportTable
                 {
                     BankID = SelectRow.ATM.BankID,
@@ -354,6 +354,38 @@ namespace ESR.DAL
                 .ToList();
 
             return OutOfBalanceReportRow;
+        }
+
+        public ICollection<EarlyLateSettlementReportTable> GetEarlyLateSettlementReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            List<EarlyLateSettlementReportTable> EarlyLateSettlementReportRows = ReplenishmentRows
+                .Where(WhereRow => WhereRow.DifferentDays != 0)
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
+                EarlyLateSettlementReportTable {
+
+                    BankID = ParentRow.ReplenishmentControl.BankID,
+                    BankName = ParentRow.ReplenishmentControl.Bank.BankName,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
+
+                    ScheduledDate = ParentRow.WorkingDay.GetValueOrDefault(),
+                    ActualDate = ParentRow.SettlementDate,
+                    ATMID = ParentRow.ATMID,
+                    ControlID = ParentRow.ControlID,
+                    MediaTypeCodeCurrency = "USD",
+                    ReplenishmentValue = ChiledRow.ReplenishedValue,
+                    DifferentDays = GetDifferentDaysString(ParentRow.DifferentDays)
+                })
+                .ToList();
+
+            return EarlyLateSettlementReportRows;
         }
 
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
@@ -384,67 +416,6 @@ namespace ESR.DAL
 
         }
         
-        public ICollection<EarlyLateSettlementReportTable> GetEarlyLateSettlementReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.DifferentDays != 0)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-
-                    ParentRow.ReplenishmentControl.BankID,
-                    ParentRow.ReplenishmentControl.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-
-                    ParentRow.WorkingDay,
-                    ActualDate = ParentRow.SettlementDate,
-                    ParentRow.ATMID,
-                    ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
-                    ChiledRow.ReplenishedValue,
-                    ParentRow.DifferentDays
-                });
-
-            List<EarlyLateSettlementReportTable> EarlyLateSettlementReportRows = new List<EarlyLateSettlementReportTable>();
-
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
-                    string DifferentDaysString = GetDifferentDaysString(item.DifferentDays);
-
-                    EarlyLateSettlementReportRows.Add(new EarlyLateSettlementReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        ScheduledDate = item.WorkingDay.GetValueOrDefault(),
-                        ActualDate = item.ActualDate,
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        ReplenishmentValue = item.ReplenishedValue,
-                        DifferentDays = DifferentDaysString
-                    });
-                    //EarlyLateSettlementReportRows.TotalReplenishmentValue = EarlyLateSettlementReportRows.EarlyLateSettlementReportTable.Sum(SumRow => SumRow.ReplenishmentValue);
-                }
-
-            }
-            return EarlyLateSettlementReportRows;
-        }
-
         public ICollection<MissingSettlementReportTable> GetMissingSettlementReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
