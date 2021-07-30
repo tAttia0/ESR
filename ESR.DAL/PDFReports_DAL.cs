@@ -82,6 +82,18 @@ namespace ESR.DAL
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
 
+        public Stream GetSettlementReportPDF(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            var ReportData = ReportsObj.GetSettlementReport(filteredFields);
+            DataTable reportDataTable = GetReportDataTable(ReportData);
+
+            var reportDocument = new Reports.Documents.SettlementReport();
+
+            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+        }
+
         public Stream GetOutOfBalanceReportPDF(FilteredFields filteredFields)
         {
             var ReportData = ReportsObj.GetOutOfBalanceReport(filteredFields);
@@ -119,16 +131,6 @@ namespace ESR.DAL
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
             var reportDocument = new Reports.Documents.ReplenishmentScheduledReport();
-
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
-        }
-
-        public Stream GetSettlementReportPDF(FilteredFields filteredFields)
-        {
-            var ReportData = ReportsObj.GetSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
-            var reportDocument = new Reports.Documents.SettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }

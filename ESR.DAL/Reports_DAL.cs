@@ -286,6 +286,49 @@ namespace ESR.DAL
             return bulkAcknowledgmentReportRows;
         }
 
+        public ICollection<SettlementReportTable> GetSettlementReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+            if (filteredFields.FromDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+
+            if (filteredFields.ToDate != null)
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
+
+            List<SettlementReportTable> SettlementReportRows = ReplenishmentRows
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
+                SettlementReportTable {
+                    BankID = ParentRow.ATM.BankID,
+                    BankName = ParentRow.ATM.Bank.BankName,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+                    VaultRecapDate = null,
+                    SettlementDate = ParentRow.SettlementDate,
+                    AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
+                    ATMID = ParentRow.ATMID,
+                    ControlID = ParentRow.ControlID,
+                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue.ToString(),
+                    ReplenishmentType = ParentRow.ReplenishmentType.Description,
+                    ReplenishmentValue = ChiledRow.ReplenishedValue,
+                    BeginBalanceValue = ParentRow.BeginBalanceValue,
+                    DispenseValue = ParentRow.DispenseValue,
+                    EndingBalanceValue = ParentRow.EndingBalanceValue,
+                    ResidualValue = ChiledRow.ResidualValue,
+                    OverValue = ParentRow.OverValue,
+                    ShortValue = ParentRow.ShortValue
+                })
+                .ToList();
+
+            return SettlementReportRows;
+        }
+
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
         {
             //To be Continue
@@ -543,74 +586,6 @@ namespace ESR.DAL
 
             }
             return ReplenishmentScheduledReportRows;
-        }
-
-        public ICollection<SettlementReportTable> GetSettlementReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.SettlementDate != null)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-
-                    ParentRow.SettlementDate,
-                    ParentRow.vaultRecapAdjustmentDate,
-                    ParentRow.ATMID,
-                    ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
-                    ReplenishmentType = ParentRow.ReplenishmentType.Description,
-                    ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    ParentRow.BeginBalanceValue,
-                    ParentRow.DispenseValue,
-                    ParentRow.EndingBalanceValue,
-                    ChiledRow.ResidualValue,
-                    ParentRow.OverValue,
-                    ParentRow.ShortValue
-                });
-
-            List<SettlementReportTable> SettlementReportRows = new List<SettlementReportTable>();
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
-
-                    SettlementReportRows.Add(new SettlementReportTable
-                    {
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-
-                        SettlementDate = item.SettlementDate,
-                        AdjustmentDate = item.vaultRecapAdjustmentDate,
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        ReplenishmentType = item.ReplenishmentType,
-                        ReplenishmentValue = item.ReplenishmentValue,
-                        BeginBalanceValue = item.BeginBalanceValue,
-                        DispenseValue = item.DispenseValue,
-                        EndingBalanceValue = item.EndingBalanceValue,
-                        ResidualValue = item.ResidualValue,
-                        OverValue = item.OverValue,
-                        ShortValue = item.ShortValue
-
-                    });
-
-                    //SettlementReportRow.TotalReplenishmentValue = SettlementReportRow.SettlementReportTable.Sum(SumRow => SumRow.ReplenishmentValue);
-                    //SettlementReportRow.TotalResidualValue = SettlementReportRow.SettlementReportTable.Sum(SumRow => SumRow.ResidualValue);
-                }
-
-            }
-            return SettlementReportRows;
         }
 
         public ICollection<VarianceByAmountReportTable> GetVarianceByAmountReport(FilteredFields filteredFields)
