@@ -162,7 +162,7 @@ namespace ESR.DAL
                     ReplenishmentDate = ParentRow.WorkingDay,
                     AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
                     ATMID = ParentRow.ATMID,
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     Comments = ChiledRow.AdjustmentComments,
                     ReplenishmentValueAdjustment = ChiledRow.AdjustmentReplenishedValue,
                     ReplenishmentResidualAdjustment = ChiledRow.AdjustmentResidualValue
@@ -226,62 +226,30 @@ namespace ESR.DAL
             if (filteredFields.ToDate != null)
                 BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate <= filteredFields.ToDate).ToList();
 
-            var ViewBulkCashRows = BulkCashRows
-                .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new
+            List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = BulkCashRows
+                .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new BulkAcknowledgmentReportTable
                 {
-                    ParentRow.BankID,
+                    BankID = ParentRow.BankID,
                     BankName = ParentRow.Bank.BankName,
                     CITName = ParentRow.Branch.CIT.CITName,
-                    ParentRow.BranchID,
-                    ParentRow.Branch.CIT.CITID,
+                    BranchID = ParentRow.BranchID,
+                    CITID = ParentRow.Branch.CIT.CITID,
                     BranchCity = ParentRow.Branch.BranchName,
                     FromDate = filteredFields.FromDate,
                     ToDate = filteredFields.ToDate,
 
                     RecapDate = ParentRow.BulkCashDate,
-                    ParentRow.SourceDestination,
+                    CurrencySourceOrDestination = ParentRow.SourceDestination,
                     //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
                     SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
-                    MediaTypeCodeCurrency = "USD",
-                    ChiledRow.CashIn,
-                    ChiledRow.CashOut,
-                    ParentRow.TransferCategoryDescription
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    CashIn = ChiledRow.CashIn,
+                    CashOut = ChiledRow.CashOut,
+                    TransferCategory = ParentRow.TransferCategoryDescription
 
-                });
-
-            List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = new List<BulkAcknowledgmentReportTable>();
-
-            if (ViewBulkCashRows.Count() > 0)
-            {
-                foreach (var item in ViewBulkCashRows)
-                {
-
-                    bulkAcknowledgmentReportRows.Add(new BulkAcknowledgmentReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        RecapDate = item.RecapDate.Date,
-                        CurrencySourceOrDestination = item.SourceDestination,
-                        SourceOrDestinationLocation = item.SourceOrDestinationLocation,
-                        TransferCode = item.TransferCode,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        CashIn = item.CashIn,
-                        CashOut = item.CashOut,
-                        TransferCategory = item.TransferCategoryDescription
-                    });
-                }
-                //bulkAcknowledgmentReportRows.TotalCashIn = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashIn);
-                //bulkAcknowledgmentReportRows.TotalCashOut = BulkbulkAcknowledgmentReportRow.bulkAcknowledgmentReportBody.Sum(SumRow => SumRow.CashOut);
-            }
+                })
+                .ToList();
             return bulkAcknowledgmentReportRows;
         }
 
@@ -308,7 +276,7 @@ namespace ESR.DAL
                     AdjustmentDate = ParentRow.vaultRecapAdjustmentDate,
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue.ToString(),
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     ReplenishmentType = ParentRow.ReplenishmentType.Description,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
                     BeginBalanceValue = ParentRow.BeginBalanceValue,
@@ -381,7 +349,7 @@ namespace ESR.DAL
                     ActualDate = ParentRow.SettlementDate,
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue,
                     DifferentDays = GetDifferentDaysString(ParentRow.DifferentDays)
                 })
@@ -413,7 +381,7 @@ namespace ESR.DAL
                     VaultRecapDate = ParentRow.WorkingDay,
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     RequestedValue = ChiledRow.RequestedValue,
                     Dayslate = GetDifferentDaysString(ParentRow.DaysLate)
                 })
@@ -444,7 +412,7 @@ namespace ESR.DAL
                     VaultRecapDate = ParentRow.WorkingDay,
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue.ToString(),
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
                     RequestedValue = ChiledRow.RequestedValue
                 })
                 .ToList();
@@ -490,6 +458,40 @@ namespace ESR.DAL
             return UnmatchedSettlementReportRows;
         }
 
+        public ICollection<VarianceByAmountReportTable> GetVarianceByAmountReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            List<VarianceByAmountReportTable> VarianceByAmountReportRows = ReplenishmentRows
+                .Where(WhereRow => WhereRow.SettlementDate != null)
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new VarianceByAmountReportTable
+                {
+                    BankID = ParentRow.ATM.BankID,
+                    BankName = ParentRow.ATM.Bank.BankName,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+
+                    ATMID = ParentRow.ATMID,
+                    ControlID = ParentRow.ControlID,
+                    SettlementDate = ParentRow.SettlementDate,
+                    ScheduledDate = ParentRow.WorkingDay,
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    ScheduledValue = ChiledRow.RequestedValue,
+                    ReplenishmentValue = ChiledRow.ReplenishedValue,
+                    Difference = ChiledRow.ReplenishedDifference
+                })
+                .ToList();
+           
+            return VarianceByAmountReportRows;
+        }
+
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
         {
             //To be Continue
@@ -518,68 +520,6 @@ namespace ESR.DAL
 
         }
         
-        public ICollection<VarianceByAmountReportTable> GetVarianceByAmountReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.SettlementDate != null)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-
-                    ParentRow.ATMID,
-                    ParentRow.ControlID,
-                    ParentRow.SettlementDate,
-                    ParentRow.WorkingDay,
-                    MediaTypeCodeCurrency = "USD",
-                    ScheduledValue = ChiledRow.RequestedValue,
-                    ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    Difference = ChiledRow.ReplenishedDifference
-                });
-
-            List<VarianceByAmountReportTable> VarianceByAmountReportRows = new List<VarianceByAmountReportTable>();
-
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
-
-                    VarianceByAmountReportRows.Add(new VarianceByAmountReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        SettlementDate = item.SettlementDate,
-                        ScheduledDate = item.WorkingDay,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        ReplenishmentValue = item.ReplenishmentValue,
-                        ScheduledValue = item.ScheduledValue,
-                        Difference = item.Difference
-                    });
-
-                    //VarianceByAmountReportRow.TotalDifference = VarianceByAmountReportRow.VarianceByAmountReportTable.Sum(SumRow => SumRow.Difference);
-                }
-
-            }
-            return VarianceByAmountReportRows;
-        }
-
         private string GetDifferentDaysString(int DifferentDays)
         {
             string DifferentDaysString = "-";
@@ -594,6 +534,5 @@ namespace ESR.DAL
             return DifferentDaysString;
         }
     }
-
 
 }

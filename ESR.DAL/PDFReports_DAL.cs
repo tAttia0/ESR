@@ -157,6 +157,8 @@ namespace ESR.DAL
 
         public Stream GetVarianceByAmountReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetVarianceByAmountReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
