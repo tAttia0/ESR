@@ -121,6 +121,8 @@ namespace ESR.DAL
 
         public Stream GetMissingSettlementReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetMissingSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 

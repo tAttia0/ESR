@@ -4,6 +4,8 @@ BranchID	string	15
 BranchCity	string	50
 CITID	string	10
 CITName	string	100
+FromDate	Date
+ToDate	Date
 ScheduledDate	Date
 ATMID	string	10
 ControlID	string	14
