@@ -143,22 +143,24 @@ namespace ESR.DAL
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
 
+        public Stream GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
+        {
+            filteredFields.BankID = "27854";
+
+            var ReportData = ReportsObj.GetUnmatchedSettlementReport(filteredFields);
+            DataTable reportDataTable = GetReportDataTable(ReportData);
+
+            var reportDocument = new Reports.Documents.UnmatchedSettlementReport();
+
+            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+        }
+
         public Stream GetVarianceByAmountReportPDF(FilteredFields filteredFields)
         {
             var ReportData = ReportsObj.GetVarianceByAmountReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
             var reportDocument = new Reports.Documents.VarianceByAmountReport();
-
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
-        }
-
-        public Stream GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
-        {
-            var ReportData = ReportsObj.GetUnmatchedSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
-            var reportDocument = new Reports.Documents.UnmatchedSettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }

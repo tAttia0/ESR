@@ -452,6 +452,44 @@ namespace ESR.DAL
             return ReplenishmentScheduledReportRows;
         }
 
+        public ICollection<UnmatchedSettlementReportTable> GetUnmatchedSettlementReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            List<UnmatchedSettlementReportTable> UnmatchedSettlementReportRows = ReplenishmentRows
+                //.Where(WhereRow => WhereRow.SettlementDate != null)
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new UnmatchedSettlementReportTable
+                {
+                    BankID = ParentRow.ATM.BankID,
+                    BankName = ParentRow.ATM.Bank.BankName,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+
+                    SettlementDate = ParentRow.SettlementDate,
+                    VRDate = ParentRow.vaultRecapDate.GetValueOrDefault().Date,
+                    ATMID = ParentRow.ATMID,
+                    ControlID = ParentRow.ControlID,
+                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    ReplenishmentValue = ChiledRow.ReplenishedValue,
+                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    DispenseValue = ParentRow.DispenseValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    ResidualValue = ChiledRow.ResidualValue,
+                    OverValue = ParentRow.OverValue,
+                    ShortValue = ParentRow.ShortValue
+                })
+                .ToList();
+
+            return UnmatchedSettlementReportRows;
+        }
+
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
         {
             //To be Continue
@@ -540,75 +578,6 @@ namespace ESR.DAL
 
             }
             return VarianceByAmountReportRows;
-        }
-
-        public ICollection<UnmatchedSettlementReportTable> GetUnmatchedSettlementReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .Where(WhereRow => WhereRow.SettlementDate != null)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-
-                    ParentRow.SettlementDate,
-                    ReplenishedDate = ParentRow.vaultRecapDate.GetValueOrDefault().Date,
-                    ParentRow.ATMID,
-                    ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
-                    ReplenishmentValue = ChiledRow.ReplenishedValue,
-                    BeginBalanceValue = ParentRow.BeginBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    DispenseValue = ParentRow.DispenseValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    EndingBalanceValue = ParentRow.EndingBalanceValue * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    ChiledRow.ResidualValue,
-                    ParentRow.OverValue,
-                    ParentRow.ShortValue
-                });
-
-            List<UnmatchedSettlementReportTable> UnmatchedSettlementReportRows = new List<UnmatchedSettlementReportTable>();
-
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
-
-                    UnmatchedSettlementReportRows.Add(new UnmatchedSettlementReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        SettlementDate = item.SettlementDate,
-                        VRDate = item.ReplenishedDate,
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        ReplenishmentValue = item.ReplenishmentValue,
-                        BeginBalanceValue = item.BeginBalanceValue,
-                        DispenseValue = item.DispenseValue,
-                        EndingBalanceValue = item.EndingBalanceValue,
-                        ResidualValue = item.ResidualValue,
-                        OverValue = item.OverValue,
-                        ShortValue = item.ShortValue
-
-                    });
-                }
-
-            }
-            return UnmatchedSettlementReportRows;
         }
 
         private string GetDifferentDaysString(int DifferentDays)
