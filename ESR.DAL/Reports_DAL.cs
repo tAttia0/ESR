@@ -421,7 +421,37 @@ namespace ESR.DAL
 
             return MissingSettlementReportRows;
         }
-        
+
+        public ICollection<ReplenishmentScheduledReportTable> GetReplenishmentScheduledReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+
+            List<ReplenishmentScheduledReportTable> ReplenishmentScheduledReportRows = ReplenishmentRows
+                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new ReplenishmentScheduledReportTable
+                {
+                    BankID = ParentRow.ATM.BankID,
+                    BankName = ParentRow.ATM.Bank.BankName,
+                    CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = ParentRow.ReplenishmentControl.BranchID,
+                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
+                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
+                    FromDate = filteredFields.FromDate,
+                    ToDate = filteredFields.ToDate,
+
+                    VaultRecapDate = ParentRow.WorkingDay,
+                    ATMID = ParentRow.ATMID,
+                    ControlID = ParentRow.ControlID,
+                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue.ToString(),
+                    RequestedValue = ChiledRow.RequestedValue
+                })
+                .ToList();
+
+            return ReplenishmentScheduledReportRows;
+        }
+
         public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
         {
             //To be Continue
@@ -450,58 +480,6 @@ namespace ESR.DAL
 
         }
         
-        public ICollection<ReplenishmentScheduledReportTable> GetReplenishmentScheduledReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields)
-                .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                {
-                    ParentRow.ATM.BankID,
-                    ParentRow.ATM.Bank.BankName,
-                    ParentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    ParentRow.ReplenishmentControl.BranchID,
-                    ParentRow.ReplenishmentControl.Branch.CITID,
-                    //BranchCity = ParentRow.ReplenishmentControl.Branch.CountyCity.CityName,
-                    BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-
-                    ParentRow.WorkingDay,
-                    ParentRow.ATMID,
-                    ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD",
-                    ChiledRow.RequestedValue
-                });
-
-            List<ReplenishmentScheduledReportTable> ReplenishmentScheduledReportRows = new List<ReplenishmentScheduledReportTable>();
-            if (ReplenishmentRows.Count() > 0)
-            {
-                foreach (var item in ReplenishmentRows)
-                {
-                    ReplenishmentScheduledReportRows.Add(new ReplenishmentScheduledReportTable
-                    {
-                        BankID = item.BankID,
-                        BankName = item.BankName,
-                        BranchID = item.BranchID,
-                        BranchCity = item.BranchCity,
-                        CITID = item.CITID,
-                        CITName = item.CITName,
-                        FromDate = filteredFields?.FromDate,
-                        ToDate = filteredFields?.ToDate,
-                        VaultRecapDate = filteredFields?.WorkingDay,
-
-                        ScheduledDate = item.WorkingDay.GetValueOrDefault(),
-                        ATMID = item.ATMID,
-                        ControlID = item.ControlID,
-                        MediaTypeCodeCurrency = item.MediaTypeCodeCurrency,
-                        RequestedValue = item.RequestedValue
-                    });
-                    //ReplenishmentScheduledReportRows.TotalRequestedValue = ReplenishmentScheduledReportRows.ReplenishmentScheduledReportTable.Sum(SumRow => SumRow.RequestedValue);
-                }
-
-            }
-            return ReplenishmentScheduledReportRows;
-        }
-
         public ICollection<VarianceByAmountReportTable> GetVarianceByAmountReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);

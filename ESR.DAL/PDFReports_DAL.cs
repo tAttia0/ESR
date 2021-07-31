@@ -133,6 +133,8 @@ namespace ESR.DAL
 
         public Stream GetReplenishmentScheduledReportPDF(FilteredFields filteredFields)
         {
+            filteredFields.BankID = "27854";
+
             var ReportData = ReportsObj.GetReplenishmentScheduledReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
