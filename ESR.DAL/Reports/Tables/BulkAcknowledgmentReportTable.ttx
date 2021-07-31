@@ -4,9 +4,10 @@ BranchID	string	15
 BranchCity	string	50
 CITID	string	10
 CITName	string	100
-FromDate	Date
-ToDate	Date
-RecapDate	Date
+FromDate	string	50
+ToDate	string	50
+VaultRecapDate	string	50
+RecapDate	string	50
 CurrencySourceOrDestination	string	500
 SourceOrDestinationLocation	string	100
 TransferCode	string	100

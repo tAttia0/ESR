@@ -4,9 +4,10 @@ BranchID	string	15
 BranchCity	string	50
 CITID	string	10
 CITName	string	100
-FromDate	Date
-ToDate	Date
-ReplenishmentDate	Date
+FromDate	string	50
+ToDate	string	50
+VaultRecapDate	string	50
+ReplenishmentDate	string	50
 ATMID	string	10
 ControlID	string	15
 CUR	string	10

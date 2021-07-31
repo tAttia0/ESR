@@ -4,9 +4,9 @@ BranchID	string	15
 BranchCity	string	50
 CITID	string	10
 CITName	string	100
-FromDate	Date
-ToDate	Date
-VaultRecapDate	Date
+FromDate	string	50
+ToDate	string	50
+VaultRecapDate	string	50
 MediaTypeValue	Number
 BeginBalanceValue	Currency
 CashIn	Currency

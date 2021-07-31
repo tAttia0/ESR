@@ -4,11 +4,11 @@ BranchID	string	15
 BranchCity	string	50
 CITID	string	10
 CITName	string	100
-FromDate	Date
-ToDate	Date
-VaultRecapDate	Date
-ReplenishmentDate	Date		
-AdjustmentDate	Date		
+FromDate	string	50
+ToDate	string	50
+VaultRecapDate	string	50
+ReplenishmentDate	string	50		
+AdjustmentDate	string	50		
 ATMID	String	10	
 MediaTypeValue	String	111	
 ReplenishmentValueAdjustment	Currency		
