@@ -20,17 +20,11 @@ namespace ESR.BOL
 
         public string BranchCity { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? FromDate { get; set; }
+        public string FromDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? ToDate { get; set; }
+        public string ToDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? VaultRecapDate { get; set; }
+        public string VaultRecapDate { get; set; }
 
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}")]
         public static DateTime? RunTime => DateTime.Now;
@@ -41,11 +35,9 @@ namespace ESR.BOL
     public partial class AdjustmentsReportTable: ReportHeader
     {
         
-        public DateTime? ReplenishmentDate { get; set; }
+        public string ReplenishmentDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? AdjustmentDate { get; set; }
+        public string AdjustmentDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -71,6 +63,7 @@ namespace ESR.BOL
                 return "";
             }
         }
+
         public string VaultRecapOffSet
         {
             get
@@ -87,9 +80,7 @@ namespace ESR.BOL
     [NotMapped]
     public partial class OutOfBalanceReportTable : ReportHeader
     {
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? ReplenishmentDate { get; set; }
+        public string ReplenishmentDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -110,7 +101,7 @@ namespace ESR.BOL
     [NotMapped]
     public partial class BulkAcknowledgmentReportTable : ReportHeader
     {        
-        public DateTime? RecapDate { get; set; }
+        public string RecapDate { get; set; }
 
         public string CurrencySourceOrDestination { get; set; }
 
@@ -130,13 +121,9 @@ namespace ESR.BOL
     [NotMapped]
     public partial class EarlyLateSettlementReportTable : ReportHeader
     {        
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime ScheduledDate { get; set; }
+        public string ScheduledDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? ActualDate { get; set; }
+        public string ActualDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -152,9 +139,7 @@ namespace ESR.BOL
     [NotMapped]
     public partial class MissingSettlementReportTable : ReportHeader
     {        
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime ScheduledDate { get; set; }
+        public string ScheduledDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -170,9 +155,7 @@ namespace ESR.BOL
     [NotMapped]
     public partial class ReplenishmentScheduledReportTable : ReportHeader
     {        
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime ScheduledDate { get; set; }
+        public string ScheduledDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -188,13 +171,9 @@ namespace ESR.BOL
     [NotMapped]
     public partial class SettlementReportTable : ReportHeader
     {        
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? SettlementDate { get; set; }
+        public string SettlementDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? AdjustmentDate { get; set; }
+        public string AdjustmentDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -226,13 +205,9 @@ namespace ESR.BOL
         
         public string ControlID { get; set; }
         
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? SettlementDate { get; set; }
+        public string SettlementDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? ScheduledDate { get; set; }
+        public string ScheduledDate { get; set; }
 
         public string MediaTypeCodeCurrency { get; set; }
 
@@ -246,13 +221,9 @@ namespace ESR.BOL
     [NotMapped]
     public partial class UnmatchedSettlementReportTable : ReportHeader
     {        
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? SettlementDate { get; set; }
+        public string SettlementDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
-        public DateTime? VRDate { get; set; }
+        public string VRDate { get; set; }
 
         public string ATMID { get; set; }
 
@@ -313,16 +284,10 @@ namespace ESR.BOL
 
         public List<string> BranchIDs { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
         public DateTime? WorkingDay { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
         public DateTime? FromDate { get; set; }
 
-        [Column(TypeName = "date")]
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}")]
         public DateTime? ToDate { get; set; }
     }
 
