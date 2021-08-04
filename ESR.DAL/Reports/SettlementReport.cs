@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports.Documents {
+namespace ESR.DAL.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports.Documents {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class ReplenishmentScheduledReport : ReportClass {
+    public class SettlementReport : ReportClass {
         
-        public ReplenishmentScheduledReport() {
+        public SettlementReport() {
         }
         
         public override string ResourceName {
             get {
-                return "ReplenishmentScheduledReport.rpt";
+                return "SettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Documents {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.Documents.ReplenishmentScheduledReport.rpt";
+                return "ESR.DAL.Reports.SettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace ESR.DAL.Reports.Documents {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedReplenishmentScheduledReport : Component, ICachedReport {
+    public class CachedSettlementReport : Component, ICachedReport {
         
-        public CachedReplenishmentScheduledReport() {
+        public CachedSettlementReport() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace ESR.DAL.Reports.Documents {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            ReplenishmentScheduledReport rpt = new ReplenishmentScheduledReport();
+            SettlementReport rpt = new SettlementReport();
             rpt.Site = this.Site;
             return rpt;
         }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ESR.BOL
+namespace ESR.DAL
 {
     [NotMapped]
     public partial class ReportHeader
@@ -27,14 +27,14 @@ namespace ESR.BOL
         public string VaultRecapDate { get; set; }
 
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}")]
-        public static DateTime? RunTime => DateTime.Now;
+        public static DateTime RunTime => DateTime.Now;
 
     }
 
     [NotMapped]
-    public partial class AdjustmentsReportTable: ReportHeader
+    public partial class AdjustmentsReportTable : ReportHeader
     {
-        
+
         public string ReplenishmentDate { get; set; }
 
         public string AdjustmentDate { get; set; }
@@ -45,11 +45,11 @@ namespace ESR.BOL
 
         //[Column(TypeName = "money")]
         [DisplayFormat(DataFormatString = "{##,#}")]
-        public decimal? ReplenishmentValueAdjustment { get; set; }
+        public decimal ReplenishmentValueAdjustment { get; set; }
 
         //[Column(TypeName = "money")]
         [DisplayFormat(DataFormatString = "{##,#}")]
-        public decimal? ReplenishmentResidualAdjustment { get; set; }
+        public decimal ReplenishmentResidualAdjustment { get; set; }
 
         public string Comments { get; set; }
 
@@ -90,17 +90,17 @@ namespace ESR.BOL
 
         public string ReplenishmentType { get; set; }
 
-        public decimal? EndingBalanceValue { get; set; } = 0;
+        public decimal EndingBalanceValue { get; set; } = 0;
 
-        public decimal? ResidualValue { get; set; } = 0;
+        public decimal ResidualValue { get; set; } = 0;
 
-        public decimal Difference => EndingBalanceValue.GetValueOrDefault(0) - ResidualValue.GetValueOrDefault(0) ;
+        public decimal Difference => EndingBalanceValue - ResidualValue;
 
     }
 
     [NotMapped]
     public partial class BulkAcknowledgmentReportTable : ReportHeader
-    {        
+    {
         public string RecapDate { get; set; }
 
         public string CurrencySourceOrDestination { get; set; }
@@ -111,16 +111,16 @@ namespace ESR.BOL
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? CashIn { get; set; }
+        public decimal CashIn { get; set; }
 
-        public decimal? CashOut { get; set; }
+        public decimal CashOut { get; set; }
 
         public string TransferCategory { get; set; }
     }
 
     [NotMapped]
     public partial class EarlyLateSettlementReportTable : ReportHeader
-    {        
+    {
         public string ScheduledDate { get; set; }
 
         public string ActualDate { get; set; }
@@ -131,14 +131,14 @@ namespace ESR.BOL
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? ReplenishmentValue { get; set; } = 0;
+        public decimal ReplenishmentValue { get; set; } = 0;
 
         public string DifferentDays { get; set; }
     }
 
     [NotMapped]
     public partial class MissingSettlementReportTable : ReportHeader
-    {        
+    {
         public string ScheduledDate { get; set; }
 
         public string ATMID { get; set; }
@@ -147,14 +147,14 @@ namespace ESR.BOL
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? RequestedValue { get; set; } = 0;
+        public decimal RequestedValue { get; set; } = 0;
 
         public string Dayslate { get; set; }
     }
 
     [NotMapped]
     public partial class ReplenishmentScheduledReportTable : ReportHeader
-    {        
+    {
         public string ScheduledDate { get; set; }
 
         public string ATMID { get; set; }
@@ -163,14 +163,14 @@ namespace ESR.BOL
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? RequestedValue { get; set; } = 0;
+        public decimal RequestedValue { get; set; } = 0;
 
         public bool Replenished { get; set; }
     }
 
     [NotMapped]
     public partial class SettlementReportTable : ReportHeader
-    {        
+    {
         public string SettlementDate { get; set; }
 
         public string AdjustmentDate { get; set; }
@@ -183,44 +183,44 @@ namespace ESR.BOL
 
         public string ReplenishmentType { get; set; }
 
-        public decimal? ReplenishmentValue { get; set; } = 0;
+        public decimal ReplenishmentValue { get; set; } = 0;
 
-        public decimal? BeginBalanceValue { get; set; } = 0;
+        public decimal BeginBalanceValue { get; set; } = 0;
 
-        public decimal? DispenseValue { get; set; } = 0;
+        public decimal DispenseValue { get; set; } = 0;
 
-        public decimal? EndingBalanceValue { get; set; } = 0;
+        public decimal EndingBalanceValue { get; set; } = 0;
 
-        public decimal? ResidualValue { get; set; } = 0;
+        public decimal ResidualValue { get; set; } = 0;
 
-        public decimal? OverValue { get; set; } = 0;
-        
-        public decimal? ShortValue { get; set; } = 0;
+        public decimal OverValue { get; set; } = 0;
+
+        public decimal ShortValue { get; set; } = 0;
     }
 
     [NotMapped]
     public partial class VarianceByAmountReportTable : ReportHeader
-    {        
+    {
         public string ATMID { get; set; }
-        
+
         public string ControlID { get; set; }
-        
+
         public string SettlementDate { get; set; }
 
         public string ScheduledDate { get; set; }
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? ReplenishmentValue { get; set; } = 0;
+        public decimal ReplenishmentValue { get; set; } = 0;
 
-        public decimal? ScheduledValue { get; set; } = 0;
+        public decimal ScheduledValue { get; set; } = 0;
 
-        public decimal? Difference { get; set; } = 0;
+        public decimal Difference { get; set; } = 0;
     }
 
     [NotMapped]
     public partial class UnmatchedSettlementReportTable : ReportHeader
-    {        
+    {
         public string SettlementDate { get; set; }
 
         public string VRDate { get; set; }
@@ -231,50 +231,50 @@ namespace ESR.BOL
 
         public string MediaTypeCodeCurrency { get; set; }
 
-        public decimal? ReplenishmentValue { get; set; } = 0;
+        public decimal ReplenishmentValue { get; set; } = 0;
 
-        public decimal? BeginBalanceValue { get; set; } = 0;
+        public decimal BeginBalanceValue { get; set; } = 0;
 
-        public decimal? DispenseValue { get; set; } = 0;
+        public decimal DispenseValue { get; set; } = 0;
 
-        public decimal? EndingBalanceValue { get; set; } = 0;
+        public decimal EndingBalanceValue { get; set; } = 0;
 
-        public decimal? ResidualValue { get; set; } = 0;
+        public decimal ResidualValue { get; set; } = 0;
 
-        public decimal? OverValue { get; set; } = 0;
+        public decimal OverValue { get; set; } = 0;
 
-        public decimal? ShortValue { get; set; } = 0;
+        public decimal ShortValue { get; set; } = 0;
 
     }
 
     [NotMapped]
     public partial class VaultRecapReportTable : ReportHeader
-    {        
+    {
         public int MediaTypeValue { get; set; }
-        
-        public decimal? BeginBalanceValue { get; set; } = 0;
 
-        public decimal? CashIn { get; set; } = 0;
+        public decimal BeginBalanceValue { get; set; } = 0;
 
-        public decimal? CashOut { get; set; } = 0;
+        public decimal CashIn { get; set; } = 0;
 
-        public decimal? CashDepositIn { get; set; } = 0;
+        public decimal CashOut { get; set; } = 0;
 
-        public decimal? AdjustmentValuePlus { get; set; } = 0;
+        public decimal CashDepositIn { get; set; } = 0;
 
-        public decimal? AdjustmentValueMinus { get; set; } = 0;
+        public decimal AdjustmentValuePlus { get; set; } = 0;
 
-        public decimal? ResidualValue { get; set; } = 0;
-        
-        public decimal? ReplenishmentValue { get; set; } = 0;
-        
-        public decimal? EndingBalanceValue { get; set; } = 0;
+        public decimal AdjustmentValueMinus { get; set; } = 0;
 
-        public decimal? EmergencyCashValue { get; set; } = 0;
+        public decimal ResidualValue { get; set; } = 0;
 
-        public decimal? StageCashValue { get; set; } = 0;
+        public decimal ReplenishmentValue { get; set; } = 0;
 
-        public decimal? CashAvailableValue { get; set; } = 0;
+        public decimal EndingBalanceValue { get; set; } = 0;
+
+        public decimal EmergencyCashValue { get; set; } = 0;
+
+        public decimal StageCashValue { get; set; } = 0;
+
+        public decimal CashAvailableValue { get; set; } = 0;
     }
 
     [NotMapped]
@@ -284,11 +284,11 @@ namespace ESR.BOL
 
         public List<string> BranchIDs { get; set; }
 
-        public DateTime? WorkingDay { get; set; }
+        public DateTime WorkingDay { get; set; }
 
-        public DateTime? FromDate { get; set; }
+        public DateTime FromDate { get; set; }
 
-        public DateTime? ToDate { get; set; }
+        public DateTime ToDate { get; set; }
     }
 
     [NotMapped]

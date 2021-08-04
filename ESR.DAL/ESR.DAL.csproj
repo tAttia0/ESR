@@ -120,67 +120,68 @@
     <Compile Include="ProcessUploadedFiles\ATMActivityFiles.cs" />
     <Compile Include="ProcessUploadedFiles\ScheduleExcelFile.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Reports\Documents\AdjustmentsReport.cs">
+    <Compile Include="Reports\AdjustmentsReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>AdjustmentsReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\BulkAcknowledgmentReport.cs">
+    <Compile Include="Reports\BulkAcknowledgmentReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>BulkAcknowledgmentReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\EarlyLateSettlementReport.cs">
+    <Compile Include="Reports\EarlyLateSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>EarlyLateSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\MissingSettlementReport.cs">
+    <Compile Include="Reports\MissingSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>MissingSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\OutOfBalanceReport.cs">
+    <Compile Include="Reports\OutOfBalanceReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>OutOfBalanceReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\ReplenishmentScheduledReport.cs">
+    <Compile Include="Reports\ReplenishmentScheduledReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>ReplenishmentScheduledReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\SettlementReport.cs">
+    <Compile Include="Reports\SettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\UnmatchedSettlementReport.cs">
+    <Compile Include="Reports\UnmatchedSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>UnmatchedSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\VarianceByAmountReport.cs">
+    <Compile Include="Reports\VarianceByAmountReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>VarianceByAmountReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Documents\VaultRecapReport.cs">
+    <Compile Include="Reports\VaultRecapReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>VaultRecapReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports_DAL.cs" />
+    <Compile Include="ReportTablesModel.cs" />
     <Compile Include="Tables\ATM_DAL.cs" />
     <Compile Include="Tables\Bank_DAL.cs" />
     <Compile Include="Tables\Branch_DAL.cs" />
@@ -207,16 +208,6 @@
     <None Include=".editorconfig" />
     <None Include="App.config" />
     <None Include="packages.config" />
-    <None Include="Reports\Tables\AdjustmentsReportTable.ttx" />
-    <None Include="Reports\Tables\BulkAcknowledgmentReportTable.ttx" />
-    <None Include="Reports\Tables\EarlyLateSettlementReportTable.ttx" />
-    <None Include="Reports\Tables\MissingSettlementReportTable.ttx" />
-    <None Include="Reports\Tables\OutOfBalanceReportTable.ttx" />
-    <None Include="Reports\Tables\ReplenishmentScheduledReportTable.ttx" />
-    <None Include="Reports\Tables\SettlementReportTable.ttx" />
-    <None Include="Reports\Tables\UnmatchedSettlementReportTable.ttx" />
-    <None Include="Reports\Tables\VarianceByAmountReportTable.ttx" />
-    <None Include="Reports\Tables\VaultRecapReportTable.ttx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\NCR Logo.jpg" />
@@ -231,43 +222,43 @@
     <Folder Include="Properties\DataSources\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\Documents\AdjustmentsReport.rpt">
+    <EmbeddedResource Include="Reports\AdjustmentsReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>AdjustmentsReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\BulkAcknowledgmentReport.rpt">
+    <EmbeddedResource Include="Reports\BulkAcknowledgmentReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>BulkAcknowledgmentReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\EarlyLateSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\EarlyLateSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EarlyLateSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\MissingSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\MissingSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>MissingSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\OutOfBalanceReport.rpt">
+    <EmbeddedResource Include="Reports\OutOfBalanceReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>OutOfBalanceReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\ReplenishmentScheduledReport.rpt">
+    <EmbeddedResource Include="Reports\ReplenishmentScheduledReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>ReplenishmentScheduledReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\SettlementReport.rpt">
+    <EmbeddedResource Include="Reports\SettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>SettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\UnmatchedSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\UnmatchedSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>UnmatchedSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\VarianceByAmountReport.rpt">
+    <EmbeddedResource Include="Reports\VarianceByAmountReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>VarianceByAmountReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Documents\VaultRecapReport.rpt">
+    <EmbeddedResource Include="Reports\VaultRecapReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>VaultRecapReport.cs</LastGenOutput>
     </EmbeddedResource>

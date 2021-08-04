@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports.Documents {
+namespace ESR.DAL.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports.Documents {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class VarianceByAmountReport : ReportClass {
+    public class BulkAcknowledgmentReport : ReportClass {
         
-        public VarianceByAmountReport() {
+        public BulkAcknowledgmentReport() {
         }
         
         public override string ResourceName {
             get {
-                return "VarianceByAmountReport.rpt";
+                return "BulkAcknowledgmentReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Documents {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.Documents.VarianceByAmountReport.rpt";
+                return "ESR.DAL.Reports.BulkAcknowledgmentReport.rpt";
             }
             set {
                 // Do nothing
@@ -66,7 +66,7 @@ namespace ESR.DAL.Reports.Documents {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection1 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
             get {
                 return this.ReportDefinition.Sections[2];
             }
@@ -74,7 +74,7 @@ namespace ESR.DAL.Reports.Documents {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -82,33 +82,17 @@ namespace ESR.DAL.Reports.Documents {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
-            get {
-                return this.ReportDefinition.Sections[4];
-            }
-        }
-        
-        [Browsable(false)]
-        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
-            get {
-                return this.ReportDefinition.Sections[5];
-            }
-        }
-        
-        [Browsable(false)]
-        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public CrystalDecisions.CrystalReports.Engine.Section Section5 {
             get {
-                return this.ReportDefinition.Sections[6];
+                return this.ReportDefinition.Sections[4];
             }
         }
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedVarianceByAmountReport : Component, ICachedReport {
+    public class CachedBulkAcknowledgmentReport : Component, ICachedReport {
         
-        public CachedVarianceByAmountReport() {
+        public CachedBulkAcknowledgmentReport() {
         }
         
         [Browsable(false)]
@@ -145,7 +129,7 @@ namespace ESR.DAL.Reports.Documents {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            VarianceByAmountReport rpt = new VarianceByAmountReport();
+            BulkAcknowledgmentReport rpt = new BulkAcknowledgmentReport();
             rpt.Site = this.Site;
             return rpt;
         }

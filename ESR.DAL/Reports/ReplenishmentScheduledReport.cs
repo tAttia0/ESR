@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports.Documents {
+namespace ESR.DAL.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports.Documents {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class UnmatchedSettlementReport : ReportClass {
+    public class ReplenishmentScheduledReport : ReportClass {
         
-        public UnmatchedSettlementReport() {
+        public ReplenishmentScheduledReport() {
         }
         
         public override string ResourceName {
             get {
-                return "UnmatchedSettlementReport.rpt";
+                return "ReplenishmentScheduledReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Documents {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.Documents.UnmatchedSettlementReport.rpt";
+                return "ESR.DAL.Reports.ReplenishmentScheduledReport.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace ESR.DAL.Reports.Documents {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedUnmatchedSettlementReport : Component, ICachedReport {
+    public class CachedReplenishmentScheduledReport : Component, ICachedReport {
         
-        public CachedUnmatchedSettlementReport() {
+        public CachedReplenishmentScheduledReport() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace ESR.DAL.Reports.Documents {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            UnmatchedSettlementReport rpt = new UnmatchedSettlementReport();
+            ReplenishmentScheduledReport rpt = new ReplenishmentScheduledReport();
             rpt.Site = this.Site;
             return rpt;
         }

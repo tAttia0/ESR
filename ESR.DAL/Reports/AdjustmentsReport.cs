@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports.Documents {
+namespace ESR.DAL.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports.Documents {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class MissingSettlementReport : ReportClass {
+    public class AdjustmentsReport : ReportClass {
         
-        public MissingSettlementReport() {
+        public AdjustmentsReport() {
         }
         
         public override string ResourceName {
             get {
-                return "MissingSettlementReport.rpt";
+                return "AdjustmentsReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Documents {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.Documents.MissingSettlementReport.rpt";
+                return "ESR.DAL.Reports.AdjustmentsReport.rpt";
             }
             set {
                 // Do nothing
@@ -82,25 +82,17 @@ namespace ESR.DAL.Reports.Documents {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section ReportFooterSection2 {
-            get {
-                return this.ReportDefinition.Sections[4];
-            }
-        }
-        
-        [Browsable(false)]
-        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public CrystalDecisions.CrystalReports.Engine.Section Section5 {
             get {
-                return this.ReportDefinition.Sections[5];
+                return this.ReportDefinition.Sections[4];
             }
         }
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedMissingSettlementReport : Component, ICachedReport {
+    public class CachedAdjustmentsReport : Component, ICachedReport {
         
-        public CachedMissingSettlementReport() {
+        public CachedAdjustmentsReport() {
         }
         
         [Browsable(false)]
@@ -137,7 +129,7 @@ namespace ESR.DAL.Reports.Documents {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            MissingSettlementReport rpt = new MissingSettlementReport();
+            AdjustmentsReport rpt = new AdjustmentsReport();
             rpt.Site = this.Site;
             return rpt;
         }

@@ -1,5 +1,4 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
-using ESR.BOL;
 using ESR.BOL.Tables;
 using System;
 using System.Collections.Generic;
@@ -29,7 +28,7 @@ namespace ESR.DAL
                 var ReportData = ReportsObj.GetVaultRecapReport(filteredFields);
                 DataTable reportDataTable = GetReportDataTable(ReportData);
 
-                var reportDocument = new Reports.Documents.VaultRecapReport();
+                var reportDocument = new Reports.VaultRecapReport();
 
                 return GenerateReport(reportDocument, reportDataTable, filteredFields);
             }
@@ -64,7 +63,7 @@ namespace ESR.DAL
             
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.AdjustmentsReport();
+            var reportDocument = new Reports.AdjustmentsReport();
             
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
 
@@ -77,7 +76,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetBulkAcknowledgmentReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.BulkAcknowledgmentReport();
+            var reportDocument = new Reports.BulkAcknowledgmentReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -89,7 +88,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.SettlementReport();
+            var reportDocument = new Reports.SettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -101,7 +100,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetOutOfBalanceReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.OutOfBalanceReport();
+            var reportDocument = new Reports.OutOfBalanceReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
 
@@ -114,7 +113,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetEarlyLateSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.EarlyLateSettlementReport();
+            var reportDocument = new Reports.EarlyLateSettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -126,7 +125,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetMissingSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.MissingSettlementReport();
+            var reportDocument = new Reports.MissingSettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -138,7 +137,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetReplenishmentScheduledReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.ReplenishmentScheduledReport();
+            var reportDocument = new Reports.ReplenishmentScheduledReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -150,7 +149,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetUnmatchedSettlementReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.UnmatchedSettlementReport();
+            var reportDocument = new Reports.UnmatchedSettlementReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }
@@ -162,7 +161,7 @@ namespace ESR.DAL
             var ReportData = ReportsObj.GetVarianceByAmountReport(filteredFields);
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
-            var reportDocument = new Reports.Documents.VarianceByAmountReport();
+            var reportDocument = new Reports.VarianceByAmountReport();
 
             return GenerateReport(reportDocument, reportDataTable, filteredFields);
         }

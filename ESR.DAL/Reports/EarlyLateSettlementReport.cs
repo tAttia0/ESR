@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports.Documents {
+namespace ESR.DAL.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports.Documents {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class BulkAcknowledgmentReport : ReportClass {
+    public class EarlyLateSettlementReport : ReportClass {
         
-        public BulkAcknowledgmentReport() {
+        public EarlyLateSettlementReport() {
         }
         
         public override string ResourceName {
             get {
-                return "BulkAcknowledgmentReport.rpt";
+                return "EarlyLateSettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Documents {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.Documents.BulkAcknowledgmentReport.rpt";
+                return "ESR.DAL.Reports.EarlyLateSettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -90,9 +90,9 @@ namespace ESR.DAL.Reports.Documents {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedBulkAcknowledgmentReport : Component, ICachedReport {
+    public class CachedEarlyLateSettlementReport : Component, ICachedReport {
         
-        public CachedBulkAcknowledgmentReport() {
+        public CachedEarlyLateSettlementReport() {
         }
         
         [Browsable(false)]
@@ -129,7 +129,7 @@ namespace ESR.DAL.Reports.Documents {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            BulkAcknowledgmentReport rpt = new BulkAcknowledgmentReport();
+            EarlyLateSettlementReport rpt = new EarlyLateSettlementReport();
             rpt.Site = this.Site;
             return rpt;
         }
