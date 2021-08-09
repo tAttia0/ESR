@@ -8,6 +8,8 @@ namespace ESR.DAL
 {    
     public class Reports_DAL : ContextBase
     {
+        const string MediaTypeSymbol = "US ";
+
         private void CheckfilteredFields(FilteredFields filteredFields)
         {
             if (filteredFields == null) 
@@ -69,7 +71,7 @@ namespace ESR.DAL
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
                     VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
 
-                    MediaTypeValue = ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     BeginBalanceValue = ChiledRow.BeginningBulkCashPositionValue,
                     CashIn = ChiledRow.InboundBulkPlusValue,
                     CashOut = ChiledRow.OutboundBulkMinusValue,
@@ -167,7 +169,7 @@ namespace ESR.DAL
                     ReplenishmentDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     AdjustmentDate = GetValueOrDefaultDate(ParentRow.vaultRecapAdjustmentDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     Comments = ChiledRow.AdjustmentComments,
                     ReplenishmentValueAdjustment = ChiledRow.AdjustmentReplenishedValue.GetValueOrDefault(0),
                     ReplenishmentResidualAdjustment = ChiledRow.AdjustmentResidualValue.GetValueOrDefault(0)
@@ -248,7 +250,7 @@ namespace ESR.DAL
                     //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
                     SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     CashIn = ChiledRow.CashIn,
                     CashOut = ChiledRow.CashOut,
                     TransferCategory = ParentRow.TransferCategoryDescription
@@ -281,7 +283,7 @@ namespace ESR.DAL
                     AdjustmentDate = GetValueOrDefaultDate(ParentRow.vaultRecapAdjustmentDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     ReplenishmentType = ParentRow.ReplenishmentType.Description,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     BeginBalanceValue = ParentRow.BeginBalanceValue.GetValueOrDefault(0),
@@ -354,7 +356,7 @@ namespace ESR.DAL
                     ActualDate = GetValueOrDefaultDate(ParentRow.SettlementDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     DifferentDays = GetDifferentDaysString(ParentRow.DifferentDays)
                 })
@@ -386,7 +388,7 @@ namespace ESR.DAL
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     RequestedValue = ChiledRow.RequestedValue.GetValueOrDefault(0),
                     Dayslate = GetDifferentDaysString(ParentRow.DaysLate)
                 })
@@ -417,7 +419,7 @@ namespace ESR.DAL
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     RequestedValue = ChiledRow.RequestedValue.GetValueOrDefault(0)
                 })
                 .ToList();
@@ -449,7 +451,7 @@ namespace ESR.DAL
                     VRDate = GetValueOrDefaultDate(ParentRow.vaultRecapDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     BeginBalanceValue = ParentRow.BeginBalanceValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
                     DispenseValue = ParentRow.DispenseValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
@@ -487,7 +489,7 @@ namespace ESR.DAL
                     ControlID = ParentRow.ControlID,
                     SettlementDate = GetValueOrDefaultDate(ParentRow.SettlementDate.GetValueOrDefault()),
                     ScheduledDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
-                    MediaTypeCodeCurrency = "USD " + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     ScheduledValue = ChiledRow.RequestedValue.GetValueOrDefault(0),
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     Difference = ChiledRow.ReplenishedDifference

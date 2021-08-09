@@ -32,6 +32,36 @@ namespace ESR.DAL
     }
 
     [NotMapped]
+    public partial class VaultRecapReportTable : ReportHeader
+    {
+        public string MediaTypeCodeCurrency { get; set; }
+
+        public decimal BeginBalanceValue { get; set; } = 0;
+
+        public decimal CashIn { get; set; } = 0;
+
+        public decimal CashOut { get; set; } = 0;
+
+        public decimal CashDepositIn { get; set; } = 0;
+
+        public decimal AdjustmentValuePlus { get; set; } = 0;
+
+        public decimal AdjustmentValueMinus { get; set; } = 0;
+
+        public decimal ResidualValue { get; set; } = 0;
+
+        public decimal ReplenishmentValue { get; set; } = 0;
+
+        public decimal EndingBalanceValue { get; set; } = 0;
+
+        public decimal EmergencyCashValue { get; set; } = 0;
+
+        public decimal StageCashValue { get; set; } = 0;
+
+        public decimal CashAvailableValue { get; set; } = 0;
+    }
+
+    [NotMapped]
     public partial class AdjustmentsReportTable : ReportHeader
     {
 
@@ -245,36 +275,6 @@ namespace ESR.DAL
 
         public decimal ShortValue { get; set; } = 0;
 
-    }
-
-    [NotMapped]
-    public partial class VaultRecapReportTable : ReportHeader
-    {
-        public int MediaTypeValue { get; set; }
-
-        public decimal BeginBalanceValue { get; set; } = 0;
-
-        public decimal CashIn { get; set; } = 0;
-
-        public decimal CashOut { get; set; } = 0;
-
-        public decimal CashDepositIn { get; set; } = 0;
-
-        public decimal AdjustmentValuePlus { get; set; } = 0;
-
-        public decimal AdjustmentValueMinus { get; set; } = 0;
-
-        public decimal ResidualValue { get; set; } = 0;
-
-        public decimal ReplenishmentValue { get; set; } = 0;
-
-        public decimal EndingBalanceValue { get; set; } = 0;
-
-        public decimal EmergencyCashValue { get; set; } = 0;
-
-        public decimal StageCashValue { get; set; } = 0;
-
-        public decimal CashAvailableValue { get; set; } = 0;
     }
 
     [NotMapped]
