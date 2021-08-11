@@ -69,7 +69,7 @@ namespace ESR.DAL
                     BranchCity = ParentRow.branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
-                    VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
+                    VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
 
                     MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     BeginBalanceValue = ChiledRow.BeginningBulkCashPositionValue,
@@ -160,7 +160,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -204,10 +203,10 @@ namespace ESR.DAL
                 .ToList();
             //DbFunctions.TruncateTime()
             if (filteredFields.FromDate != default)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
 
             if (filteredFields.ToDate != default)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
+                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
 
             return ReplenishmentRows;
         }
@@ -240,7 +239,6 @@ namespace ESR.DAL
                     BankName = ParentRow.Bank.BankName,
                     CITName = ParentRow.Branch.CIT.CITName,
                     BranchID = ParentRow.BranchID,
-                    CITID = ParentRow.Branch.CIT.CITID,
                     BranchCity = ParentRow.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -274,7 +272,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -312,7 +309,6 @@ namespace ESR.DAL
                     BankName = SelectRow.ATM.Bank.BankName,
                     CITName = SelectRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = SelectRow.ReplenishmentControl.BranchID,
-                    CITID = SelectRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -326,6 +322,7 @@ namespace ESR.DAL
                     ResidualValue = SelectRow.ReplenishmentCassette.Sum(SumRow => SumRow.ResidualValue.GetValueOrDefault(0))
 
                 })
+                .Where(x => x.Difference != 0)
                 .ToList();
 
             return OutOfBalanceReportRow;
@@ -347,7 +344,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ReplenishmentControl.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -380,7 +376,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -411,7 +406,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -442,7 +436,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
@@ -480,7 +473,6 @@ namespace ESR.DAL
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
-                    CITID = ParentRow.ReplenishmentControl.Branch.CITID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),

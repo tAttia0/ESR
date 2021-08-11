@@ -1,5 +1,7 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
 using ESR.BOL.Tables;
+using ICSharpCode.SharpZipLib.Core;
+using ICSharpCode.SharpZipLib.Zip;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -29,8 +31,17 @@ namespace ESR.DAL
                 DataTable reportDataTable = GetReportDataTable(ReportData);
 
                 var reportDocument = new Reports.VaultRecapReport();
-
-                return GenerateReport(reportDocument, reportDataTable, filteredFields);
+                var reportStream = GenerateReport(reportDocument, reportDataTable, filteredFields);
+                //var reportStreams = new List<Stream>();
+                //reportStreams.Add(reportStream);
+                //reportStreams.Add(reportStream);
+                //reportStreams.Add(reportStream);
+                //var zipEntryNames = new List<string>();
+                //zipEntryNames.Add("test1.pdf");
+                //zipEntryNames.Add("test2.pdf");
+                //zipEntryNames.Add("test3.pdf");
+                //var outputMemStream = CreateToMemoryStream(reportStreams, zipEntryNames);
+                return reportStream;
             }
             catch (Exception e)
             {
@@ -39,6 +50,32 @@ namespace ESR.DAL
             }
         }
 
+        private MemoryStream CreateToMemoryStream(List<Stream> memStreamIns, List<string> zipEntryNames)
+        {
+
+            var outputMemStream = new MemoryStream();
+            using (var zipStream = new ZipOutputStream(outputMemStream))
+            {
+
+                // 0-9, 9 being the highest level of compression
+                zipStream.SetLevel(3);
+                for (int i = 0; i < memStreamIns.Count; i++)
+                {
+                    ZipEntry newEntry = new ZipEntry(zipEntryNames[i]);
+                    newEntry.DateTime = DateTime.Now;
+                    zipStream.PutNextEntry(newEntry);
+                    StreamUtils.Copy(memStreamIns[i], zipStream, new byte[4096]);
+                    zipStream.CloseEntry();
+                }
+
+                // Stop ZipStream.Dispose() from also Closing the underlying stream.
+                zipStream.IsStreamOwner = false;
+            }
+
+            outputMemStream.Position = 0;
+            return outputMemStream;
+        }
+        
         public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
         {
             filteredFields.BankID = "27854";

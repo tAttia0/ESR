@@ -192,7 +192,7 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Over or short value")]
-        public decimal OverOrShortValue => EndingBalanceValue.GetValueOrDefault(0) - TotalResidualValue;
+        public decimal OverOrShortValue => TotalResidualValue - EndingBalanceValue.GetValueOrDefault(0);
 
         [NotMapped]
         [Display(Name = "Over value")]

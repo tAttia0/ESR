@@ -14,8 +14,6 @@ namespace ESR.DAL
 
         public string CITName { get; set; }
 
-        public string CITID { get; set; }
-
         public string BranchID { get; set; }
 
         public string BranchCity { get; set; }
@@ -25,10 +23,6 @@ namespace ESR.DAL
         public string ToDate { get; set; }
 
         public string VaultRecapDate { get; set; }
-
-        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}")]
-        public static DateTime RunTime => DateTime.Now;
-
     }
 
     [NotMapped]
