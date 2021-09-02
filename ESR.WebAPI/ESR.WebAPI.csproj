@@ -264,10 +264,6 @@
       <Project>{A50D7DB6-D1A8-46E6-9859-627A12EA7239}</Project>
       <Name>ESR.DWH</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ESR.BAL\ESR.BAL.csproj">
-      <Project>{4d77f4c1-2625-48fd-8b5d-cff86620f5e9}</Project>
-      <Name>ESR.BAL</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ESR.BOL\ESR.BOL.csproj">
       <Project>{9ea9d166-c618-47a5-998a-f7c05227c162}</Project>
       <Name>ESR.BOL</Name>

@@ -1,5 +1,5 @@
 ﻿
-using ESR.BAL.Tables;
+using ESR.DAL.Tables;
 using ESR.BOL.Tables;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +11,12 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class HomeController: ApiController
     {
-        Home_BAL Obj_BAL;
+        Home_DAL Obj_DAL;
         string CurrentUserScreenName = "";
 
         public HomeController()
         {
-            Obj_BAL = new Home_BAL();
+            Obj_DAL = new Home_DAL();
         }
 
         [ResponseType(typeof(IEnumerable<CountOfReplenishment>))]
@@ -25,7 +25,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                IEnumerable<CountOfReplenishment> rows = Obj_BAL.GetCountOfNonReplenishedByMonth();
+                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByMonth();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -40,7 +40,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                IEnumerable<CountOfReplenishment> rows = Obj_BAL.GetCountOfNonReplenishedByCIT();
+                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByCIT();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -55,7 +55,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                IEnumerable<CountOfReplenishment> rows = Obj_BAL.GetCountOfNonReplenishedByBranch();
+                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByBranch();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)

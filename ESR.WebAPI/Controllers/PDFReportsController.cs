@@ -1,7 +1,7 @@
 ﻿
-using ESR.BAL;
 using ESR.BOL.AccountModels;
 using ESR.BOL.Tables;
+using ESR.DAL.Reports.Context;
 using ESR.DAL.Reports.Models;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -18,8 +18,9 @@ namespace ESR.WebAPI.Controllers
     [AllowAnonymous]
     public class PDFReportsController: BaseUserManagerController
     {
-        readonly PDFReports_BAL ObjPDF_BAL;
-        readonly XMLReports_BAL ObjXML_BAL;
+        readonly PDFReplenishmentReports ObjReplenishmentPDF_DAL;
+        readonly PDFVaultRecapReports ObjVaultRecapPDF_DAL;
+        readonly XMLReports_DAL ObjXML_DAL;
 
         public string CurrentUserScreenName { get; set; }
 
@@ -38,8 +39,9 @@ namespace ESR.WebAPI.Controllers
 
         public PDFReportsController()
         {
-            ObjPDF_BAL = new PDFReports_BAL();
-            ObjXML_BAL = new XMLReports_BAL();
+            ObjReplenishmentPDF_DAL = new PDFReplenishmentReports();
+            ObjVaultRecapPDF_DAL = new PDFVaultRecapReports();
+            ObjXML_DAL = new XMLReports_DAL();
         }
 
         [HttpGet]
@@ -52,7 +54,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjXML_BAL.GetVaultRecapXMLReport(filteredFields);
+                Stream streamPDF = ObjXML_DAL.GetVaultRecapXMLReport(filteredFields);
                 string FileNamePDF = "VaultRecapReport.xml";
 
                 SetResponse(FileNamePDF, streamPDF,"xml");
@@ -76,7 +78,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetVaultRecapReportPDF(filteredFields);
+                Stream streamPDF = ObjVaultRecapPDF_DAL.GetVaultRecapReportPDF(filteredFields);
                 string FileNamePDF = "VaultRecapReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -97,7 +99,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                VaultRecapSummaryValues rows = ObjPDF_BAL.GetVaultRecapTotalValues(filteredFields);
+                VaultRecapSummaryValues rows = ObjVaultRecapPDF_DAL.GetVaultRecapTotalValues(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -113,7 +115,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                List<VaultRecapSummary> rows = ObjPDF_BAL.GetVaultRecapTotalValuesDetails(filteredFields);
+                List<VaultRecapSummary> rows = ObjVaultRecapPDF_DAL.GetVaultRecapTotalValuesDetails(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -133,7 +135,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetAdjustmentsReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetAdjustmentsReportPDF(filteredFields);
                 string FileNamePDF = "AdjustmentsReport.pdf";
                 
                 SetResponse(FileNamePDF, streamPDF);
@@ -157,7 +159,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetOutOfBalanceReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetOutOfBalanceReportPDF(filteredFields);
                 string FileNamePDF = "OutOfBalanceReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -181,7 +183,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetBulkAcknowledgmentReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetBulkAcknowledgmentReportPDF(filteredFields);
                 string FileNamePDF = "BulkAcknowledgmentReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -205,7 +207,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetEarlyLateSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetEarlyLateSettlementReportPDF(filteredFields);
                 string FileNamePDF = "EarlyLateSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -229,7 +231,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetMissingSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetMissingSettlementReportPDF(filteredFields);
                 string FileNamePDF = "MissingSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -253,7 +255,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetReplenishmentScheduledReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetReplenishmentScheduledReportPDF(filteredFields);
                 string FileNamePDF = "ReplenishmentScheduledReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -277,7 +279,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetSettlementReportPDF(filteredFields);
                 string FileNamePDF = "SettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -301,7 +303,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjXML_BAL.GetSettlementXMLReport(filteredFields);
+                Stream streamPDF = ObjXML_DAL.GetSettlementXMLReport(filteredFields);
                 string FileNamePDF = "SettlementReport.xml";
 
                 SetResponse(FileNamePDF, streamPDF, "xml");
@@ -325,7 +327,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetVarianceByAmountReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetVarianceByAmountReportPDF(filteredFields);
                 string FileNamePDF = "VarianceByAmountReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -349,7 +351,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjPDF_BAL.GetUnmatchedSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjReplenishmentPDF_DAL.GetUnmatchedSettlementReportPDF(filteredFields);
                 string FileNamePDF = "UnmatchedSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);

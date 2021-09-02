@@ -1,10 +1,8 @@
-﻿using ESR.BAL.Tables;
-using ESR.BOL.Tables;
+﻿using ESR.BOL.Tables;
 using ESR.DAL.ProcessUploadedFiles;
 using ESR.DAL.Tables;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity.Validation;
 using System.Globalization;
 using System.IO;
 using System.Web;
@@ -16,7 +14,7 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class ReplenishmentControlController : BaseController<ReplenishmentControl, string>
     {
-        public override dynamic TableBAL { get => new ReplenishmentControl_BAL(CurrentUserBranchs); set => base.TableBAL = value; }
+        public override dynamic TableDAL { get => new ReplenishmentControl_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
 
         public ReplenishmentControlController()
         {
@@ -33,7 +31,7 @@ namespace ESR.WebAPI.Controllers
                     if (CurrentUserScreen == null) return Unauthorized();
                     if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
                 }
-                ReplenishmentControl row = TableBAL.GetByID(ControlID, BranchID);
+                ReplenishmentControl row = TableDAL.GetByID(ControlID, BranchID);
                 if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
             }
             catch (System.Exception e)
@@ -53,7 +51,7 @@ namespace ESR.WebAPI.Controllers
                     if (CurrentUserScreen == null) return Unauthorized();
                     if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
                 }
-                IEnumerable<ReplenishmentControl> rows = TableBAL.GetByBranchID(BranchID);
+                IEnumerable<ReplenishmentControl> rows = TableDAL.GetByBranchID(BranchID);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -88,7 +86,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath,ControlID, BranchID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableDAL.ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath,ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 
@@ -125,7 +123,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableDAL.ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 
@@ -162,7 +160,7 @@ namespace ESR.WebAPI.Controllers
 
                 PostedFile.SaveAs(FilePath);
 
-                List<RejectedExcelSheetRow> RejectedATMList = TableBAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID);
+                List<RejectedExcelSheetRow> RejectedATMList = TableDAL.ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID);
 
                 return Ok(RejectedATMList);
 

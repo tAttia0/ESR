@@ -13,7 +13,7 @@ namespace ESR.WebAPI.Controllers
     public class BaseController<TEntity, TKeyType> : BaseUserManagerController where TEntity : class
     {
         public string CurrentUserScreenName { get; set; }
-        public virtual dynamic TableBAL { get; set; }        
+        public virtual dynamic TableDAL { get; set; }        
         public UserScreen CurrentUserScreen
         {
             get
@@ -54,7 +54,7 @@ namespace ESR.WebAPI.Controllers
                     if (CurrentUserScreen == null || !CurrentUserScreen.CanViewList) 
                         return Unauthorized();
 
-                IEnumerable<TEntity> rows = TableBAL.GetAll();
+                IEnumerable<TEntity> rows = TableDAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -72,7 +72,7 @@ namespace ESR.WebAPI.Controllers
                     if (CurrentUserScreen == null) return Unauthorized();
                     if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
                 }
-                TEntity row = TableBAL.GetByID(ID);
+                TEntity row = TableDAL.GetByID(ID);
                 if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
             }
             catch (System.Exception e)
@@ -91,7 +91,7 @@ namespace ESR.WebAPI.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    TableBAL.Insert(row);
+                    TableDAL.Insert(row);
                     return Ok(row);
                 }
                 else
@@ -118,7 +118,7 @@ namespace ESR.WebAPI.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    TableBAL.Update(row);
+                    TableDAL.Update(row);
                     return Ok(row);
                 }
                 else
@@ -142,14 +142,14 @@ namespace ESR.WebAPI.Controllers
             {
                 if (CurrentUserScreen == null || !CurrentUserScreen.CanDelete) return Unauthorized();
 
-                TEntity row = TableBAL.GetByID(ID);
+                TEntity row = TableDAL.GetByID(ID);
                 if (row == null)
                 {
                     return StatusCode(System.Net.HttpStatusCode.NoContent);
                 }
                 else
                 {
-                    TableBAL.Delete(ID);
+                    TableDAL.Delete(ID);
                     return Ok(row);
                 }
             }

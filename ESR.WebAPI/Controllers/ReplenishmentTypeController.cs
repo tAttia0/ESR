@@ -1,6 +1,6 @@
 ﻿
-using ESR.BAL.Tables;
 using ESR.BOL.Tables;
+using ESR.DAL.Tables;
 using System.Web.Http;
 using System.Web.Http.Description;
 
@@ -9,7 +9,7 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class ReplenishmentTypeController : BaseController<ReplenishmentType, byte>
     {
-        public override dynamic TableBAL { get => new ReplenishmentType_BAL(); set => base.TableBAL = value; }
+        public override dynamic TableDAL { get => new ReplenishmentType_DAL(); set => base.TableDAL = value; }
 
         public ReplenishmentTypeController()
         {
@@ -23,7 +23,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                return Ok(TableBAL.GetMaxID());
+                return Ok(TableDAL.GetMaxID());
             }
             catch (System.Exception e)
             {
