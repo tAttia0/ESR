@@ -2,7 +2,7 @@
 using ESR.BAL;
 using ESR.BOL.AccountModels;
 using ESR.BOL.Tables;
-using ESR.DAL;
+using ESR.DAL.Reports.Models;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.IO;
@@ -18,7 +18,9 @@ namespace ESR.WebAPI.Controllers
     [AllowAnonymous]
     public class PDFReportsController: BaseUserManagerController
     {
-        readonly PDFReports_BAL Obj_BAL;
+        readonly PDFReports_BAL ObjPDF_BAL;
+        readonly XMLReports_BAL ObjXML_BAL;
+
         public string CurrentUserScreenName { get; set; }
 
         public UserScreen CurrentUserScreen
@@ -36,7 +38,32 @@ namespace ESR.WebAPI.Controllers
 
         public PDFReportsController()
         {
-            Obj_BAL = new PDFReports_BAL();
+            ObjPDF_BAL = new PDFReports_BAL();
+            ObjXML_BAL = new XMLReports_BAL();
+        }
+
+        [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetVaultRecapXMLReport")]
+        public IHttpActionResult GetVaultRecapXMLReport([FromUri] FilteredFields filteredFields)
+        {
+            CurrentUserScreenName = "Vault Recap Report";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                Stream streamPDF = ObjXML_BAL.GetVaultRecapXMLReport(filteredFields);
+                string FileNamePDF = "VaultRecapReport.xml";
+
+                SetResponse(FileNamePDF, streamPDF,"xml");
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                //return BadRequest(this.InternalServerError(G_Functions.GetExceptionError(e)));
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
         }
 
         [HttpGet]
@@ -49,7 +76,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetVaultRecapReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetVaultRecapReportPDF(filteredFields);
                 string FileNamePDF = "VaultRecapReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -70,7 +97,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                VaultRecapSummaryValues rows = Obj_BAL.GetVaultRecapTotalValues(filteredFields);
+                VaultRecapSummaryValues rows = ObjPDF_BAL.GetVaultRecapTotalValues(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -86,7 +113,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                List<VaultRecapSummary> rows = Obj_BAL.GetVaultRecapTotalValuesDetails(filteredFields);
+                List<VaultRecapSummary> rows = ObjPDF_BAL.GetVaultRecapTotalValuesDetails(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -106,7 +133,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetAdjustmentsReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetAdjustmentsReportPDF(filteredFields);
                 string FileNamePDF = "AdjustmentsReport.pdf";
                 
                 SetResponse(FileNamePDF, streamPDF);
@@ -130,7 +157,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetOutOfBalanceReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetOutOfBalanceReportPDF(filteredFields);
                 string FileNamePDF = "OutOfBalanceReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -154,7 +181,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetBulkAcknowledgmentReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetBulkAcknowledgmentReportPDF(filteredFields);
                 string FileNamePDF = "BulkAcknowledgmentReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -178,7 +205,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetEarlyLateSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetEarlyLateSettlementReportPDF(filteredFields);
                 string FileNamePDF = "EarlyLateSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -202,7 +229,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetMissingSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetMissingSettlementReportPDF(filteredFields);
                 string FileNamePDF = "MissingSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -226,7 +253,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetReplenishmentScheduledReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetReplenishmentScheduledReportPDF(filteredFields);
                 string FileNamePDF = "ReplenishmentScheduledReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -250,10 +277,34 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetSettlementReportPDF(filteredFields);
                 string FileNamePDF = "SettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetSettlementXMLReport")]
+        [ResponseType(typeof(Stream))]
+        public IHttpActionResult GetSettlementXMLReport([FromUri] FilteredFields filteredFields)
+        {
+            CurrentUserScreenName = "SETTLEMENT REPORT";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                Stream streamPDF = ObjXML_BAL.GetSettlementXMLReport(filteredFields);
+                string FileNamePDF = "SettlementReport.xml";
+
+                SetResponse(FileNamePDF, streamPDF, "xml");
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -274,7 +325,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetVarianceByAmountReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetVarianceByAmountReportPDF(filteredFields);
                 string FileNamePDF = "VarianceByAmountReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -298,7 +349,7 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = Obj_BAL.GetUnmatchedSettlementReportPDF(filteredFields);
+                Stream streamPDF = ObjPDF_BAL.GetUnmatchedSettlementReportPDF(filteredFields);
                 string FileNamePDF = "UnmatchedSettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
@@ -311,14 +362,14 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        private static void SetResponse(string fileNamePDF, Stream streamPDF)
+        private static void SetResponse(string fileNamePDF, Stream streamPDF,string ContentType = "pdf")
         {
             HttpContext.Current.Response.Clear();
             streamPDF.CopyTo(HttpContext.Current.Response.OutputStream);
             HttpContext.Current.Response.Headers.Set("access-control-allow-origin", "*");
 
             HttpContext.Current.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileNamePDF);
-            HttpContext.Current.Response.ContentType = "application/pdf";
+            HttpContext.Current.Response.ContentType = "application/" + ContentType;
             HttpContext.Current.Response.Flush();
             HttpContext.Current.Response.End();
             HttpContext.Current.Response.Close();

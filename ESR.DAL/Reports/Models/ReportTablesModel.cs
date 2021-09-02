@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ESR.DAL
+namespace ESR.DAL.Reports.Models
 {
     [NotMapped]
     public partial class ReportHeader

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports {
+namespace ESR.DAL.Reports.Documents {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class SettlementReport : ReportClass {
+    public class VarianceByAmountReport : ReportClass {
         
-        public SettlementReport() {
+        public VarianceByAmountReport() {
         }
         
         public override string ResourceName {
             get {
-                return "SettlementReport.rpt";
+                return "VarianceByAmountReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.SettlementReport.rpt";
+                return "ESR.DAL.Reports.Documents.VarianceByAmountReport.rpt";
             }
             set {
                 // Do nothing
@@ -74,7 +74,7 @@ namespace ESR.DAL.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection2 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -82,7 +82,7 @@ namespace ESR.DAL.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
             get {
                 return this.ReportDefinition.Sections[4];
             }
@@ -90,7 +90,7 @@ namespace ESR.DAL.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection2 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
             get {
                 return this.ReportDefinition.Sections[5];
             }
@@ -98,33 +98,17 @@ namespace ESR.DAL.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
-            get {
-                return this.ReportDefinition.Sections[6];
-            }
-        }
-        
-        [Browsable(false)]
-        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
-            get {
-                return this.ReportDefinition.Sections[7];
-            }
-        }
-        
-        [Browsable(false)]
-        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public CrystalDecisions.CrystalReports.Engine.Section Section5 {
             get {
-                return this.ReportDefinition.Sections[8];
+                return this.ReportDefinition.Sections[6];
             }
         }
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedSettlementReport : Component, ICachedReport {
+    public class CachedVarianceByAmountReport : Component, ICachedReport {
         
-        public CachedSettlementReport() {
+        public CachedVarianceByAmountReport() {
         }
         
         [Browsable(false)]
@@ -161,7 +145,7 @@ namespace ESR.DAL.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            SettlementReport rpt = new SettlementReport();
+            VarianceByAmountReport rpt = new VarianceByAmountReport();
             rpt.Site = this.Site;
             return rpt;
         }

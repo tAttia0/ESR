@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports {
+namespace ESR.DAL.Reports.Documents {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.MissingSettlementReport.rpt";
+                return "ESR.DAL.Reports.Documents.MissingSettlementReport.rpt";
             }
             set {
                 // Do nothing

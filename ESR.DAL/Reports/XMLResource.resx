@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SR_ELEMENT" xml:space="preserve">
+    <value>
+&lt;!ELEMENT ESR-SR (SR*)&gt;
+&lt;!ELEMENT SR (CASH-VENDOR-NAME,
+BANK-ID,
+ATM-ID,
+CONTROL-NUMBER,
+CONTROL-NUMBER-REVISION,
+CASH-VENDOR-BRANCH,
+VAULT-RECAP-ID,
+VAULT-RECAP-DATE,
+SETTLEMENT-DATE,
+REPLENISHMENT-TYPE,
+BALANCES,
+ACTUAL-CARD-COUNT,
+TICKET-ENVELOPE-COUNT,
+ACTUAL-ENVELOPE-COUNT,
+COMMENTS,
+ADJUSTMENT-DATE,
+ADJUSTMENT-OFFSET,
+ADJUSTMENT-COMMENT,
+REPLENISHMENT-MEDIA,
+RESIDUAL-MEDIA,
+ADJUSTMENT-REPLENISHMENT-MEDIA,
+ADJUSTMENT-RESIDUAL-MEDIA)&gt;
+&lt;!ELEMENT CASH-VENDOR-NAME (#PCDATA)&gt;
+&lt;!ELEMENT BANK-ID (#PCDATA)&gt;
+&lt;!ELEMENT ATM-ID (#PCDATA)&gt;
+&lt;!ELEMENT CONTROL-NUMBER (#PCDATA)&gt;
+&lt;!ELEMENT CONTROL-NUMBER-REVISION (#PCDATA)&gt;
+&lt;!ELEMENT CASH-VENDOR-BRANCH (#PCDATA)&gt;
+&lt;!ELEMENT VAULT-RECAP-ID (#PCDATA)&gt;
+&lt;!ELEMENT VAULT-RECAP-DATE (#PCDATA)&gt;
+&lt;!ELEMENT SETTLEMENT-DATE (#PCDATA)&gt;
+&lt;!ELEMENT REPLENISHMENT-TYPE (#PCDATA)&gt;
+&lt;!ELEMENT BALANCES (TICKET-BALANCE*)&gt;
+&lt;!ELEMENT TICKET-BALANCE (TICKET-BEGIN-BALANCE,
+TICKET-END-BALANCE,
+TICKET-DISPENSE-AMT,
+TICKET-DEPOSIT-AMOUNT,
+OVER-AMOUNT,
+SHORT-AMOUNT)&gt;
+&lt;!ELEMENT TICKET-BEGIN-BALANCE (#PCDATA)&gt;
+&lt;!ATTLIST TICKET-BEGIN-BALANCE CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT TICKET-END-BALANCE (#PCDATA)&gt;
+&lt;!ATTLIST TICKET-END-BALANCE CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT TICKET-DISPENSE-AMT (#PCDATA)&gt;
+&lt;!ATTLIST TICKET-DISPENSE-AMT CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT TICKET-DEPOSIT-AMOUNT (#PCDATA)&gt;
+&lt;!ATTLIST TICKET-DEPOSIT-AMOUNT CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT OVER-AMOUNT (#PCDATA)&gt;
+&lt;!ATTLIST OVER-AMOUNT CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT SHORT-AMOUNT (#PCDATA)&gt;
+&lt;!ATTLIST SHORT-AMOUNT CUR CDATA #REQUIRED&gt;
+&lt;!ELEMENT ACTUAL-CARD-COUNT (#PCDATA)&gt;
+&lt;!ELEMENT TICKET-ENVELOPE-COUNT (#PCDATA)&gt;
+&lt;!ELEMENT ACTUAL-ENVELOPE-COUNT (#PCDATA)&gt;
+&lt;!ELEMENT COMMENTS (#PCDATA)&gt;
+&lt;!ELEMENT ADJUSTMENT-DATE (#PCDATA)&gt;
+&lt;!ELEMENT ADJUSTMENT-OFFSET (#PCDATA)&gt;
+&lt;!ELEMENT ADJUSTMENT-COMMENT (#PCDATA)&gt;
+&lt;!ELEMENT REPLENISHMENT-MEDIA (MEDIA*)&gt;
+&lt;!ELEMENT RESIDUAL-MEDIA (MEDIA*)&gt;
+&lt;!ELEMENT ADJUSTMENT-REPLENISHMENT-MEDIA (MEDIA*)&gt;
+&lt;!ELEMENT ADJUSTMENT-REPLENISHMENT-MEDIA (MEDIA*)&gt;
+&lt;!ELEMENT MEDIA (#PCDATA)&gt;
+&lt;!ATTLIST MEDIA TYPE CDATA #REQUIRED&gt;</value>
+  </data>
+  <data name="VR_ELEMENT" xml:space="preserve">
+    <value>
+&lt;!ELEMENT ESR-VR (VR*)&gt;
+&lt;!ELEMENT VR (CASH-VENDOR-NAME,
+BANK-ID,
+CASH-VENDOR-BRANCH,
+VAULT-RECAP-ID,
+VAULT-RECAP-DATE,
+ADJ-NOTIFICATION,
+MEDIA-TYPE,
+BEGINNING-CASH,
+ADJUSTMENT-PLUS,
+ADJUSTMENT-MINUS,
+OUT-TO-ATM,
+IN-FROM-ATM,
+ENDING-CASH,
+EMERGENCY-CASH,
+COMMENTS,
+CASH-DEPOSIT,
+INBOUND-TRANSFERS,
+OUTBOUND-TRANSFERS)&gt;
+&lt;!ELEMENT CASH-VENDOR-NAME (#PCDATA)&gt;
+&lt;!ELEMENT BANK-ID (#PCDATA)&gt;
+&lt;!ELEMENT CASH-VENDOR-BRANCH (#PCDATA)&gt;
+&lt;!ELEMENT VAULT-RECAP-ID (#PCDATA)&gt;
+&lt;!ELEMENT VAULT-RECAP-DATE (#PCDATA)&gt;
+&lt;!ELEMENT ADJ-NOTIFICATION (#PCDATA)&gt;
+&lt;!ELEMENT MEDIA-TYPE (#PCDATA)&gt;
+&lt;!ELEMENT BEGINNING-CASH (#PCDATA)&gt;
+&lt;!ELEMENT ADJUSTMENT-PLUS (#PCDATA)&gt;
+&lt;!ELEMENT ADJUSTMENT-MINUS (#PCDATA)&gt;
+&lt;!ELEMENT OUT-TO-ATM (#PCDATA)&gt;
+&lt;!ELEMENT IN-FROM-ATM (#PCDATA)&gt;
+&lt;!ELEMENT ENDING-CASH (#PCDATA)&gt;
+&lt;!ELEMENT EMERGENCY-CASH (#PCDATA)&gt;
+&lt;!ELEMENT COMMENTS (#PCDATA)&gt;
+&lt;!ELEMENT CASH-DEPOSIT (#PCDATA)&gt;
+&lt;!ELEMENT INBOUND-TRANSFERS (TRANSFER*)&gt;
+&lt;!ELEMENT OUTBOUND-TRANSFERS (TRANSFER*)&gt;
+&lt;!ELEMENT TRANSFER (#PCDATA)&gt;
+&lt;!ATTLIST TRANSFER CATEGORY CDATA #REQUIRED&gt;
+&lt;!ATTLIST LOCATION CATEGORY CDATA #REQUIRED&gt;</value>
+  </data>
+</root>

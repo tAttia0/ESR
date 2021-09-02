@@ -55,6 +55,7 @@
     <Compile Include="Tables\RepositoryTable_BAL.cs" />
     <Compile Include="Tables\TransferCategory_BAL.cs" />
     <Compile Include="Validation.cs" />
+    <Compile Include="XMLReports_BAL.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ESR.BOL\ESR.BOL.csproj">

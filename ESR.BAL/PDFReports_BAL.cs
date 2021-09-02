@@ -1,6 +1,6 @@
-﻿using ESR.BOL;
-using ESR.BOL.Tables;
-using ESR.DAL;
+﻿using ESR.BOL.Tables;
+using ESR.DAL.Reports.Context;
+using ESR.DAL.Reports.Models;
 using System.Collections.Generic;
 using System.IO;
 
@@ -8,71 +8,73 @@ namespace ESR.BAL
 {
     public class PDFReports_BAL
     {
-        private PDFReports_DAL obj_DAL;
+        private PDFReplenishmentReports objReplenishment_DAL;
+        private PDFVaultRecapReports objVaultRecap_DAL;
 
         public PDFReports_BAL()
         {
-            obj_DAL = new PDFReports_DAL();
+            objReplenishment_DAL = new PDFReplenishmentReports();
+            objVaultRecap_DAL = new PDFVaultRecapReports();
         }
 
         public Stream GetVaultRecapReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetVaultRecapReportPDF(filteredFields);
+            return objVaultRecap_DAL.GetVaultRecapReportPDF(filteredFields);
         }
 
         public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
         {
-            return obj_DAL.GetVaultRecapTotalValues(filteredFields);
+            return objVaultRecap_DAL.GetVaultRecapTotalValues(filteredFields);
         }
 
         public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
         {
-            return obj_DAL.GetVaultRecapTotalValuesDetails(filteredFields);
+            return objVaultRecap_DAL.GetVaultRecapTotalValuesDetails(filteredFields);
         }
 
         public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetAdjustmentsReportPDF(filteredFields);
+            return objReplenishment_DAL.GetAdjustmentsReportPDF(filteredFields);
         }
 
         public Stream GetOutOfBalanceReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetOutOfBalanceReportPDF(filteredFields);
+            return objReplenishment_DAL.GetOutOfBalanceReportPDF(filteredFields);
         }
 
         public Stream GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetBulkAcknowledgmentReportPDF(filteredFields);
+            return objReplenishment_DAL.GetBulkAcknowledgmentReportPDF(filteredFields);
         }
 
         public Stream GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetEarlyLateSettlementReportPDF(filteredFields);
+            return objReplenishment_DAL.GetEarlyLateSettlementReportPDF(filteredFields);
         }
 
         public Stream GetMissingSettlementReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetMissingSettlementReportPDF(filteredFields);
+            return objReplenishment_DAL.GetMissingSettlementReportPDF(filteredFields);
         }
 
         public Stream GetReplenishmentScheduledReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetReplenishmentScheduledReportPDF(filteredFields);
+            return objReplenishment_DAL.GetReplenishmentScheduledReportPDF(filteredFields);
         }
 
         public Stream GetSettlementReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetSettlementReportPDF(filteredFields);
+            return objReplenishment_DAL.GetSettlementReportPDF(filteredFields);
         }
 
         public Stream GetVarianceByAmountReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetVarianceByAmountReportPDF(filteredFields);
+            return objReplenishment_DAL.GetVarianceByAmountReportPDF(filteredFields);
         }
 
         public Stream GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
         {
-            return obj_DAL.GetUnmatchedSettlementReportPDF(filteredFields);
+            return objReplenishment_DAL.GetUnmatchedSettlementReportPDF(filteredFields);
         }
     }
 }

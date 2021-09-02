@@ -1,150 +1,13 @@
-﻿using ESR.BOL;
-using ESR.BOL.Tables;
+﻿using ESR.BOL.Tables;
+using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace ESR.DAL
-{    
-    public class Reports_DAL : ContextBase
+namespace ESR.DAL.Reports.Context
+{
+    public class ReplenishmentReports : ReportBase
     {
-        const string MediaTypeSymbol = "US ";
-
-        private void CheckfilteredFields(FilteredFields filteredFields)
-        {
-            if (filteredFields == null) 
-                throw new ArgumentException("Please select filtered Fields");
-            if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "") throw new ArgumentException("Please select Bank");
-            if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0) throw new ArgumentException("Please select filtered Branch");
-            filteredFields.BranchIDs = CommonFuncations.ConvertStringArrayToStringList(filteredFields.BranchIDs[0]);            
-        }
-
-        private void CheckfilteredFieldsForVaultRecap(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            if (filteredFields.WorkingDay == default) CheckfilteredFieldsDateRange(filteredFields);            
-        }
-
-        private List<VaultRecapSummary> getfilteredVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
-        {
-            vaultRecapSummary = vaultRecapSummary
-                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
-                .Where(x => x.BankID == filteredFields.BankID)
-                .ToList();
-            
-            if (filteredFields.WorkingDay == default)
-            {
-                if (filteredFields.FromDate != default)
-                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate).ToList();
-
-                if (filteredFields.ToDate != default)
-                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate).ToList();
-            }
-            else
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.WorkingDay.ToString("yyyyMMdd")).ToList();
-
-            return vaultRecapSummary;
-        }
-
-        public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
-            var vaultRecapSummary = db.Set<VaultRecapSummary>()
-                .Include(nameof(VaultRecapSummaryValues))
-                .Include(nameof(Bank))
-                .Include(nameof(Branch) + "." + nameof(CIT))
-                .ToList();
-
-            vaultRecapSummary = getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
-
-            List<VaultRecapReportTable> VaultRecapReportRows = vaultRecapSummary
-                .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new VaultRecapReportTable
-                {
-                    BankID = ParentRow.BankID,
-                    BankName = ParentRow.Bank.BankName,
-                    CITName = ParentRow.branch.CIT.CITName,
-                    BranchID = ParentRow.BranchID,
-                    BranchCity = ParentRow.branch.BranchName,
-                    FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
-                    ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
-                    VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
-
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
-                    BeginBalanceValue = ChiledRow.BeginningBulkCashPositionValue,
-                    CashIn = ChiledRow.InboundBulkPlusValue,
-                    CashOut = ChiledRow.OutboundBulkMinusValue,
-                    CashDepositIn = ChiledRow.CashDepositPlusValue,
-                    AdjustmentValuePlus = ChiledRow.AdjustmentPlusValue,
-                    AdjustmentValueMinus = ChiledRow.AdjustmentMinusValue,
-                    ResidualValue = ChiledRow.InboundResidualPlusValue,
-                    ReplenishmentValue = ChiledRow.OutboundReplenishmentMinusValue,
-                    EndingBalanceValue = ChiledRow.ExpectedPhysicalCountValue,
-                    EmergencyCashValue = ChiledRow.EmergencyCashMinusValue,
-                    StageCashValue = ChiledRow.StageCashMinusValue,
-                    CashAvailableValue = ChiledRow.ExpectedPhysicalCountValue - ChiledRow.EmergencyCashMinusValue - ChiledRow.StageCashMinusValue
-                })
-                .ToList();
-
-            return VaultRecapReportRows;
-        }
-
-        private string GetValueOrDefaultDate(DateTime dateTime)
-        {
-            const string ReportDateFormat = "MM/dd/yyyy";
-
-            if (dateTime == default)
-                return "";
-            else
-                return dateTime.ToString(ReportDateFormat);
-        }
-
-        public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
-        {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
-            var vaultRecapSummary = db.Set<VaultRecapSummary>()
-                .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
-                .ToList();
-
-            vaultRecapSummary = getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields);
-
-            return vaultRecapSummary
-                .SelectMany(x => x.vaultRecapSummaryValues)
-                .GroupBy(x => true)
-                .Select(SelectRow => new VaultRecapSummaryValues {
-                    //VaultRecapSummaryNo = SelectRow.Key,
-                    BeginningBulkCashPositionValue = SelectRow.Sum(x => x.BeginningBulkCashPositionValue),
-                    InboundBulkPlusValue = SelectRow.Sum(x => x.InboundBulkPlusValue),
-                    InboundResidualPlusValue = SelectRow.Sum(x => x.InboundResidualPlusValue),
-                    CashDepositPlusValue = SelectRow.Sum(x => x.CashDepositPlusValue),
-                    AdjustmentPlusValue = SelectRow.Sum(x => x.AdjustmentPlusValue),
-                    AdjustmentMinusValue = SelectRow.Sum(x => x.AdjustmentMinusValue),
-                    OutboundReplenishmentMinusValue = SelectRow.Sum(x => x.OutboundReplenishmentMinusValue),
-                    OutboundBulkMinusValue = SelectRow.Sum(x => x.OutboundBulkMinusValue),
-                    EmergencyCashMinusValue = SelectRow.Sum(x => x.EmergencyCashMinusValue),
-                    StageCashMinusValue = SelectRow.Sum(x => x.StageCashMinusValue),
-                    ExpectedPhysicalCountValue = SelectRow.Sum(x => x.ExpectedPhysicalCountValue)
-                })
-                .FirstOrDefault();                          
-        }
-
-        public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
-        {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
-            var vaultRecapSummary = db.Set<VaultRecapSummary>()
-                .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
-                .Include(nameof(Bank))
-                .Include(nameof(Branch) + "." + nameof(CIT))
-                .ToList();
-
-            return getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields).ToList();
-
-
-        }
-
         public ICollection<AdjustmentsReportTable> GetAdjustmentsReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
@@ -181,13 +44,7 @@ namespace ESR.DAL
             return AdjustmentsReportRows;
         }
 
-        private void CheckfilteredFieldsDateRange(FilteredFields filteredFields)
-        {
-            if (filteredFields.FromDate == default || filteredFields.ToDate == default)
-                throw new ArgumentException("Please select Date Range");
-        }
-
-        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields)
+        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields, bool ForXMLReport = false)
         {
             List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
                 .Include(nameof(ATM))
@@ -201,14 +58,29 @@ namespace ESR.DAL
                 .ToList()
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .ToList();
-            //DbFunctions.TruncateTime()
+
+            List<Replenishment> ReplenishmentRowsForReport = new List<Replenishment>();
             if (filteredFields.FromDate != default)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
 
             if (filteredFields.ToDate != default)
-                ReplenishmentRows = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
 
-            return ReplenishmentRows;
+            if(!ForXMLReport) return ReplenishmentRowsForReport;
+
+            List<Replenishment> ReplenishmentRowsForXMLReport = new List<Replenishment>();
+            if (filteredFields.FromDate != default)
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+
+            if (filteredFields.ToDate != default)
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
+
+            ReplenishmentRowsForXMLReport = ReplenishmentRowsForReport
+                .Union(ReplenishmentRowsForXMLReport)
+                .Distinct()
+                .ToList();
+
+            return ReplenishmentRowsForXMLReport;
         }
 
         public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
@@ -295,6 +167,79 @@ namespace ESR.DAL
             return SettlementReportRows;
         }
 
+        public XMLSettlementReportRoot GetSettlementXMLReport(FilteredFields filteredFields)
+        {
+            CheckfilteredFields(filteredFields);
+            CheckfilteredFieldsDateRange(filteredFields);
+
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+            List<XMLSettlementReportTable> XMLSettlementReportList = new List<XMLSettlementReportTable>();
+
+            foreach (var ReplenishmentRow in ReplenishmentRows)
+            {
+                XMLSettlementReportTable XMLSettlementReportItem = new XMLSettlementReportTable()
+                {
+                    CashVendorName = ReplenishmentRow.ReplenishmentControl.Branch.CIT.CITName,
+                    BankID = ReplenishmentRow.ATM.BankID,
+                    ATMID = ReplenishmentRow.ATMID,
+                    ControlNumber = ReplenishmentRow.ControlID,
+                    ControlNumberRevision = ReplenishmentRow.ReplenishmentNo.ToString(),
+                    CashVendorBranch = ReplenishmentRow.ReplenishmentControl.Branch.BranchName,
+                    VaultRecapID = "",
+                    VaultRecapDate = ReplenishmentRow.vaultRecapDate.GetValueOrDefault().ToString("MMddyyyy"),
+                    SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate.GetValueOrDefault()),
+                    ReplenishmentType = ReplenishmentRow.ReplenishmentType.Description.ToUpper().Substring(1,1),
+                    ActualCardCount = "0",
+                    TicketEnvelopeCount = "",
+                    ActualEnvelopeCount = "0",
+                    Comments = ReplenishmentRow.Comments,
+                    AdjustmentOffset = "",
+                    AdjustmentComment = "",
+                    AdjustmentReplenishmentMedia = "",
+                    AdjustmentResidualMedia = "",
+                    ReplenishmentMedia = new ReplenishmentMedia() { MEDIA = new List<Media>()},
+                    ResidualMedia = new ResidualMedia() { MEDIA = new List<Media>() }
+                };
+
+                XMLSettlementReportItem.Balances = new Balances()
+                {
+                    TicketBalance = new TicketBalance()
+                    {
+                        TicketBeginBalance = new TicketBeginBalance() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.BeginBalanceValue.GetValueOrDefault(0).ToString() },
+                        TicketDispenseAmt = new TicketDispenseAmt() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.DispenseValue.GetValueOrDefault(0).ToString() },
+                        TicketEndBalance = new TicketEndBalance() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.EndingBalanceValue.GetValueOrDefault(0).ToString() },
+                        OverAmount = new OverAmount() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.OverValue.ToString() },
+                        ShortAmount = new ShortAmount() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.ShortValue.ToString() },
+                        TicketDepositAmount = new TicketDepositAmount() { CUR = XMLMediaTypeSymbol, Text = "0" }
+                    }
+                };
+                
+                foreach (var ReplenishmentCassetteItem in ReplenishmentRow.ReplenishmentCassette)
+                {
+                    Media media = new Media()
+                    {
+                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.MediaTypeValue,
+                        Text = ReplenishmentCassetteItem.ReplenishedValue.ToString()
+                    };
+
+                    XMLSettlementReportItem.ReplenishmentMedia.MEDIA.Add(media);
+                    media = new Media()
+                    {
+                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.MediaTypeValue,
+                        Text = ReplenishmentCassetteItem.ResidualValue.ToString()
+                    };
+
+                    XMLSettlementReportItem.ResidualMedia.MEDIA.Add(media);
+                }
+
+                XMLSettlementReportList.Add(XMLSettlementReportItem);
+
+            }
+
+            XMLSettlementReportRoot reportRoot = new XMLSettlementReportRoot() { SR = XMLSettlementReportList };
+            return reportRoot;
+        }
+        
         public ICollection<OutOfBalanceReportTable> GetOutOfBalanceReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
@@ -489,34 +434,6 @@ namespace ESR.DAL
                 .ToList();
            
             return VarianceByAmountReportRows;
-        }
-
-        public List<ReportTable> SetReportRows<ReportTable>(IEnumerable<Object> replenishmentRows) where ReportTable : class
-        {
-            //To be Continue
-            List<ReportTable> ReportTableRows = new List<ReportTable>();
-
-            if (replenishmentRows.Count() > 0)
-            {
-                foreach (var replenishmentRow in replenishmentRows)
-                {
-                    ReportTable reportTable = new object() as ReportTable;
-                    foreach (var item in replenishmentRow.GetType().GetProperties())
-                    {
-
-                        var replenishmentColName = item.Name;
-                        string replenishmentColValue = item.GetValue(replenishmentRow).ToString();
-
-                        reportTable.GetType().GetProperty(replenishmentColName).SetValue(replenishmentColName, replenishmentColValue);
-                    }
-                    ReportTableRows.Add(reportTable);
-
-                }
-
-            }
-
-            return ReportTableRows;
-
         }
         
         private string GetDifferentDaysString(int DifferentDays)

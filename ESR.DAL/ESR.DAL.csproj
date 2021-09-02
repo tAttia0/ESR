@@ -116,72 +116,76 @@
     <Compile Include="ContextBase.cs" />
     <Compile Include="ESRContext.cs" />
     <Compile Include="CommonFuncations.cs" />
-    <Compile Include="PDFReports_DAL.cs" />
+    <Compile Include="Reports\Context\PDFReportsBase.cs" />
+    <Compile Include="Reports\Context\PDFReplenishmentReports.cs" />
     <Compile Include="ProcessUploadedFiles\ATMActivityFiles.cs" />
     <Compile Include="ProcessUploadedFiles\ScheduleExcelFile.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Reports\AdjustmentsReport.cs">
+    <Compile Include="Reports\Context\PDFVaultRecapReports.cs" />
+    <Compile Include="Reports\Context\ReportBase.cs" />
+    <Compile Include="Reports\Context\VaultRecapReports.cs" />
+    <Compile Include="Reports\Documents\AdjustmentsReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>AdjustmentsReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\BulkAcknowledgmentReport.cs">
+    <Compile Include="Reports\Documents\BulkAcknowledgmentReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>BulkAcknowledgmentReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\EarlyLateSettlementReport.cs">
+    <Compile Include="Reports\Documents\EarlyLateSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>EarlyLateSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\MissingSettlementReport.cs">
+    <Compile Include="Reports\Documents\MissingSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>MissingSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\OutOfBalanceReport.cs">
+    <Compile Include="Reports\Documents\OutOfBalanceReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>OutOfBalanceReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\ReplenishmentScheduledReport.cs">
+    <Compile Include="Reports\Documents\ReplenishmentScheduledReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>ReplenishmentScheduledReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\SettlementReport.cs">
+    <Compile Include="Reports\Documents\SettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\UnmatchedSettlementReport.cs">
+    <Compile Include="Reports\Documents\UnmatchedSettlementReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>UnmatchedSettlementReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\VarianceByAmountReport.cs">
+    <Compile Include="Reports\Documents\VarianceByAmountReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>VarianceByAmountReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\VaultRecapReport.cs">
+    <Compile Include="Reports\Documents\VaultRecapReport.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>VaultRecapReport.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports_DAL.cs" />
-    <Compile Include="ReportTablesModel.cs" />
+    <Compile Include="Reports\Context\ReplenishmentReports.cs" />
+    <Compile Include="Reports\Models\ReportTablesModel.cs" />
     <Compile Include="Tables\ATM_DAL.cs" />
     <Compile Include="Tables\Bank_DAL.cs" />
     <Compile Include="Tables\Branch_DAL.cs" />
@@ -193,6 +197,14 @@
     <Compile Include="Tables\RepositoryTable_DAL.cs" />
     <Compile Include="Tables\Replenishment_DAL.cs" />
     <Compile Include="Tables\TransferCategory_DAL.cs" />
+    <Compile Include="Reports\Context\XMLReports_DAL.cs" />
+    <Compile Include="Reports\XMLResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>XMLResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Models\XMLSettlementReportTableModel.cs" />
+    <Compile Include="Reports\Models\XMLVaultRecapReportTableModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DWH\ESR.DWH.csproj">
@@ -222,45 +234,49 @@
     <Folder Include="Properties\DataSources\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\AdjustmentsReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\AdjustmentsReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>AdjustmentsReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\BulkAcknowledgmentReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\BulkAcknowledgmentReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>BulkAcknowledgmentReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\EarlyLateSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\EarlyLateSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EarlyLateSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\MissingSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\MissingSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>MissingSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\OutOfBalanceReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\OutOfBalanceReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>OutOfBalanceReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\ReplenishmentScheduledReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\ReplenishmentScheduledReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>ReplenishmentScheduledReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\SettlementReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\SettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>SettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\UnmatchedSettlementReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\UnmatchedSettlementReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>UnmatchedSettlementReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\VarianceByAmountReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\VarianceByAmountReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>VarianceByAmountReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\VaultRecapReport.rpt">
+    <EmbeddedResource Include="Reports\Documents\VaultRecapReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>VaultRecapReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XMLResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>XMLResource.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

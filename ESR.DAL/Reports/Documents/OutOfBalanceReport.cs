@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports {
+namespace ESR.DAL.Reports.Documents {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class VarianceByAmountReport : ReportClass {
+    public class OutOfBalanceReport : ReportClass {
         
-        public VarianceByAmountReport() {
+        public OutOfBalanceReport() {
         }
         
         public override string ResourceName {
             get {
-                return "VarianceByAmountReport.rpt";
+                return "OutOfBalanceReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.VarianceByAmountReport.rpt";
+                return "ESR.DAL.Reports.Documents.OutOfBalanceReport.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace ESR.DAL.Reports {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedVarianceByAmountReport : Component, ICachedReport {
+    public class CachedOutOfBalanceReport : Component, ICachedReport {
         
-        public CachedVarianceByAmountReport() {
+        public CachedOutOfBalanceReport() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace ESR.DAL.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            VarianceByAmountReport rpt = new VarianceByAmountReport();
+            OutOfBalanceReport rpt = new OutOfBalanceReport();
             rpt.Site = this.Site;
             return rpt;
         }

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports {
+namespace ESR.DAL.Reports.Documents {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class AdjustmentsReport : ReportClass {
+    public class EarlyLateSettlementReport : ReportClass {
         
-        public AdjustmentsReport() {
+        public EarlyLateSettlementReport() {
         }
         
         public override string ResourceName {
             get {
-                return "AdjustmentsReport.rpt";
+                return "EarlyLateSettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.AdjustmentsReport.rpt";
+                return "ESR.DAL.Reports.Documents.EarlyLateSettlementReport.rpt";
             }
             set {
                 // Do nothing
@@ -90,9 +90,9 @@ namespace ESR.DAL.Reports {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedAdjustmentsReport : Component, ICachedReport {
+    public class CachedEarlyLateSettlementReport : Component, ICachedReport {
         
-        public CachedAdjustmentsReport() {
+        public CachedEarlyLateSettlementReport() {
         }
         
         [Browsable(false)]
@@ -129,7 +129,7 @@ namespace ESR.DAL.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            AdjustmentsReport rpt = new AdjustmentsReport();
+            EarlyLateSettlementReport rpt = new EarlyLateSettlementReport();
             rpt.Site = this.Site;
             return rpt;
         }

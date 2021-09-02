@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ESR.DAL.Reports {
+namespace ESR.DAL.Reports.Documents {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace ESR.DAL.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class VaultRecapReport : ReportClass {
+    public class ReplenishmentScheduledReport : ReportClass {
         
-        public VaultRecapReport() {
+        public ReplenishmentScheduledReport() {
         }
         
         public override string ResourceName {
             get {
-                return "VaultRecapReport.rpt";
+                return "ReplenishmentScheduledReport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports {
         
         public override string FullResourceName {
             get {
-                return "ESR.DAL.Reports.VaultRecapReport.rpt";
+                return "ESR.DAL.Reports.Documents.ReplenishmentScheduledReport.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace ESR.DAL.Reports {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedVaultRecapReport : Component, ICachedReport {
+    public class CachedReplenishmentScheduledReport : Component, ICachedReport {
         
-        public CachedVaultRecapReport() {
+        public CachedReplenishmentScheduledReport() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace ESR.DAL.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            VaultRecapReport rpt = new VaultRecapReport();
+            ReplenishmentScheduledReport rpt = new ReplenishmentScheduledReport();
             rpt.Site = this.Site;
             return rpt;
         }
