@@ -1,13 +1,9 @@
 ﻿using ESR.BOL.Tables;
 using ESR.DAL.ProcessUploadedFiles;
-using NPOI.HSSF.UserModel;
-using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 
 namespace ESR.DAL.Tables
@@ -17,7 +13,6 @@ namespace ESR.DAL.Tables
         private readonly List<string> branches;
 
         List<string> ATMIDs = new List<string>();
-
 
         public ReplenishmentControl_DAL(List<string> branches)
         {

@@ -1,11 +1,6 @@
 ﻿using ESR.BOL.AccountModels;
-using ESR.DWH;
-using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.EntityFramework;
-using Microsoft.AspNet.Identity.Owin;
-using System.Collections.Generic;
 using System.Data.Entity;
-using System.Web;
 
 namespace ESR.WebApi
 {

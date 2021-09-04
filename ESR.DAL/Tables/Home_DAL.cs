@@ -20,7 +20,6 @@ namespace ESR.DAL.Tables
                 .ToList();
         }
 
-
         public IEnumerable<CountOfReplenishment> GetCountOfNonReplenishedByCIT()
         {
             return db.Set<Replenishment>()

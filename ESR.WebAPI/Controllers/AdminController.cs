@@ -13,7 +13,6 @@ using System.Web.Http.Description;
 
 namespace ESR.WebAPI.Controllers
 {
-
     [Authorize]
     public class AdminController : BaseUserManagerController
     {

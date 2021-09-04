@@ -1,11 +1,8 @@
 ﻿using ESR.BOL.AccountModels;
-using ESR.WebApi;
-using Microsoft.AspNet.Identity.Owin;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
-using System.Net.Http;
 using System.Web.Http;
 
 namespace ESR.WebAPI.Controllers

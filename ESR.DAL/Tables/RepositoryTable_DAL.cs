@@ -34,12 +34,14 @@ namespace ESR.DAL.Tables
             Save();
             db.Configuration.ValidateOnSaveEnabled = true;
         }
+        
         public virtual void Delete(object rowID)
         {
             TEntity row = db.Set<TEntity>().Find(rowID);
             db.Set<TEntity>().Remove(row);
             Save();
         }
+        
         public virtual void Delete(object RowID1, object RowID2)
         {
             TEntity row = db.Set<TEntity>().Find(RowID1, RowID2);

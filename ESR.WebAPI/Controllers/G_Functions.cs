@@ -50,8 +50,6 @@ namespace ESR.WebAPI.Controllers
             if (errorList.EndsWith("\n")) return errorList.Remove(errorList.Length - 1);
             return errorList;
         }
-
-
     }
     
 }

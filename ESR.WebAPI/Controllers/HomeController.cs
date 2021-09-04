@@ -1,6 +1,6 @@
 ﻿
-using ESR.DAL.Tables;
 using ESR.BOL.Tables;
+using ESR.DAL.Tables;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
