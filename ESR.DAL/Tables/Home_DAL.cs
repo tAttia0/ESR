@@ -6,49 +6,26 @@ namespace ESR.DAL.Tables
 {
     public class Home_DAL : ContextBase
     {
-        public IEnumerable<CountOfReplenishment> GetCountOfNonReplenishedByMonth()
+        private readonly List<string> branches;
+
+        public Home_DAL(List<string> branches)
         {
-            return db.Set<Replenishment>()
-                .AsEnumerable()
-                .Where(WhereRow => WhereRow.vaultRecapDate != null)
-                .GroupBy(GroupByRow =>  GroupByRow.WorkingDay.GetValueOrDefault().ToString("yyyy-MMM"))
-                .Select(SelectRow => new CountOfReplenishment
-                {
-                    GroupByFiled = SelectRow.Key,
-                    CountOfReplenishmentNo = SelectRow.Count()
-                })
-                .ToList();
+            this.branches = branches;
         }
 
-        public IEnumerable<CountOfReplenishment> GetCountOfNonReplenishedByCIT()
+        public IEnumerable<CountOfATMByBranch> GetCountOfATMByBranch()
         {
-            return db.Set<Replenishment>()
-                .Include(nameof(ReplenishmentControl))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
-                .AsEnumerable()
-                .Where(WhereRow => WhereRow.vaultRecapDate.HasValue == false)
-                .GroupBy(GroupByRow => GroupByRow.ReplenishmentControl.Branch.CIT.CITName)
-                .Select(SelectRow => new CountOfReplenishment
+            return db.Set<ATM>()
+                .Include(nameof(ATM.Branch))
+                .ToList()
+                .Where(x => branches.Any(y => y == x.BranchID))
+                .GroupBy(GroupByRow => GroupByRow.Branch.BranchName)
+                .Select(SelectRow => new CountOfATMByBranch
                 {
                     GroupByFiled = SelectRow.Key,
-                    CountOfReplenishmentNo = SelectRow.Count()
+                    CountOfATMs = SelectRow.Count()
                 })
-                .ToList();
-        }
-
-        public IEnumerable<CountOfReplenishment> GetCountOfNonReplenishedByBranch()
-        {
-            return db.Set<Replenishment>()
-                .Include(nameof(ReplenishmentControl))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .AsEnumerable()
-                .Where(WhereRow => WhereRow.vaultRecapDate.HasValue == false)
-                .GroupBy(GroupByRow => GroupByRow.ReplenishmentControl.Branch.BranchName)
-                .Select(SelectRow => new CountOfReplenishment
-                {
-                    GroupByFiled = SelectRow.Key,
-                    CountOfReplenishmentNo = SelectRow.Count()
-                })
+                .OrderByDescending(x => x.CountOfATMs)
                 .ToList();
         }
     }

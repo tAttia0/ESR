@@ -232,9 +232,9 @@ namespace ESR.BOL.Tables
     }
 
     [NotMapped]
-    public partial class CountOfReplenishment
+    public partial class CountOfATMByBranch
     {
         public string GroupByFiled { get; set; }
-        public int CountOfReplenishmentNo { get; set; }
+        public int CountOfATMs { get; set; }
     }
 }

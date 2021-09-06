@@ -9,23 +9,25 @@ using System.Web.Http.Description;
 namespace ESR.WebAPI.Controllers
 {
     [Authorize]
-    public class HomeController: ApiController
+    public class HomeController: BaseController<ATM, string>
     {
-        Home_DAL Obj_DAL;
+        //Home_DAL Obj_DAL;
+        public override dynamic TableDAL { get => new Home_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
+
         string CurrentUserScreenName = "";
 
         public HomeController()
         {
-            Obj_DAL = new Home_DAL();
+
         }
 
-        [ResponseType(typeof(IEnumerable<CountOfReplenishment>))]
-        [Route(ControllerName.Home + "/GetCountOfNonReplenishedByMonth")]
+        [ResponseType(typeof(IEnumerable<CountOfATMByBranch>))]
+        [Route(ControllerName.Home + "/GetCountOfATMByBranch")]
         public IHttpActionResult GetCountOfReplenishmentByMonth()
         {
             try
             {
-                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByMonth();
+                IEnumerable<CountOfATMByBranch> rows = TableDAL.GetCountOfATMByBranch();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
@@ -33,36 +35,5 @@ namespace ESR.WebAPI.Controllers
                 return this.InternalServerError(G_Functions.GetExceptionError(e));
             }
         }
-
-        [ResponseType(typeof(IEnumerable<CountOfReplenishment>))]
-        [Route(ControllerName.Home + "/GetCountOfNonReplenishedByCIT")]
-        public IHttpActionResult GetCountOfNonReplenishedByCIT()
-        {
-            try
-            {
-                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByCIT();
-                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
-            }
-            catch (System.Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
-
-        [ResponseType(typeof(IEnumerable<CountOfReplenishment>))]
-        [Route(ControllerName.Home + "/GetCountOfNonReplenishedByBranch")]
-        public IHttpActionResult GetCountOfNonReplenishedByBranch()
-        {
-            try
-            {
-                IEnumerable<CountOfReplenishment> rows = Obj_DAL.GetCountOfNonReplenishedByBranch();
-                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
-            }
-            catch (System.Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
-
     }
 }
