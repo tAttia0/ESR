@@ -13,6 +13,12 @@ using System.Web.Http.Description;
 
 namespace ESR.WebAPI.Controllers
 {
+    class UserPrivileges
+    {
+        public virtual ICollection<ScreenCategory> UserScreenCategories { get; set; }
+        public virtual ICollection<UserScreen> UserScreens { get; set; }
+    }
+
     [Authorize]
     public class AdminController : BaseUserManagerController
     {
@@ -34,7 +40,11 @@ namespace ESR.WebAPI.Controllers
             if (!CurrentUser.AppAdmin) return Unauthorized();
             try
             {
-                var rows = UserManager.Users.ToList();
+                var rows = UserManager
+                    .Users
+                    .Include(x => x.UserBranchs)
+                    .ToList()
+                    .OrderBy(x => x.UserName);
                 if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
             }
             catch (Exception e)
@@ -229,9 +239,9 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        [Route(ControllerName.UserAdmin + "/GetUserScreen")]
+        [Route(ControllerName.UserAdmin + "/GetUserPrivileges")]
         [ResponseType(typeof(IEnumerable<UserScreen>))]
-        public IHttpActionResult GetUserScreen()
+        public IHttpActionResult GetUserPrivileges()
         {
             try
             {
@@ -239,10 +249,27 @@ namespace ESR.WebAPI.Controllers
                 var rows = identityDbContext
                     .Set<UserScreen>()
                     .Include(x => x.Screens)
+                    .Include(x => x.Screens.ScreenCategory)
                     .Where(x => x.Id == userId)
                     .ToList();
 
-                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+                var UserScreenCategory = rows
+                    .Where(x => x.CanAdd || x.CanUpdate || x.CanDelete || x.CanViewList)
+                    .Select(x => x.Screens.ScreenCategory)
+                    .Distinct()
+                    .ToList();
+
+                UserPrivileges userPrivileges = new UserPrivileges
+                {
+                    UserScreenCategories = UserScreenCategory,
+                    UserScreens = rows
+                };
+
+                if (rows == null || !rows.Any()) return NotFound(); 
+                if (UserScreenCategory == null || !UserScreenCategory.Any()) return NotFound();
+                if (userPrivileges == null) return NotFound();
+                return Ok(userPrivileges);
+
             }
             catch (Exception e)
             {
@@ -315,13 +342,14 @@ namespace ESR.WebAPI.Controllers
 
 
         [Route(ControllerName.UserAdmin + "/GetBranch")]
-        [ResponseType(typeof(IEnumerable<Branch>))]
+        [ResponseType(typeof(IEnumerable<CIT>))]
         public IHttpActionResult GetBranch()
         {
             try
             {
                 var rows = ESRdb
-                    .Set<Branch>()
+                    .Set <CIT>()
+                    .Include(x => x.Branch)
                     .ToList();
 
                 if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);

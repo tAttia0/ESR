@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace ESR.BOL.Tables
 {
@@ -144,5 +145,10 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(MonthlyRepeaterDayNo))]
         public virtual WeekDays MonthlyRepeaterDay { get; set; }
 
+        [NotMapped]
+        public int NoOfCassettes => ATMscheduledCassette == null ? 0 : ATMscheduledCassette.Count;
+
+        [NotMapped]
+        public decimal TotalScheduledValue => ATMscheduledCassette == null ? 0 : ATMscheduledCassette.Sum(x=> x.ScheduledValue).GetValueOrDefault(0);
     }
 }

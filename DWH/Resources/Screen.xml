@@ -1,146 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataroot xmlns:od="urn:schemas-microsoft-com:officedata" generated="2020-05-30T09:43:10">
-  <Screen>
-    <ScreenName>ATM List</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>3</OrderNumber>
-    <ScreenURL>ATM</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Bank</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>4</OrderNumber>
-    <ScreenURL>Bank</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Branch</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>5</OrderNumber>
-    <ScreenURL>Branch</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>CIT</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>6</OrderNumber>
-    <ScreenURL>CIT</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Transfer Category</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>9</OrderNumber>
-    <ScreenURL>TransferCategory</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Replenishment Type</ScreenName>
-    <ScreenCategoryNo>1</ScreenCategoryNo>
-    <OrderNumber>11</OrderNumber>
-    <ScreenURL>ReplenishmentType</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Schedule Replenishment</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>1</OrderNumber>
-    <ScreenURL>ReplenishmentScheduleEdit</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>ATM Daily Activity</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>2</OrderNumber>
-    <ScreenURL>ATMDailyActivity</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Replenished ATMs</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>3</OrderNumber>
-    <ScreenURL>ReplenishATM</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Bulk Cash</ScreenName>
-    <ScreenCategoryNo>2</ScreenCategoryNo>
-    <OrderNumber>4</OrderNumber>
-    <ScreenURL>BulkCash</ScreenURL>
-    <Editable>1</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Vault Recap Summary</ScreenName>
-    <ScreenCategoryNo>3</ScreenCategoryNo>
-    <OrderNumber>0</OrderNumber>
-    <ScreenURL>VaultRecapSummary</ScreenURL>
-    <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  <screen>
     <ScreenName>ATM ADJUSTMENTS REPORT</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>1</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>ATM Daily Activity</ScreenName>
+    <ScreenURL>ATMDailyActivity</ScreenURL>
+    <ScreenCategoryNo>2</ScreenCategoryNo>
+    <OrderNumber>2</OrderNumber>
+    <Editable>0</Editable>
+  </screen>
+  <screen>
+    <ScreenName>ATM List</ScreenName>
+    <ScreenURL>ATM</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>3</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
     <ScreenName>ATM OUT OF BALANCE REPORT</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>2</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>Bank</ScreenName>
+    <ScreenURL>Bank</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>4</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
+    <ScreenName>Branch</ScreenName>
+    <ScreenURL>Branch</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>5</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
     <ScreenName>BULK ACKNOWLEDGMENT REPORT</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>3</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>Bulk Cash</ScreenName>
+    <ScreenURL>BulkCash</ScreenURL>
+    <ScreenCategoryNo>2</ScreenCategoryNo>
+    <OrderNumber>4</OrderNumber>
+    <Editable>0</Editable>
+  </screen>
+  <screen>
+    <ScreenName>CIT</ScreenName>
+    <ScreenURL>CIT</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>6</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
     <ScreenName>EARLY/LATE SETTLEMENT REPORT</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>4</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>Vault Recap Summary</ScreenName>
+    <ScreenURL>VaultRecapSummary</ScreenURL>
+    <ScreenCategoryNo>2</ScreenCategoryNo>
+    <OrderNumber>5</OrderNumber>
+    <Editable>0</Editable>
+  </screen>
+  <screen>
     <ScreenName>Missing Settlement Report</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>5</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Missing Vault Recap Report</ScreenName>
-    <ScreenCategoryNo>3</ScreenCategoryNo>
-    <OrderNumber>6</OrderNumber>
-    <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
     <ScreenName>Replenishment Schedule Report</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>7</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>Replenishment Type</ScreenName>
+    <ScreenURL>ReplenishmentType</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>11</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
     <ScreenName>SETTLEMENT REPORT</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>8</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
+    <ScreenName>Transfer Category</ScreenName>
+    <ScreenURL>TransferCategory</ScreenURL>
+    <ScreenCategoryNo>1</ScreenCategoryNo>
+    <OrderNumber>9</OrderNumber>
+    <Editable>-1</Editable>
+  </screen>
+  <screen>
     <ScreenName>Unmatched Settlement Report</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>9</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
+  </screen>
+  <screen>
     <ScreenName>Variance By Amount Report</ScreenName>
     <ScreenCategoryNo>3</ScreenCategoryNo>
     <OrderNumber>10</OrderNumber>
     <Editable>0</Editable>
-  </Screen>
-  <Screen>
-    <ScreenName>Vault Recap Report</ScreenName>
-    <ScreenCategoryNo>3</ScreenCategoryNo>
-    <OrderNumber>11</OrderNumber>
-    <Editable>0</Editable>
-  </Screen>
+  </screen>
 </dataroot>
