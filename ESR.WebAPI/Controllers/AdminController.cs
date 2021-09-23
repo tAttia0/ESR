@@ -230,7 +230,10 @@ namespace ESR.WebAPI.Controllers
                     .Set<ScreenCategory>()
                     .Include(x => x.Screens)
                     .ToList();
-                
+
+                foreach (var item in rows)
+                    item.Screens = item.Screens.OrderBy(x => x.OrderNumber).ToList();
+
                 if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
             }
             catch (Exception e)
