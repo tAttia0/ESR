@@ -21,13 +21,13 @@ namespace ESR.WebAPI.Controllers
 
         }
 
-        [ResponseType(typeof(IEnumerable<CountOfATMByBranch>))]
+        [ResponseType(typeof(IEnumerable<CountOfRowsByGroup>))]
         [Route(ControllerName.Home + "/GetCountOfATMByBranch")]
         public IHttpActionResult GetCountOfReplenishmentByMonth()
         {
             try
             {
-                IEnumerable<CountOfATMByBranch> rows = TableDAL.GetCountOfATMByBranch();
+                IEnumerable<CountOfRowsByGroup> rows = TableDAL.GetCountOfATMByBranch();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)

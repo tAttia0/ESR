@@ -13,19 +13,19 @@ namespace ESR.DAL.Tables
             this.branches = branches;
         }
 
-        public IEnumerable<CountOfATMByBranch> GetCountOfATMByBranch()
+        public IEnumerable<CountOfRowsByGroup> GetCountOfATMByBranch()
         {
             return db.Set<ATM>()
                 .Include(nameof(ATM.Branch))
                 .ToList()
                 .Where(x => branches.Any(y => y == x.BranchID))
                 .GroupBy(GroupByRow => GroupByRow.Branch.BranchName)
-                .Select(SelectRow => new CountOfATMByBranch
+                .Select(SelectRow => new CountOfRowsByGroup
                 {
                     GroupByFiled = SelectRow.Key,
-                    CountOfATMs = SelectRow.Count()
+                    CountOfRows = SelectRow.Count()
                 })
-                .OrderByDescending(x => x.CountOfATMs)
+                .OrderByDescending(x => x.CountOfRows)
                 .ToList();
         }
     }
