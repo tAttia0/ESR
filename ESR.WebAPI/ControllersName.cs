@@ -19,6 +19,8 @@ namespace ESR.WebAPI
         public const string ReportsPDF = "PDFReports";
 
         public const string Branch = "Branch";
+        public const string Coding = "Coding";
+        public const string VaultRecapSummary = "VaultRecapSummary";
 
         public const string Test = "Test";
 

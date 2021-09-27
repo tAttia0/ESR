@@ -1,4 +1,5 @@
 ﻿using ESR.BOL.AccountModels;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
@@ -47,9 +48,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if(CurrentUserScreenName != "Replenishment Controller")
-                    if (CurrentUserScreen == null || !CurrentUserScreen.CanViewList) 
-                        return Unauthorized();
+                if (!CurrentUserCanViewList()) return Unauthorized();
 
                 IEnumerable<TEntity> rows = TableDAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
@@ -64,11 +63,11 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreenName != "Replenishment Controller")
-                {
-                    if (CurrentUserScreen == null) return Unauthorized();
-                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
-                }
+                var tempCurrentUserScreen = CurrentUserScreen;
+                if (tempCurrentUserScreen == null) return Unauthorized();
+                if (!tempCurrentUserScreen.CanViewList || !tempCurrentUserScreen.CanAdd || !tempCurrentUserScreen.CanUpdate || !tempCurrentUserScreen.CanDelete)
+                    return Unauthorized();
+
                 TEntity row = TableDAL.GetByID(ID);
                 if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
             }
@@ -82,9 +81,15 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreenName != "Replenishment Controller")
-
-                    if (CurrentUserScreen == null || !CurrentUserScreen.CanAdd) return Unauthorized();
+                if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
+                {
+                    if (!CurrentUserCanViewList()) return Unauthorized();
+                }
+                else
+                {
+                    var tempCurrentUserScreen = CurrentUserScreen;
+                    if (tempCurrentUserScreen == null || !tempCurrentUserScreen.CanAdd) return Unauthorized();
+                }
 
                 if (ModelState.IsValid)
                 {
@@ -106,12 +111,19 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        //[ResponseType(typeof(TEntity))]
         public IHttpActionResult Put(TEntity row)
         {
             try
             {
-                if (CurrentUserScreen == null || !CurrentUserScreen.CanUpdate) return Unauthorized();
+                if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
+                {
+                    if (!CurrentUserCanViewList()) return Unauthorized();
+                }
+                else
+                {
+                    var tempCurrentUserScreen = CurrentUserScreen;
+                    if (tempCurrentUserScreen == null || !tempCurrentUserScreen.CanUpdate) return Unauthorized();
+                }
 
                 if (ModelState.IsValid)
                 {
@@ -132,12 +144,21 @@ namespace ESR.WebAPI.Controllers
             }
 
         }
-        //[ResponseType(typeof(TEntity))]
+        
         public IHttpActionResult Delete(TKeyType ID)
         {
             try
             {
-                if (CurrentUserScreen == null || !CurrentUserScreen.CanDelete) return Unauthorized();
+                if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
+                {
+                    if (!CurrentUserCanViewList()) return Unauthorized();
+                }
+                else
+                {
+                    var tempCurrentUserScreen = CurrentUserScreen;
+
+                    if (tempCurrentUserScreen == null || !tempCurrentUserScreen.CanDelete) return Unauthorized();
+                }
 
                 TEntity row = TableDAL.GetByID(ID);
                 if (row == null)
@@ -159,6 +180,23 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
+        public bool CurrentUserCanViewList()
+        {
+            var tempCurrentUserScreen = CurrentUserScreen;
+            if (tempCurrentUserScreen == null || !tempCurrentUserScreen.CanViewList)
+                return false;
 
+            return true;
+        }
+
+        public bool CurrentUserCanUploadFile()
+        {
+            var tempCurrentUserScreen = CurrentUserScreen;
+            if (tempCurrentUserScreen == null) return false;
+            if (!tempCurrentUserScreen.CanAdd && !tempCurrentUserScreen.CanUpdate && !tempCurrentUserScreen.CanDelete)
+                return false;
+
+            return true;
+        }
     }
 }

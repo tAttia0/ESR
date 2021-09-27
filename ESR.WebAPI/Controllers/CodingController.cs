@@ -1,0 +1,111 @@
+﻿using ESR.BOL.Tables;
+using ESR.DAL.Tables;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Http;
+
+namespace ESR.WebAPI.Controllers
+{
+    class ATMCoding
+    {
+        public IEnumerable<SchedulerType> SchedulerTypeList { get; set; }
+        public IEnumerable<EveryOtherWeekType> EveryOtherWeekTypeList { get; set; }
+        public IEnumerable<WeekDays> WeekDaysList { get; set; }
+        public IEnumerable<MonthlyRepeaterTypes> MonthlyRepeaterTypesList { get; set; }
+        public IEnumerable<MonthlyRepeater> MonthlyRepeaterList { get; set; }
+    }
+
+    [Authorize]
+    public class CodingController : ApiController
+    {
+        private CIT_DAL cit_DAL = new CIT_DAL();
+        private Bank_DAL bank_DAL = new Bank_DAL();
+        private ATM_DAL atm_DAL = new ATM_DAL(null);
+        private TransferCategory_DAL transferCategory_DAL = new TransferCategory_DAL();
+        private ReplenishmentType_DAL replenishmentType_DAL = new ReplenishmentType_DAL();
+
+        [Route(ControllerName.Coding + "/" + nameof(GetCITList))]
+        public IHttpActionResult GetCITList()
+        {
+            try
+            {
+                IEnumerable<CIT> rows = cit_DAL.GetAll();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.Coding + "/" + nameof(GetBankList))]
+        public IHttpActionResult GetBankList()
+        {
+            try
+            {
+                IEnumerable<Bank> rows = bank_DAL.GetAll();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.Coding + "/" + nameof(GetATMCoding))]
+        public IHttpActionResult GetATMCoding()
+        {
+            try
+            {
+                IEnumerable<SchedulerType> schedulerTypeRows = atm_DAL.GetAllSchedulerType();
+                IEnumerable<EveryOtherWeekType> EveryOtherWeekTypeRows = atm_DAL.GetAllEveryOtherWeekType();
+                IEnumerable<WeekDays> WeekDaysRows = atm_DAL.GetAllWeekDays();
+                IEnumerable<MonthlyRepeaterTypes> MonthlyRepeaterTypesRows = atm_DAL.GetAllMonthlyRepeaterTypes();
+                IEnumerable<MonthlyRepeater> MonthlyRepeaterRows = atm_DAL.GetAllMonthlyRepeater();
+
+                ATMCoding row = new ATMCoding()
+                {
+                    SchedulerTypeList = schedulerTypeRows,
+                    EveryOtherWeekTypeList = EveryOtherWeekTypeRows,
+                    WeekDaysList = WeekDaysRows,
+                    MonthlyRepeaterTypesList = MonthlyRepeaterTypesRows,
+                    MonthlyRepeaterList = MonthlyRepeaterRows
+                };
+
+                if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.Coding + "/" + nameof(GetTransferCategoryList))]
+        public IHttpActionResult GetTransferCategoryList()
+        {
+            try
+            {
+                IEnumerable<TransferCategory> rows = transferCategory_DAL.GetAll();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [Route(ControllerName.Coding + "/" + nameof(GetReplenishmentTypeList))]
+        public IHttpActionResult GetReplenishmentTypeList()
+        {
+            try
+            {
+                IEnumerable<ReplenishmentType> rows = replenishmentType_DAL.GetAll();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+    }
+}

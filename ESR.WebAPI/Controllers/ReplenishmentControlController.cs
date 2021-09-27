@@ -18,7 +18,7 @@ namespace ESR.WebAPI.Controllers
 
         public ReplenishmentControlController()
         {
-            CurrentUserScreenName = "Replenishment Controller";
+            CurrentUserScreenName = "ATM Daily Activity";
         }
 
         [HttpGet]
@@ -26,11 +26,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreenName != "Replenishment Controller")
-                {
-                    if (CurrentUserScreen == null) return Unauthorized();
-                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
-                }
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
                 ReplenishmentControl row = TableDAL.GetByID(ControlID, BranchID);
                 if (row == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(row);
             }
@@ -46,11 +43,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
-                if (CurrentUserScreenName != "Replenishment Controller")
-                {
-                    if (CurrentUserScreen == null) return Unauthorized();
-                    if (!CurrentUserScreen.CanAdd && !CurrentUserScreen.CanUpdate && !CurrentUserScreen.CanDelete) return Unauthorized();
-                }
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
                 IEnumerable<ReplenishmentControl> rows = TableDAL.GetByBranchID(BranchID);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
@@ -67,6 +61,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
                 var PostedFile = HttpContext.Current.Request.Files[0];
 
@@ -104,6 +100,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
                 var PostedFile = HttpContext.Current.Request.Files[0];
 
@@ -141,6 +139,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
                 var PostedFile = HttpContext.Current.Request.Files[0];
 

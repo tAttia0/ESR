@@ -40,6 +40,8 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.TransferCategory);
             SingleIDControllerName.Add(ControllerName.UserAdmin);
 
+            SingleIDControllerName.Add(ControllerName.Coding);
+            SingleIDControllerName.Add(ControllerName.VaultRecapSummary);
             SingleIDControllerName.Add(ControllerName.Test);
 
             foreach (var item in SingleIDControllerName)

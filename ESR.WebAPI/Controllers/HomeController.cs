@@ -14,11 +14,9 @@ namespace ESR.WebAPI.Controllers
         //Home_DAL Obj_DAL;
         public override dynamic TableDAL { get => new Home_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
 
-        string CurrentUserScreenName = "";
-
         public HomeController()
         {
-
+            CurrentUserScreenName = "";
         }
 
         [ResponseType(typeof(IEnumerable<CountOfRowsByGroup>))]
