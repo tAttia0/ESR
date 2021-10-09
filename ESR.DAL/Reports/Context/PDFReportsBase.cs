@@ -7,7 +7,7 @@ using System.IO;
 
 namespace ESR.DAL.Reports.Context
 {
-    public class PDFReportsBase
+    public class PDFReportsBase: ZipFileBase
     {
         public Stream GenerateReport(ReportDocument reportDocument, DataTable reportDataTable, FilteredFields filteredFields)
         {

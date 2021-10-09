@@ -69,6 +69,54 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetSettlementXMLReport")]
+        [ResponseType(typeof(Stream))]
+        public IHttpActionResult GetSettlementXMLReport([FromUri] FilteredFields filteredFields)
+        {
+            CurrentUserScreenName = "SETTLEMENT REPORT";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                Stream streamPDF = ObjXML_DAL.GetSettlementXMLReport(filteredFields);
+                string FileNamePDF = "SettlementReport.xml";
+
+                SetResponse(FileNamePDF, streamPDF, "xml");
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetSettlementAndVaultRecapXMLReport")]
+        [ResponseType(typeof(Stream))]
+        public IHttpActionResult GetSettlementAndVaultRecapXMLReport([FromUri] FilteredFields filteredFields)
+        {
+            CurrentUserScreenName = "SETTLEMENT REPORT";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                Stream streamPDF = ObjXML_DAL.GetSettlementAndVaultRecapXMLReport(filteredFields);
+                string FileNamePDF = "SR_VR.zip";
+
+                SetResponse(FileNamePDF, streamPDF, "zip");
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetVaultRecapReport")]
         public IHttpActionResult GetVaultRecapReport([FromUri] FilteredFields filteredFields)
         {
@@ -283,30 +331,6 @@ namespace ESR.WebAPI.Controllers
                 string FileNamePDF = "SettlementReport.pdf";
 
                 SetResponse(FileNamePDF, streamPDF);
-                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
-            }
-
-            catch (System.Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
-
-        [HttpGet]
-        [Route(ControllerName.ReportsPDF + "/GetSettlementXMLReport")]
-        [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetSettlementXMLReport([FromUri] FilteredFields filteredFields)
-        {
-            CurrentUserScreenName = "SETTLEMENT REPORT";
-            //if (CurrentUserScreen == null) return Unauthorized();
-
-            try
-            {
-
-                Stream streamPDF = ObjXML_DAL.GetSettlementXMLReport(filteredFields);
-                string FileNamePDF = "SettlementReport.xml";
-
-                SetResponse(FileNamePDF, streamPDF, "xml");
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 

@@ -22,12 +22,11 @@ namespace ESR.DAL.Reports.Context
 
                 var reportDocument = new Documents.VaultRecapReport();
                 var reportStream = GenerateReport(reportDocument, reportDataTable, filteredFields);
-
+                
                 return reportStream;
             }
             catch (Exception e)
             {
-
                 throw e;
             }
         }
