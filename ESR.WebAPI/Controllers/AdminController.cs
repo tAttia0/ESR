@@ -174,6 +174,7 @@ namespace ESR.WebAPI.Controllers
 
         }
 
+        [NonAction]
         private void UpdateUserBranches(IEnumerable<UserBranch> userBranches)
         {
             try

@@ -230,6 +230,7 @@
     <Compile Include="Controllers\CodingController.cs" />
     <Compile Include="Controllers\G_Functions.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\MediaTypeValueController.cs" />
     <Compile Include="Controllers\PDFReportsController.cs" />
     <Compile Include="Controllers\ReplenishmentControlController.cs" />
     <Compile Include="Controllers\ReplenishmentController.cs" />

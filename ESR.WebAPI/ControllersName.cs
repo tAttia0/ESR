@@ -7,6 +7,7 @@ namespace ESR.WebAPI
         public const string Home = "Home";
 
         public const string ATM = "ATM";
+        public const string MediaTypeValue = "MediaTypeValue";
         public const string Bank = "Bank";
         public const string BulkCash = "BulkCash";
         public const string CIT = "CIT";

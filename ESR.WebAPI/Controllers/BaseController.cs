@@ -1,5 +1,4 @@
 ﻿using ESR.BOL.AccountModels;
-using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
@@ -180,6 +179,7 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
+        [NonAction]
         public bool CurrentUserCanViewList()
         {
             var tempCurrentUserScreen = CurrentUserScreen;
@@ -189,6 +189,7 @@ namespace ESR.WebAPI.Controllers
             return true;
         }
 
+        [NonAction]
         public bool CurrentUserCanUploadFile()
         {
             var tempCurrentUserScreen = CurrentUserScreen;

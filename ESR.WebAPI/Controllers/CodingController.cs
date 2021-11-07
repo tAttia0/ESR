@@ -23,6 +23,7 @@ namespace ESR.WebAPI.Controllers
         private ATM_DAL atm_DAL = new ATM_DAL(null);
         private TransferCategory_DAL transferCategory_DAL = new TransferCategory_DAL();
         private ReplenishmentType_DAL replenishmentType_DAL = new ReplenishmentType_DAL();
+        private MediaTypeValue_DAL mediaTypeValue_DAL = new MediaTypeValue_DAL();
 
         [Route(ControllerName.Coding + "/" + nameof(GetCITList))]
         public IHttpActionResult GetCITList()
@@ -100,6 +101,21 @@ namespace ESR.WebAPI.Controllers
             try
             {
                 IEnumerable<ReplenishmentType> rows = replenishmentType_DAL.GetAll();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+
+        [Route(ControllerName.Coding + "/" + nameof(GetMediaTypeValueList))]
+        public IHttpActionResult GetMediaTypeValueList()
+        {
+            try
+            {
+                IEnumerable<MediaTypeValue> rows = mediaTypeValue_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
