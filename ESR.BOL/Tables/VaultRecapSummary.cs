@@ -35,6 +35,11 @@ namespace ESR.BOL.Tables
         public string Comments { get; set; }
 
         [Column(TypeName = "date")]
+        [Display(Name = "Saved Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? SavedDate { get; set; }
+
+        [Column(TypeName = "date")]
         [Display(Name = "Closed Date")]
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? ClosedDate { get; set; }

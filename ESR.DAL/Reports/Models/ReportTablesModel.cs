@@ -291,6 +291,8 @@ namespace ESR.DAL.Reports.Models
         public FilteredFields filteredFields { get; set; }
         public bool IsEditable { get; set; }
         public byte NoOfReplenishedATMs { get; set; }
+        public bool isForSave { get; set; }
+        public DateTime? SavedDate { get; set; }
         public DateTime? ClosedDate { get; set; }
         public DateTime? PreviousDayClosedDate { get; set; }
         public bool IsAdmin { get; set; }

@@ -138,10 +138,10 @@ namespace ESR.DAL.Reports.Context
                 .Where(x => x.BankID == filteredFields.BankID);
 
             if (filteredFields.FromDate != default)
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.ClosedDate >= filteredFields.FromDate).ToList();
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate >= filteredFields.FromDate).ToList();
 
             if (filteredFields.ToDate != default)
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.ClosedDate <= filteredFields.ToDate).ToList();
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate <= filteredFields.ToDate).ToList();
 
             List<XMLVaultRecapReportTable> XMLVaultRecapReportList = vaultRecapSummary
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new XMLVaultRecapReportTable
