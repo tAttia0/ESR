@@ -60,13 +60,26 @@ namespace ESR.DAL.Reports.Context
                 .ToList();
 
             List<Replenishment> ReplenishmentRowsForReport = new List<Replenishment>();
-            if (filteredFields.FromDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
+            if (ForXMLReport)
+            {
+                if (filteredFields.FromDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate >= filteredFields.FromDate).ToList();
 
-            if (filteredFields.ToDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
+                if (filteredFields.ToDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate <= filteredFields.ToDate).ToList();
+            }
+            else
+            {
+                if (filteredFields.FromDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
 
-            if(!ForXMLReport) return ReplenishmentRowsForReport;
+                if (filteredFields.ToDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
+
+            }
+
+
+            if (!ForXMLReport) return ReplenishmentRowsForReport;
 
             List<Replenishment> ReplenishmentRowsForXMLReport = new List<Replenishment>();
             if (filteredFields.FromDate != default)
@@ -172,7 +185,7 @@ namespace ESR.DAL.Reports.Context
             CheckfilteredFields(filteredFields);
             CheckfilteredFieldsDateRange(filteredFields);
 
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields,true);
             List<XMLSettlementReportTable> XMLSettlementReportList = new List<XMLSettlementReportTable>();
 
             foreach (var ReplenishmentRow in ReplenishmentRows)

@@ -1,6 +1,7 @@
 using ESR.BOL.Tables;
 using Oracle.ManagedDataAccess.Client;
 using Oracle.ManagedDataAccess.EntityFramework;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.Entity;
@@ -124,29 +125,28 @@ namespace ESR.DAL
             var ReplenishmentRows = ChangeTracker.Entries()
                 .Where(WhereRow => WhereRow.State == EntityState.Added || WhereRow.State == EntityState.Modified)
                 .Where(WhereRow => WhereRow.Entity is Replenishment)
-                .FirstOrDefault();
+                .ToList();
 
-            //if (ReplenishmentRows != default)
-            //{
-            //    foreach (var item in ChangeTracker.Entries<Replenishment>().ToList())
-            //    {
-            //        item.Entity.UpdatedDate = DateTime.Now;
-            //        if (item.State == EntityState.Added)
-            //            item.Entity.CreatedDate = DateTime.Now;
 
-            //        if (item.State == EntityState.Modified)
-            //        {
-            //            item.Entity.CreatedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.CreatedDate));
-            //            DateTime? ReplenishedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
-            //            if (ReplenishedDate.HasValue)
-            //            {
-            //                item.Entity.ReplenishedDate = ReplenishedDate;
-            //                item.Entity.AdjustmentDate = DateTime.Now;
-            //            }
-            //        }
-
-            //    }
-            //}
+            if (ReplenishmentRows != default)
+            {
+                foreach (var item in ChangeTracker.Entries<Replenishment>().ToList())
+                {
+                    item.Entity.UpdatedDate = DateTime.Now;
+                    if (item.State == EntityState.Added)
+                        item.Entity.CreatedDate = DateTime.Now;
+                    //if (item.State == EntityState.Modified)
+                    //{
+                    //    item.Entity.CreatedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.CreatedDate));
+                    //    DateTime? ReplenishedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.ReplenishedDate));
+                    //    if (ReplenishedDate.HasValue)
+                    //    {
+                    //        item.Entity.ReplenishedDate = ReplenishedDate;
+                    //        item.Entity.AdjustmentDate = DateTime.Now;
+                    //    }
+                    //}
+                }
+            }
 
             //var modifiedEntries = ChangeTracker.Entries()
             //    .Where(WhereRow => WhereRow.State == EntityState.Modified)
