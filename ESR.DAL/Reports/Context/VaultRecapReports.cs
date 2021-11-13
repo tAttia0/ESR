@@ -24,10 +24,10 @@ namespace ESR.DAL.Reports.Context
             if (filteredFields.WorkingDay == default)
             {
                 if (filteredFields.FromDate != default)
-                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate >= filteredFields.FromDate).ToList();
+                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.Date.Date >= filteredFields.FromDate).ToList();
 
                 if (filteredFields.ToDate != default)
-                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate <= filteredFields.ToDate).ToList();
+                    vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.Date.Date <= filteredFields.ToDate).ToList();
             }
             else
                 vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.WorkingDay.ToString("yyyyMMdd")).ToList();
@@ -138,10 +138,10 @@ namespace ESR.DAL.Reports.Context
                 .Where(x => x.BankID == filteredFields.BankID);
 
             if (filteredFields.FromDate != default)
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate >= filteredFields.FromDate).ToList();
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
 
             if (filteredFields.ToDate != default)
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate <= filteredFields.ToDate).ToList();
+                vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
 
             List<XMLVaultRecapReportTable> XMLVaultRecapReportList = vaultRecapSummary
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new XMLVaultRecapReportTable

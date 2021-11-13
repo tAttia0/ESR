@@ -63,18 +63,18 @@ namespace ESR.DAL.Reports.Context
             if (ForXMLReport)
             {
                 if (filteredFields.FromDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate >= filteredFields.FromDate).ToList();
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
 
                 if (filteredFields.ToDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate <= filteredFields.ToDate).ToList();
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
             }
             else
             {
                 if (filteredFields.FromDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay >= filteredFields.FromDate).ToList();
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
 
                 if (filteredFields.ToDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay <= filteredFields.ToDate).ToList();
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
 
             }
 
@@ -83,10 +83,10 @@ namespace ESR.DAL.Reports.Context
 
             List<Replenishment> ReplenishmentRowsForXMLReport = new List<Replenishment>();
             if (filteredFields.FromDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay >= filteredFields.FromDate).ToList();
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
 
             if (filteredFields.ToDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay <= filteredFields.ToDate).ToList();
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
 
             ReplenishmentRowsForXMLReport = ReplenishmentRowsForReport
                 .Union(ReplenishmentRowsForXMLReport)
@@ -112,10 +112,10 @@ namespace ESR.DAL.Reports.Context
                 .ToList();
 
             if (filteredFields.FromDate != default)
-                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate >= filteredFields.FromDate).ToList();
+                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date >= filteredFields.FromDate.Date).ToList();
 
             if (filteredFields.ToDate != default)
-                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate <= filteredFields.ToDate).ToList();
+                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date <= filteredFields.ToDate.Date).ToList();
 
             List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = BulkCashRows
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new BulkAcknowledgmentReportTable
