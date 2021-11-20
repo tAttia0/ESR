@@ -130,14 +130,12 @@ namespace ESR.DAL.Reports.Context
 
                     RecapDate = GetValueOrDefaultDate(ParentRow.BulkCashDate),
                     CurrencySourceOrDestination = ParentRow.SourceDestination,
-                    //SourceOrDestinationLocation = ParentRow.Branch.CountyCity.CityName,
                     SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
                     MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
                     CashIn = ChiledRow.CashIn,
                     CashOut = ChiledRow.CashOut,
                     TransferCategory = ParentRow.TransferCategoryDescription
-
                 })
                 .ToList();
             return bulkAcknowledgmentReportRows;
@@ -444,6 +442,7 @@ namespace ESR.DAL.Reports.Context
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     Difference = ChiledRow.ReplenishedDifference
                 })
+                .Where(x => x.ScheduledValue != x.ReplenishmentValue)
                 .ToList();
            
             return VarianceByAmountReportRows;
@@ -463,5 +462,4 @@ namespace ESR.DAL.Reports.Context
             return DifferentDaysString;
         }
     }
-
 }
