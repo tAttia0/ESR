@@ -86,15 +86,15 @@ namespace ESR.WebApi.Controllers
             //    return BadRequest(ModelState);
             //}
 
-            IdentityResult result = UserManager.ChangePassword(User.Identity.GetUserId(), model.OldPassword,
-                model.NewPassword);
-            
+
+            IdentityResult result = UserManager.ChangePassword(User.Identity.GetUserId(), model.OldPassword, model.NewPassword);
+
             if (!result.Succeeded)
             {
                 return GetErrorResult(result);
             }
 
-            return Ok();
+            return Ok("Password has been changed");
         }
 
         // POST api/Account/SetPassword
@@ -121,7 +121,7 @@ namespace ESR.WebApi.Controllers
         [Route("Register")]
         public IHttpActionResult Register(RegisterBindingModel model)
         {
-            
+
             RsaHelper rsaHelper = new RsaHelper();
             model.UserName = rsaHelper.Decrypt(model.UserName);
             model.Password = rsaHelper.Decrypt(model.Password);
@@ -134,7 +134,7 @@ namespace ESR.WebApi.Controllers
             //}
 
 
-            var user = new ApplicationUser() { UserName = model.UserName, Email = model.Email,Disabled= true };
+            var user = new ApplicationUser() { UserName = model.UserName, Email = model.Email, Disabled = true };
 
             IdentityResult result = UserManager.Create(user, model.Password);
 
@@ -145,7 +145,7 @@ namespace ESR.WebApi.Controllers
 
             return Ok();
         }
-       
+
 
         protected override void Dispose(bool disposing)
         {
@@ -167,6 +167,7 @@ namespace ESR.WebApi.Controllers
 
         private IHttpActionResult GetErrorResult(IdentityResult result)
         {
+            string errorString = "";
             if (result == null)
             {
                 return InternalServerError();
@@ -178,8 +179,11 @@ namespace ESR.WebApi.Controllers
                 {
                     foreach (string error in result.Errors)
                     {
-                        ModelState.AddModelError("", error);
+                        errorString = errorString + error + ", ";
                     }
+                    errorString = errorString.Trim();
+                    if (errorString.Length >= 2)
+                        errorString = errorString.Substring(0, errorString.Length - 1);
                 }
 
                 if (ModelState.IsValid)
@@ -188,7 +192,7 @@ namespace ESR.WebApi.Controllers
                     return BadRequest();
                 }
 
-                return BadRequest(ModelState);
+                return BadRequest(errorString);
             }
 
             return null;

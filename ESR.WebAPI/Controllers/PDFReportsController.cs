@@ -48,6 +48,8 @@ namespace ESR.WebAPI.Controllers
         [Route(ControllerName.ReportsPDF + "/GetVaultRecapXMLReport")]
         public IHttpActionResult GetVaultRecapXMLReport([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Vault Recap Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -73,6 +75,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetSettlementXMLReport([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "SETTLEMENT REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -97,6 +101,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetSettlementAndVaultRecapXMLReport([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "SETTLEMENT REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -120,6 +126,8 @@ namespace ESR.WebAPI.Controllers
         [Route(ControllerName.ReportsPDF + "/GetVaultRecapReport")]
         public IHttpActionResult GetVaultRecapReport([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Vault Recap Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -145,6 +153,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(VaultRecapSummaryValues))]
         public IHttpActionResult GetVaultRecapTotalValues([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             try
             {
                 VaultRecapSummaryValues rows = ObjVaultRecapPDF_DAL.GetVaultRecapTotalValues(filteredFields);
@@ -161,6 +171,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(List<VaultRecapSummary>))]
         public IHttpActionResult GetVaultRecapTotalValuesDetails([FromUri] FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             try
             {
                 List<VaultRecapSummary> rows = ObjVaultRecapPDF_DAL.GetVaultRecapTotalValuesDetails(filteredFields);
@@ -177,6 +189,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetAdjustmentsReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "ATM ADJUSTMENTS REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -201,6 +215,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetOutOfBalanceReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "ATM OUT OF BALANCE REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -225,6 +241,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetBulkAcknowledgmentReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "BULK ACKNOWLEDGMENT REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -249,6 +267,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetEarlyLateSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "EARLY/LATE SETTLEMENT REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -273,6 +293,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetMissingSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Missing Settlement Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -297,6 +319,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetReplenishmentScheduledReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Replenishment Schedule Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -321,6 +345,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "SETTLEMENT REPORT";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -345,6 +371,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetVarianceByAmountReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Variance By Amount Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 
@@ -369,6 +397,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetUnmatchedSettlementReport([FromUri]FilteredFields filteredFields)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             CurrentUserScreenName = "Unmatched Settlement Report";
             //if (CurrentUserScreen == null) return Unauthorized();
 

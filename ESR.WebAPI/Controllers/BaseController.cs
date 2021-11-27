@@ -10,7 +10,7 @@ namespace ESR.WebAPI.Controllers
     public class BaseController<TEntity, TKeyType> : BaseUserManagerController where TEntity : class
     {
         public string CurrentUserScreenName { get; set; }
-        public virtual dynamic TableDAL { get; set; }        
+        public virtual dynamic TableDAL { get; set; }
         public UserScreen CurrentUserScreen
         {
             get
@@ -47,6 +47,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 IEnumerable<TEntity> rows = TableDAL.GetAll();
@@ -62,6 +64,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 var tempCurrentUserScreen = CurrentUserScreen;
                 if (tempCurrentUserScreen == null) return Unauthorized();
                 if (!tempCurrentUserScreen.CanViewList || !tempCurrentUserScreen.CanAdd || !tempCurrentUserScreen.CanUpdate || !tempCurrentUserScreen.CanDelete)
@@ -80,6 +84,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
                 {
                     if (!CurrentUserCanViewList()) return Unauthorized();
@@ -114,6 +120,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
                 {
                     if (!CurrentUserCanViewList()) return Unauthorized();
@@ -143,11 +151,13 @@ namespace ESR.WebAPI.Controllers
             }
 
         }
-        
+
         public IHttpActionResult Delete(TKeyType ID)
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (CurrentUserScreenName == "ATM Daily Activity" || CurrentUserScreenName == "Vault Recap Summary")
                 {
                     if (!CurrentUserCanViewList()) return Unauthorized();
@@ -199,5 +209,6 @@ namespace ESR.WebAPI.Controllers
 
             return true;
         }
+
     }
 }

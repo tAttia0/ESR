@@ -32,9 +32,9 @@ namespace ESR.WebApi
             {
                 TokenEndpointPath = new PathString("/Token"),
                 Provider = new ApplicationOAuthProvider(),
-                AccessTokenExpireTimeSpan = TimeSpan.FromDays(1),                
+                AccessTokenExpireTimeSpan = TimeSpan.FromHours(6),                
                 // In production mode set AllowInsecureHttp = false
-                AllowInsecureHttp = true,                
+                AllowInsecureHttp = false,                
             };
 
             // Enable the application to use bearer tokens to authenticate users

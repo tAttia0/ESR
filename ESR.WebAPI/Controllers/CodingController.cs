@@ -30,6 +30,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<CIT> rows = cit_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
@@ -44,6 +46,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<Bank> rows = bank_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
@@ -58,6 +62,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<SchedulerType> schedulerTypeRows = atm_DAL.GetAllSchedulerType();
                 IEnumerable<EveryOtherWeekType> EveryOtherWeekTypeRows = atm_DAL.GetAllEveryOtherWeekType();
                 IEnumerable<WeekDays> WeekDaysRows = atm_DAL.GetAllWeekDays();
@@ -86,6 +92,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<TransferCategory> rows = transferCategory_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
@@ -100,6 +108,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<ReplenishmentType> rows = replenishmentType_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
@@ -115,6 +125,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<MediaTypeValue> rows = mediaTypeValue_DAL.GetAll();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }

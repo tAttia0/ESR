@@ -25,6 +25,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 IEnumerable<CountOfRowsByGroup> rows = TableDAL.GetCountOfATMByBranch();
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }

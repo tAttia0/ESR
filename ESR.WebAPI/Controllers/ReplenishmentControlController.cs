@@ -26,6 +26,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 ReplenishmentControl row = TableDAL.GetByID(ControlID, BranchID);
@@ -43,6 +45,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 IEnumerable<ReplenishmentControl> rows = TableDAL.GetByBranchID(BranchID);
@@ -61,6 +65,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
@@ -100,6 +106,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
@@ -139,6 +147,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");

@@ -1,4 +1,7 @@
-﻿using System.Data.Entity.Validation;
+﻿using ESR.WebApi.Providers;
+using System;
+using System.Data.Entity.Validation;
+using System.Net.Http;
 using System.Web.Http.ModelBinding;
 
 namespace ESR.WebAPI.Controllers
@@ -50,6 +53,26 @@ namespace ESR.WebAPI.Controllers
             if (errorList.EndsWith("\n")) return errorList.Remove(errorList.Length - 1);
             return errorList;
         }
+
+        internal static bool IsExpiredToken(HttpRequestMessage request)
+        {
+            var currentTime = DateTime.Now;
+            var deff = currentTime.AddMinutes(-bodyFormDataKeys.TokenExpiredInMM);
+            if (deff > bodyFormDataKeys.TokenLastUsedDate)
+            {
+
+                request.GetOwinContext().Authentication.SignOut();
+                return true;
+            }
+            else
+            {
+                bodyFormDataKeys.TokenLastUsedDate = DateTime.Now;
+                return false;
+            }
+
+        }
+
+
     }
-    
+
 }

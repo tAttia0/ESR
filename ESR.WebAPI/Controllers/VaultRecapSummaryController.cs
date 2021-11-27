@@ -26,6 +26,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 IEnumerable<CountByDayOfMonth> rows = TableDAL.GetUnclosedVaultRecapSummaryByMonth(YYYY, MM, CITID);
@@ -44,6 +46,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 VaultRecapSummaryResult rows = TableDAL.VaultRecapSummary(filteredFields, this.IsAdminUser);
@@ -61,6 +65,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 //if (!CurrentUserCanViewList()) return Unauthorized();
 
                 IEnumerable<DateTime> rows = TableDAL.GetCompletedVaultRecapSummaryPerMonth(BranchID, YYYY, MM);
@@ -79,6 +85,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
                 TableDAL.VaultRecapSummarySave(vaultRecapSummaryResult, this.IsAdminUser);

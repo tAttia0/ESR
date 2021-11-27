@@ -37,6 +37,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(IEnumerable<ApplicationUser>))]
         public IHttpActionResult Get()
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             if (!CurrentUser.AppAdmin) return Unauthorized();
             try
             {
@@ -56,6 +58,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(ApplicationUser))]
         public IHttpActionResult Get(string ID)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             if (!CurrentUser.AppAdmin) return Unauthorized();
 
             try
@@ -77,6 +81,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(ApplicationUser))]
         public IHttpActionResult Post(ApplicationUser row)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             if (!CurrentUser.AppAdmin) return Unauthorized();
 
             try
@@ -109,6 +115,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(ApplicationUser))]
         public IHttpActionResult Put(ApplicationUser row)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             if (!CurrentUser.AppAdmin) return Unauthorized();
 
             if (!row.UserBranchs.Any()) return BadRequest("Please select at leat one branch.");
@@ -196,6 +204,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(ApplicationUser))]
         public IHttpActionResult Delete(string ID)
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             if (!CurrentUser.AppAdmin) return Unauthorized();
 
             try
@@ -225,6 +235,8 @@ namespace ESR.WebAPI.Controllers
         [ResponseType(typeof(IEnumerable<ScreenCategory>))]
         public IHttpActionResult GetScreenCategory()
         {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
             try
             {
                 IEnumerable<ScreenCategory> rows = identityDbContext
@@ -249,6 +261,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 var userId = this.User.Identity.GetUserId();
                 var rows = identityDbContext
                     .Set<UserScreen>()
@@ -313,6 +327,7 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+
                 foreach (var item in UserScreens)
                 {
                     var userScreen = identityDbContext.Set<UserScreen>().Find(item.Id, item.ScreenName);
@@ -351,6 +366,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 var rows = ESRdb
                     .Set <CIT>()
                     .Include(x => x.Branch)

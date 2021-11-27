@@ -79,12 +79,12 @@ namespace ESR.WebAPI
             //    defaults: new { id = RouteParameter.Optional }
             //);
 
-            config.Routes.MapHttpRoute(
-                      name: "swagger_root",
-                      routeTemplate: "",
-                      defaults: null,
-                      constraints: null,
-                      handler: new RedirectHandler((message => message.RequestUri.ToString()), "swagger"));
+            //config.Routes.MapHttpRoute(
+            //          name: "swagger_root",
+            //          routeTemplate: "",                      
+            //          defaults: null,
+            //          constraints: null,
+            //          handler: new RedirectHandler((message => message.RequestUri.ToString()), "swagger"));
         }
     }
 }

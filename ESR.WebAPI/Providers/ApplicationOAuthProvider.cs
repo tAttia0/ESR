@@ -33,6 +33,11 @@ namespace ESR.WebApi.Providers
         public const string nonce = "nonce";
         public const string UseOriginInHeader = "UseOriginInHeader";
         public const string userInfo_URL_endpoint = "userInfo_URL_endpoint";
+
+        public const byte TokenExpiredInMM = 30;
+        private static DateTime? _tokenLastUsedDate = null;
+
+        public static DateTime? TokenLastUsedDate { get => _tokenLastUsedDate; set => _tokenLastUsedDate = value; }
     }
 
     public class ApplicationOAuthProvider : OAuthAuthorizationServerProvider
@@ -90,9 +95,10 @@ namespace ESR.WebApi.Providers
                 properties.Dictionary.Add(nameof(ApplicationUser.AppAdmin), user.AppAdmin ? "true" : "false");
 
                 AuthenticationTicket ticket = new AuthenticationTicket(oAuthIdentity, properties);
-
+                
                 context.Validated(ticket);
                 context.Request.Context.Authentication.SignIn(oAuthIdentity);
+                bodyFormDataKeys.TokenLastUsedDate = DateTime.Now;
             }
             catch (Exception ex)
             {

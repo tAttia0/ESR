@@ -23,6 +23,8 @@ namespace ESR.WebAPI.Controllers
         {
             try
             {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
                 return Ok(TableDAL.GetMaxID());
             }
             catch (System.Exception e)
