@@ -145,8 +145,13 @@ namespace ESR.DAL.Reports.Context
         {
             CheckfilteredFields(filteredFields);
             CheckfilteredFieldsDateRange(filteredFields);
+            if(filteredFields.WorkingDay == default)
+                throw new ArgumentException("Please select Vault recap Date.");
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+            ReplenishmentRows = ReplenishmentRows
+                .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
+                .ToList();
 
             List<SettlementReportTable> SettlementReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
@@ -158,7 +163,7 @@ namespace ESR.DAL.Reports.Context
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
-                    VaultRecapDate = null,
+                    VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
                     SettlementDate = GetValueOrDefaultDate(ParentRow.SettlementDate.GetValueOrDefault()),
                     AdjustmentDate = GetValueOrDefaultDate(ParentRow.vaultRecapAdjustmentDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
