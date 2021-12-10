@@ -9,7 +9,7 @@ namespace ESR.BOL.Tables
     [Table("VAULTRECAPSUMMARY")]
     public partial class VaultRecapSummary
     {
-        [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Key, Range(0, int.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int VaultRecapSummaryNo { get; set; }
 

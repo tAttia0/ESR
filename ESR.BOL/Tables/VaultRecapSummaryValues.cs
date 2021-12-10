@@ -7,7 +7,7 @@ namespace ESR.BOL.Tables
     [Table("VAULTRECAPSUMMARYVALUES")]
     public partial class VaultRecapSummaryValues : IValidatableObject
     {
-        [Key, Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
+        [Key, Range(0, int.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Column(Order = 0)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int VaultRecapSummaryNo { get; set; }

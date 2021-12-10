@@ -138,24 +138,34 @@ namespace ESR.DAL.Reports.Context
                     TransferCategory = ParentRow.TransferCategoryDescription
                 })
                 .ToList();
+
             return bulkAcknowledgmentReportRows;
         }
 
-        public ICollection<SettlementReportTable> GetSettlementReport(FilteredFields filteredFields)
+        private List<Replenishment> BaseGetSettlementReport(FilteredFields filteredFields, bool ForXMLReport = false)
         {
             CheckfilteredFields(filteredFields);
             CheckfilteredFieldsDateRange(filteredFields);
-            if(filteredFields.WorkingDay == default)
+            if (filteredFields.WorkingDay == default)
                 throw new ArgumentException("Please select Vault recap Date.");
 
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields);
+            var ReplenishmentRows = GetReplenishmentRows(filteredFields, ForXMLReport);
             ReplenishmentRows = ReplenishmentRows
                 .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
                 .ToList();
 
+            return ReplenishmentRows;
+
+        }
+        
+        public ICollection<SettlementReportTable> GetSettlementReport(FilteredFields filteredFields)
+        {
+            var ReplenishmentRows = BaseGetSettlementReport(filteredFields);
+
             List<SettlementReportTable> SettlementReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                SettlementReportTable {
+                SettlementReportTable
+                {
                     BankID = ParentRow.ATM.BankID,
                     BankName = ParentRow.ATM.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
@@ -185,10 +195,8 @@ namespace ESR.DAL.Reports.Context
 
         public XMLSettlementReportRoot GetSettlementXMLReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
+            var ReplenishmentRows = BaseGetSettlementReport(filteredFields, true);
 
-            var ReplenishmentRows = GetReplenishmentRows(filteredFields,true);
             List<XMLSettlementReportTable> XMLSettlementReportList = new List<XMLSettlementReportTable>();
 
             foreach (var ReplenishmentRow in ReplenishmentRows)
@@ -202,9 +210,9 @@ namespace ESR.DAL.Reports.Context
                     ControlNumberRevision = ReplenishmentRow.ReplenishmentNo.ToString(),
                     CashVendorBranch = ReplenishmentRow.ReplenishmentControl.Branch.BranchName,
                     VaultRecapID = "",
-                    VaultRecapDate = ReplenishmentRow.vaultRecapDate.GetValueOrDefault().ToString("MMddyyyy"),
+                    VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
                     SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate.GetValueOrDefault()),
-                    ReplenishmentType = ReplenishmentRow.ReplenishmentType.Description.ToUpper().Substring(1,1),
+                    ReplenishmentType = ReplenishmentRow.ReplenishmentType.Description.ToUpper().Substring(1, 1),
                     ActualCardCount = "0",
                     TicketEnvelopeCount = "",
                     ActualEnvelopeCount = "0",
@@ -213,7 +221,7 @@ namespace ESR.DAL.Reports.Context
                     AdjustmentComment = "",
                     AdjustmentReplenishmentMedia = "",
                     AdjustmentResidualMedia = "",
-                    ReplenishmentMedia = new ReplenishmentMedia() { MEDIA = new List<Media>()},
+                    ReplenishmentMedia = new ReplenishmentMedia() { MEDIA = new List<Media>() },
                     ResidualMedia = new ResidualMedia() { MEDIA = new List<Media>() }
                 };
 
@@ -229,7 +237,7 @@ namespace ESR.DAL.Reports.Context
                         TicketDepositAmount = new TicketDepositAmount() { CUR = XMLMediaTypeSymbol, Text = "0" }
                     }
                 };
-                
+
                 foreach (var ReplenishmentCassetteItem in ReplenishmentRow.ReplenishmentCassette)
                 {
                     Media media = new Media()
@@ -255,7 +263,7 @@ namespace ESR.DAL.Reports.Context
             XMLSettlementReportRoot reportRoot = new XMLSettlementReportRoot() { SR = XMLSettlementReportList };
             return reportRoot;
         }
-        
+
         public ICollection<OutOfBalanceReportTable> GetOutOfBalanceReport(FilteredFields filteredFields)
         {
             CheckfilteredFields(filteredFields);
@@ -299,7 +307,8 @@ namespace ESR.DAL.Reports.Context
             List<EarlyLateSettlementReportTable> EarlyLateSettlementReportRows = ReplenishmentRows
                 .Where(WhereRow => WhereRow.DifferentDays != 0)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
-                EarlyLateSettlementReportTable {
+                EarlyLateSettlementReportTable
+                {
 
                     BankID = ParentRow.ReplenishmentControl.BankID,
                     BankName = ParentRow.ReplenishmentControl.Bank.BankName,
@@ -449,10 +458,10 @@ namespace ESR.DAL.Reports.Context
                 })
                 .Where(x => x.ScheduledValue != x.ReplenishmentValue)
                 .ToList();
-           
+
             return VarianceByAmountReportRows;
         }
-        
+
         private string GetDifferentDaysString(int DifferentDays)
         {
             string DifferentDaysString = "-";
