@@ -275,14 +275,11 @@ namespace ESR.DAL.Reports.Models
     public partial class FilteredFields
     {
         public string BankID { get; set; }
-
         public List<string> BranchIDs { get; set; }
-
         public DateTime WorkingDay { get; set; }
-
         public DateTime FromDate { get; set; }
-
         public DateTime ToDate { get; set; }
+        public bool ReportForEachBranch { get; set; }
     }
 
     [NotMapped]

@@ -10,10 +10,6 @@ namespace ESR.DAL.Reports.Context
     {
         public ICollection<AdjustmentsReportTable> GetAdjustmentsReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<AdjustmentsReportTable> AdjustmentsReportRows = ReplenishmentRows
@@ -98,9 +94,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             List<BulkCash> BulkCashRows = db.Set<BulkCash>()
                 .Include(nameof(Bank))
                 .Include(nameof(Branch))
@@ -144,8 +137,6 @@ namespace ESR.DAL.Reports.Context
 
         private List<Replenishment> BaseGetSettlementReport(FilteredFields filteredFields, bool ForXMLReport = false)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
             if (filteredFields.WorkingDay == default)
                 throw new ArgumentException("Please select Vault recap Date.");
 
@@ -266,9 +257,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<OutOfBalanceReportTable> GetOutOfBalanceReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<OutOfBalanceReportTable> OutOfBalanceReportRow = ReplenishmentRows
@@ -299,9 +287,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<EarlyLateSettlementReportTable> GetEarlyLateSettlementReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<EarlyLateSettlementReportTable> EarlyLateSettlementReportRows = ReplenishmentRows
@@ -333,9 +318,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<MissingSettlementReportTable> GetMissingSettlementReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<MissingSettlementReportTable> MissingSettlementReportRows = ReplenishmentRows
@@ -364,9 +346,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<ReplenishmentScheduledReportTable> GetReplenishmentScheduledReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<ReplenishmentScheduledReportTable> ReplenishmentScheduledReportRows = ReplenishmentRows
@@ -393,9 +372,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<UnmatchedSettlementReportTable> GetUnmatchedSettlementReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<UnmatchedSettlementReportTable> UnmatchedSettlementReportRows = ReplenishmentRows
@@ -430,9 +406,6 @@ namespace ESR.DAL.Reports.Context
 
         public ICollection<VarianceByAmountReportTable> GetVarianceByAmountReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
 
             List<VarianceByAmountReportTable> VarianceByAmountReportRows = ReplenishmentRows

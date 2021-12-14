@@ -7,13 +7,6 @@ namespace ESR.DAL.Reports.Context
 {
     class VaultRecapReports : ReportBase
     {
-        private void CheckfilteredFieldsForVaultRecap(FilteredFields filteredFields)
-        {
-            CheckfilteredFields(filteredFields);
-
-            if (filteredFields.WorkingDay == default) CheckfilteredFieldsDateRange(filteredFields);
-        }
-
         private List<VaultRecapSummary> getfilteredVaultRecapSummaryTable(List<VaultRecapSummary> vaultRecapSummary, FilteredFields filteredFields)
         {
             vaultRecapSummary = vaultRecapSummary
@@ -36,9 +29,7 @@ namespace ESR.DAL.Reports.Context
         }
 
         public ICollection<VaultRecapReportTable> GetVaultRecapReport(FilteredFields filteredFields)
-        {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
+        {            
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummaryValues))
                 .Include(nameof(Bank))
@@ -80,8 +71,6 @@ namespace ESR.DAL.Reports.Context
 
         public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
         {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
                 .ToList();
@@ -111,8 +100,6 @@ namespace ESR.DAL.Reports.Context
 
         public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
         {
-            CheckfilteredFieldsForVaultRecap(filteredFields);
-
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
                 .Include(nameof(Bank))
@@ -120,15 +107,10 @@ namespace ESR.DAL.Reports.Context
                 .ToList();
 
             return getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields).ToList();
-
-
         }
 
         public XMLVaultRecapReportRoot GetVaultRecapXMLReport(FilteredFields filteredFields)
         {
-            CheckfilteredFields(filteredFields);
-            CheckfilteredFieldsDateRange(filteredFields);
-
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummaryValues))
                 .Include(nameof(Bank))

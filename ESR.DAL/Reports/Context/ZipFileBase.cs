@@ -6,7 +6,7 @@ using System.IO;
 
 namespace ESR.DAL.Reports.Context
 {
-    public class fileStream
+    public class FileStreamModel
     {
         public Stream stream { get; set; }
         public string fileName { get; set; }
@@ -14,7 +14,7 @@ namespace ESR.DAL.Reports.Context
 
     public class ZipFileBase
     {
-        public Stream CreateZipFile(List<fileStream> fileStreams)
+        public FileStreamModel CreateZipFile(List<FileStreamModel> fileStreams, string ZipFileName)
         {
             Stream stream = new MemoryStream();
             ZipOutputStream zipStream = new ZipOutputStream(stream);
@@ -41,7 +41,7 @@ namespace ESR.DAL.Reports.Context
             zipStream.Finish();
             zipStream.Close();
             stream.Position = 0;
-            return stream;
+            return new FileStreamModel() { stream = stream, fileName = ZipFileName + ".zip" };
         }
 
     }

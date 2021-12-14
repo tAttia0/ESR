@@ -1,8 +1,8 @@
 ﻿using ESR.BOL.Tables;
+using ESR.DAL.Functions;
 using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.IO;
 
 namespace ESR.DAL.Reports.Context
@@ -11,19 +11,17 @@ namespace ESR.DAL.Reports.Context
     {
         VaultRecapReports ReportsObj = new VaultRecapReports();
 
-        public Stream GetVaultRecapReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetVaultRecapReportPDF(FilteredFields filteredFields)
         {
             try
             {
-                filteredFields.BankID = "27854";
-
-                var ReportData = ReportsObj.GetVaultRecapReport(filteredFields);
-                DataTable reportDataTable = GetReportDataTable(ReportData);
-
+                ReportFunctions.CheckfilteredFieldsForVaultRecap(filteredFields);
+                ICollection<VaultRecapReportTable> ReportData = ReportsObj.GetVaultRecapReport(filteredFields);
                 var reportDocument = new Documents.VaultRecapReport();
-                var reportStream = GenerateReport(reportDocument, reportDataTable, filteredFields);
+
+                string BranchIDFieldName = nameof(VaultRecapReportTable.BranchID);
+                return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields,ReportFileName.VaultRecapReport);
                 
-                return reportStream;
             }
             catch (Exception e)
             {
@@ -33,7 +31,7 @@ namespace ESR.DAL.Reports.Context
 
         public VaultRecapSummaryValues GetVaultRecapTotalValues(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
+            ReportFunctions.CheckfilteredFieldsForVaultRecap(filteredFields);
 
             return ReportsObj.GetVaultRecapTotalValues(filteredFields);
 
@@ -41,7 +39,7 @@ namespace ESR.DAL.Reports.Context
 
         public List<VaultRecapSummary> GetVaultRecapTotalValuesDetails(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
+            ReportFunctions.CheckfilteredFieldsForVaultRecap(filteredFields);
 
             return ReportsObj.GetVaultRecapTotalValuesDetails(filteredFields);
 

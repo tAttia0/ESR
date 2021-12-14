@@ -1,4 +1,5 @@
-﻿using ESR.DAL.Reports.Models;
+﻿using ESR.DAL.Functions;
+using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,40 +14,40 @@ namespace ESR.DAL.Reports.Context
         ReplenishmentReports ReplenishmentReportsObj = new ReplenishmentReports();
         VaultRecapReports VaultRecapReportsObj = new VaultRecapReports();
 
-        public Stream GetSettlementXMLReport(FilteredFields filteredFields)
+        public FileStreamModel GetSettlementXMLReport(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
 
             XMLSettlementReportRoot ReportData = ReplenishmentReportsObj.GetSettlementXMLReport(filteredFields);
             string xmlElementString = XMLResource.SR_ELEMENT;
             Stream reportStream = CreateXMLStream(typeof(XMLSettlementReportRoot), ReportData, xmlElementString);
             //return CreateZipFile(new List<fileStream>() { reportStream });
 
-            return reportStream;
+            return new FileStreamModel() { stream = reportStream, fileName = ReportFileName.SettlementReport + ".xml" };
         }
         
-        public Stream GetSettlementAndVaultRecapXMLReport(FilteredFields filteredFields)
+        public FileStreamModel GetSettlementAndVaultRecapXMLReport(FilteredFields filteredFields)
         {
-            List<fileStream> fileStreams = new List<fileStream>();
-            Stream stream = GetSettlementXMLReport(filteredFields);
-            fileStreams.Add(new fileStream { stream = stream, fileName = "SettlementXMLReport.xml" });
+            List<FileStreamModel> fileStreams = new List<FileStreamModel>();
+            FileStreamModel stream = GetSettlementXMLReport(filteredFields);
+            fileStreams.Add(stream);
 
             stream = GetVaultRecapXMLReport(filteredFields);
-            fileStreams.Add(new fileStream { stream = stream, fileName = "VaultRecapXMLReport.xml" });
+            fileStreams.Add(stream);
 
-            return CreateZipFile(fileStreams);
+            return CreateZipFile(fileStreams, ReportFileName.SR_VR);
 
         }
         
-        public Stream GetVaultRecapXMLReport(FilteredFields filteredFields)
+        public FileStreamModel GetVaultRecapXMLReport(FilteredFields filteredFields)
         {
             try
             {
-                filteredFields.BankID = "27854";
+                ReportFunctions.CheckfilteredFieldsForVaultRecap(filteredFields);                
                 XMLVaultRecapReportRoot ReportData = VaultRecapReportsObj.GetVaultRecapXMLReport(filteredFields);
                 string xmlElementString = XMLResource.VR_ELEMENT;
                 Stream reportStream = CreateXMLStream(typeof(XMLVaultRecapReportRoot), ReportData, xmlElementString);
-                return reportStream;
+                return new FileStreamModel() { stream = reportStream, fileName = ReportFileName.VaultRecapReport + ".xml" };
             }
             catch (Exception e)
             {

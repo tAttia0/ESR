@@ -6,10 +6,10 @@ using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
 
-namespace ESR.DAL
+namespace ESR.DAL.Functions
 {
 
-    public static class CommonFuncations
+    public static class CommonFunctions
     {
         public static List<byte> MediaTypeValues = new List<byte>() { 1, 5, 10, 20, 50, 100 };
 

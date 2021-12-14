@@ -1,6 +1,6 @@
-﻿using ESR.DAL.Reports.Documents;
+﻿using ESR.DAL.Functions;
+using ESR.DAL.Reports.Documents;
 using ESR.DAL.Reports.Models;
-using System.Data;
 using System.IO;
 
 namespace ESR.DAL.Reports.Context
@@ -9,115 +9,94 @@ namespace ESR.DAL.Reports.Context
     {
         ReplenishmentReports ReportsObj = new ReplenishmentReports();
 
-        public Stream GetAdjustmentsReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
-            var ReportData = ReportsObj.GetAdjustmentsReport(filteredFields);
-            
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
+            var ReportData = ReportsObj.GetAdjustmentsReport(filteredFields);            
             var reportDocument = new AdjustmentsReport();
-            
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
 
+            string BranchIDFieldName = nameof(AdjustmentsReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.AdjustmentsReport);
         }
 
-        public Stream GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetBulkAcknowledgmentReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new BulkAcknowledgmentReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(BulkAcknowledgmentReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.BulkAcknowledgmentReport);
         }
 
-        public Stream GetSettlementReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetSettlementReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new SettlementReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(SettlementReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.SettlementReport);
         }
 
-        public Stream GetOutOfBalanceReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetOutOfBalanceReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetOutOfBalanceReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new OutOfBalanceReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
-
+            string BranchIDFieldName = nameof(OutOfBalanceReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.OutOfBalanceReport);
         }
 
-        public Stream GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetEarlyLateSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new EarlyLateSettlementReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(EarlyLateSettlementReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.EarlyLateSettlementReport);
         }
 
-        public Stream GetMissingSettlementReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetMissingSettlementReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetMissingSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new MissingSettlementReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(MissingSettlementReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.MissingSettlementReport);
         }
 
-        public Stream GetReplenishmentScheduledReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetReplenishmentScheduledReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetReplenishmentScheduledReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new ReplenishmentScheduledReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(ReplenishmentScheduledReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.ReplenishmentScheduledReport);
         }
 
-        public Stream GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetUnmatchedSettlementReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new UnmatchedSettlementReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(UnmatchedSettlementReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.UnmatchedSettlementReport);
         }
 
-        public Stream GetVarianceByAmountReportPDF(FilteredFields filteredFields)
+        public FileStreamModel GetVarianceByAmountReportPDF(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
-
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
             var ReportData = ReportsObj.GetVarianceByAmountReport(filteredFields);
-            DataTable reportDataTable = GetReportDataTable(ReportData);
-
             var reportDocument = new VarianceByAmountReport();
 
-            return GenerateReport(reportDocument, reportDataTable, filteredFields);
+            string BranchIDFieldName = nameof(VarianceByAmountReportTable.BranchID);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.VarianceByAmountReport);
         }
     }
 }

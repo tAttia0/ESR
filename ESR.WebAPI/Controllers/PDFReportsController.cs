@@ -56,11 +56,10 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjXML_DAL.GetVaultRecapXMLReport(filteredFields);
-                string FileNamePDF = "VaultRecapReport.xml";
+                FileStreamModel streamXml = ObjXML_DAL.GetVaultRecapXMLReport(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF,"xml");
-                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+                SetResponse(streamXml);
+                if (streamXml == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
             catch (System.Exception e)
@@ -83,11 +82,10 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjXML_DAL.GetSettlementXMLReport(filteredFields);
-                string FileNamePDF = "SettlementReport.xml";
+                FileStreamModel streamXml = ObjXML_DAL.GetSettlementXMLReport(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF, "xml");
-                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+                SetResponse(streamXml);
+                if (streamXml == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
             catch (System.Exception e)
@@ -109,11 +107,10 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjXML_DAL.GetSettlementAndVaultRecapXMLReport(filteredFields);
-                string FileNamePDF = "SR_VR.zip";
+                FileStreamModel streamZip = ObjXML_DAL.GetSettlementAndVaultRecapXMLReport(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF, "zip");
-                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+                SetResponse(streamZip);
+                if (streamZip == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
             catch (System.Exception e)
@@ -134,10 +131,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjVaultRecapPDF_DAL.GetVaultRecapReportPDF(filteredFields);
-                string FileNamePDF = "VaultRecapReport.pdf";
+                FileStreamModel streamPDF = ObjVaultRecapPDF_DAL.GetVaultRecapReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -197,10 +193,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetAdjustmentsReportPDF(filteredFields);
-                string FileNamePDF = "AdjustmentsReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetAdjustmentsReportPDF(filteredFields);
                 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -223,10 +218,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetOutOfBalanceReportPDF(filteredFields);
-                string FileNamePDF = "OutOfBalanceReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetOutOfBalanceReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -249,10 +243,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetBulkAcknowledgmentReportPDF(filteredFields);
-                string FileNamePDF = "BulkAcknowledgmentReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetBulkAcknowledgmentReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -275,10 +268,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetEarlyLateSettlementReportPDF(filteredFields);
-                string FileNamePDF = "EarlyLateSettlementReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetEarlyLateSettlementReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -301,10 +293,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetMissingSettlementReportPDF(filteredFields);
-                string FileNamePDF = "MissingSettlementReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetMissingSettlementReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -327,10 +318,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetReplenishmentScheduledReportPDF(filteredFields);
-                string FileNamePDF = "ReplenishmentScheduledReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetReplenishmentScheduledReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -353,10 +343,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetSettlementReportPDF(filteredFields);
-                string FileNamePDF = "SettlementReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetSettlementReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -379,10 +368,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetVarianceByAmountReportPDF(filteredFields);
-                string FileNamePDF = "VarianceByAmountReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetVarianceByAmountReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -405,10 +393,9 @@ namespace ESR.WebAPI.Controllers
             try
             {
 
-                Stream streamPDF = ObjReplenishmentPDF_DAL.GetUnmatchedSettlementReportPDF(filteredFields);
-                string FileNamePDF = "UnmatchedSettlementReport.pdf";
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetUnmatchedSettlementReportPDF(filteredFields);
 
-                SetResponse(FileNamePDF, streamPDF);
+                SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
 
@@ -418,13 +405,15 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-        private static void SetResponse(string fileNamePDF, Stream streamPDF,string ContentType = "pdf")
+        private static void SetResponse(FileStreamModel fileStream)
         {
+            string ContentType = fileStream.fileName.Substring(fileStream.fileName.Length - 3);
             HttpContext.Current.Response.Clear();
-            streamPDF.CopyTo(HttpContext.Current.Response.OutputStream);
+            fileStream.stream.CopyTo(HttpContext.Current.Response.OutputStream);
             HttpContext.Current.Response.Headers.Set("access-control-allow-origin", "*");
 
-            HttpContext.Current.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileNamePDF);
+            HttpContext.Current.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileStream.fileName);
+            
             HttpContext.Current.Response.ContentType = "application/" + ContentType;
             HttpContext.Current.Response.Flush();
             HttpContext.Current.Response.End();

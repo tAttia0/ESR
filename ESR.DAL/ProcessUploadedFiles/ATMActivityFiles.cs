@@ -1,4 +1,5 @@
 ﻿using ESR.BOL.Tables;
+using ESR.DAL.Functions;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
@@ -92,13 +93,13 @@ namespace ESR.DAL.ProcessUploadedFiles
                     List<string> ResidualValueText = new List<string>();
                     List<decimal> ResidualValue = new List<decimal>();
 
-                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFunctions.MediaTypeValues.Count(); i++)
                     {
                         ReplenishedValueText.Add(ATMActivityReportSheetRow.GetCell(ColumnsNumber_LeftTable[i]).ToString());
-                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
+                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFunctions.MediaTypeValues[i]));
 
                         ResidualValueText.Add(ATMActivityReportSheetRow.GetCell(ColumnsNumber_Cassette_RightTable[i]).ToString());
-                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
+                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFunctions.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -111,11 +112,11 @@ namespace ESR.DAL.ProcessUploadedFiles
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempCounter])
+                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
-                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFuncations.MediaTypeValues[TempCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
+                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFunctions.MediaTypeValues[TempCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
                             else
                             {
                                 replenishmentCassette.ReplenishedValue = ReplenishedValueitem;
@@ -130,13 +131,13 @@ namespace ESR.DAL.ProcessUploadedFiles
                         RejectedATMRow.Reason.Add("All amount packed values are equal zero.");
 
                     var tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[0]);
-                    decimal BeginBalanceValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
+                    decimal BeginBalanceValue = CommonFunctions.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
 
                     tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[1]);
-                    decimal DispenseValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
+                    decimal DispenseValue = CommonFunctions.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
 
                     tempBalanceValue = ATMActivityReportSheetRow.GetCell(ColumnsNumber_BalanceValue_RightTable[2]);
-                    decimal EndingBalanceValue = CommonFuncations.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
+                    decimal EndingBalanceValue = CommonFunctions.ConvertCellToNumber(tempBalanceValue, ref RejectedATMRow, "Begin Balance Value");
 
 
                     replenishment.BeginBalanceValue = BeginBalanceValue;
@@ -204,10 +205,10 @@ namespace ESR.DAL.ProcessUploadedFiles
                     List<decimal> ReplenishedValue = new List<decimal>();
 
                     List<string> NameOfCells = new List<string>() { "Bill_0001_00", "Bill_0005_00", "Bill_0010_00", "Bill_0020_00", "Bill_0050_00", "Bill_0100_00" };
-                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFunctions.MediaTypeValues.Count(); i++)
                     {
                         ReplenishedValueText.Add(DataRowItem[NameOfCells[i]].ToString());
-                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
+                        ReplenishedValue.Add(ConvertMediaTypeVaueTextToNumber(ReplenishedValueText[i], ref RejectedATMRow, CommonFunctions.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -220,11 +221,11 @@ namespace ESR.DAL.ProcessUploadedFiles
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempReplenishedValueCounter])
+                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempReplenishedValueCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
-                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFuncations.MediaTypeValues[TempReplenishedValueCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
+                                RejectedATMRow.Reason.Add("cannot find scheduled Media Type Value " + CommonFunctions.MediaTypeValues[TempReplenishedValueCounter] + " ATM ID " + ATMID + " for control ID " + ControlID + " in the database");
                             else
                             {
                                 replenishmentCassette.ReplenishedValue = ReplenishedValueitem;
@@ -304,10 +305,10 @@ namespace ESR.DAL.ProcessUploadedFiles
                     List<decimal> ResidualValue = new List<decimal>();
 
                     List<string> NameOfCells = new List<string>() { "Bill_0001_00", "Bill_0005_00", "Bill_0010_00", "Bill_0020_00", "Bill_0050_00", "Bill_0100_00" };
-                    for (int i = 0; i < CommonFuncations.MediaTypeValues.Count(); i++)
+                    for (int i = 0; i < CommonFunctions.MediaTypeValues.Count(); i++)
                     {
                         ResidualValueText.Add(DataRowItem[NameOfCells[i]].ToString());
-                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFuncations.MediaTypeValues[i]));
+                        ResidualValue.Add(ConvertMediaTypeVaueTextToNumber(ResidualValueText[i], ref RejectedATMRow, CommonFunctions.MediaTypeValues[i]));
                     }
 
                     List<ReplenishmentCassette> replenishmentCassettes = replenishment.ReplenishmentCassette.ToList();
@@ -318,7 +319,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         if (ResidualValueItem > 0)
                         {
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFuncations.MediaTypeValues[TempCounter])
+                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette != default)
@@ -330,9 +331,9 @@ namespace ESR.DAL.ProcessUploadedFiles
                         TempCounter++;
                     }
 
-                    decimal BeginBalanceValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Previous_Exchange"].ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal DispenseValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Atm_DispenseAmt"].ToString(), ref RejectedATMRow, "Begin Balance Value");
-                    decimal EndingBalanceValue = CommonFuncations.ConvertTextToNumber(DataRowItem["Residual_Expected"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal BeginBalanceValue = CommonFunctions.ConvertTextToNumber(DataRowItem["Previous_Exchange"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal DispenseValue = CommonFunctions.ConvertTextToNumber(DataRowItem["Atm_DispenseAmt"].ToString(), ref RejectedATMRow, "Begin Balance Value");
+                    decimal EndingBalanceValue = CommonFunctions.ConvertTextToNumber(DataRowItem["Residual_Expected"].ToString(), ref RejectedATMRow, "Begin Balance Value");
 
                     string SettlementDateString = DataRowItem["ServiceDate"]?.ToString();
                     DateTime SettlementDate;
