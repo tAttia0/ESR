@@ -16,7 +16,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new AdjustmentsReport();
 
             string BranchIDFieldName = nameof(AdjustmentsReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.AdjustmentsReport);
+            string branchNameFieldName = nameof(AdjustmentsReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.AdjustmentsReport);
         }
 
         public FileStreamModel GetBulkAcknowledgmentReportPDF(FilteredFields filteredFields)
@@ -26,7 +27,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new BulkAcknowledgmentReport();
 
             string BranchIDFieldName = nameof(BulkAcknowledgmentReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.BulkAcknowledgmentReport);
+            string branchNameFieldName = nameof(BulkAcknowledgmentReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.BulkAcknowledgmentReport);
         }
 
         public FileStreamModel GetSettlementReportPDF(FilteredFields filteredFields)
@@ -36,7 +38,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new SettlementReport();
 
             string BranchIDFieldName = nameof(SettlementReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.SettlementReport);
+            string branchNameFieldName = nameof(SettlementReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.SettlementReport);
         }
 
         public FileStreamModel GetOutOfBalanceReportPDF(FilteredFields filteredFields)
@@ -46,7 +49,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new OutOfBalanceReport();
 
             string BranchIDFieldName = nameof(OutOfBalanceReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.OutOfBalanceReport);
+            string branchNameFieldName = nameof(OutOfBalanceReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.OutOfBalanceReport);
         }
 
         public FileStreamModel GetEarlyLateSettlementReportPDF(FilteredFields filteredFields)
@@ -56,7 +60,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new EarlyLateSettlementReport();
 
             string BranchIDFieldName = nameof(EarlyLateSettlementReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.EarlyLateSettlementReport);
+            string branchNameFieldName = nameof(EarlyLateSettlementReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.EarlyLateSettlementReport);
         }
 
         public FileStreamModel GetMissingSettlementReportPDF(FilteredFields filteredFields)
@@ -66,7 +71,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new MissingSettlementReport();
 
             string BranchIDFieldName = nameof(MissingSettlementReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.MissingSettlementReport);
+            string branchNameFieldName = nameof(MissingSettlementReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.MissingSettlementReport);
         }
 
         public FileStreamModel GetReplenishmentScheduledReportPDF(FilteredFields filteredFields)
@@ -76,7 +82,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new ReplenishmentScheduledReport();
 
             string BranchIDFieldName = nameof(ReplenishmentScheduledReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.ReplenishmentScheduledReport);
+            string branchNameFieldName = nameof(ReplenishmentScheduledReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.ReplenishmentScheduledReport);
         }
 
         public FileStreamModel GetUnmatchedSettlementReportPDF(FilteredFields filteredFields)
@@ -86,7 +93,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new UnmatchedSettlementReport();
 
             string BranchIDFieldName = nameof(UnmatchedSettlementReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.UnmatchedSettlementReport);
+            string branchNameFieldName = nameof(UnmatchedSettlementReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.UnmatchedSettlementReport);
         }
 
         public FileStreamModel GetVarianceByAmountReportPDF(FilteredFields filteredFields)
@@ -96,7 +104,8 @@ namespace ESR.DAL.Reports.Context
             var reportDocument = new VarianceByAmountReport();
 
             string BranchIDFieldName = nameof(VarianceByAmountReportTable.BranchID);
-            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields, ReportFileName.VarianceByAmountReport);
+            string branchNameFieldName = nameof(VarianceByAmountReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.VarianceByAmountReport);
         }
     }
 }

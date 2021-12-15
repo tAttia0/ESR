@@ -3,7 +3,6 @@ using ESR.DAL.Functions;
 using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
-using System.IO;
 
 namespace ESR.DAL.Reports.Context
 {
@@ -20,7 +19,8 @@ namespace ESR.DAL.Reports.Context
                 var reportDocument = new Documents.VaultRecapReport();
 
                 string BranchIDFieldName = nameof(VaultRecapReportTable.BranchID);
-                return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, filteredFields,ReportFileName.VaultRecapReport);
+                string branchNameFieldName = nameof(VaultRecapReportTable.BranchCity);
+                return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName,filteredFields, ReportFileName.VaultRecapReport);
                 
             }
             catch (Exception e)

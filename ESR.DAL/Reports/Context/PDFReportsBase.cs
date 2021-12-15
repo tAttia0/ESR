@@ -49,26 +49,31 @@ namespace ESR.DAL.Reports.Context
             return reportDataTable;
         }
 
-        public FileStreamModel GetPDFReportStream<T>(ICollection<T> ReportData, ReportDocument reportDocument, string branchIDFieldName, FilteredFields filteredFields, string reportFileName)
+        public FileStreamModel GetPDFReportStream<T>(ICollection<T> ReportData, ReportDocument reportDocument, string branchNmeFieldName, string branchNameFieldName, FilteredFields filteredFields, string reportFileName)
         {
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
             if (filteredFields.ReportForEachBranch)
             {
                 List<FileStreamModel> fileStreams = new List<FileStreamModel>();
+                reportFileName = SplitCamelCase(reportFileName.Replace("Report", ""));
 
                 foreach (var BranchItem in filteredFields.BranchIDs)
                 {
                     var tempReportDataRow = reportDataTable
                         .AsEnumerable()
-                        .Where(x => x.Field<string>(branchIDFieldName) == BranchItem);
+                        .Where(x => x.Field<string>(branchNmeFieldName) == BranchItem);
 
                     if (tempReportDataRow.Count() > 0)
                     {
+                        string BranchName = tempReportDataRow
+                            .FirstOrDefault().Field<string>(branchNameFieldName);
+                        if (string.IsNullOrEmpty(BranchName)) BranchName = BranchItem;
+                        BranchName = BranchName.Replace(',', ' ').Replace('/', ' ').Replace('\\', ' ');
                         DataTable tempReportDataTable = tempReportDataRow.CopyToDataTable();
 
                         var reportStream = GenerateReport(reportDocument, tempReportDataTable);
-                        string tempFileName = DateTime.Now.ToString("yyyy-MMM-dd") + "-" + BranchItem + ".pdf";
+                        string tempFileName = BranchName + "-" + reportFileName + "-" + DateTime.Now.ToString("MM-dd-yyyy") + ".pdf";
 
                         FileStreamModel tempFileStream = new FileStreamModel() { stream = reportStream, fileName = tempFileName };
                         fileStreams.Add(tempFileStream);
@@ -79,9 +84,13 @@ namespace ESR.DAL.Reports.Context
             else
             {
                 var reportStream = GenerateReport(reportDocument, reportDataTable);
-                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + ".pdf" };
+                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + "-" + DateTime.Now.ToString("MM-dd-yyyy") + ".pdf" };
             }
         }
 
+        public static string SplitCamelCase(string input)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(input, "([A-Z])", " $1", System.Text.RegularExpressions.RegexOptions.Compiled).Trim();
+        }
     }
 }
