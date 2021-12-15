@@ -141,9 +141,9 @@ namespace ESR.DAL.Reports.Context
                 throw new ArgumentException("Please select Vault recap Date.");
 
             var ReplenishmentRows = GetReplenishmentRows(filteredFields, ForXMLReport);
-            ReplenishmentRows = ReplenishmentRows
-                .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
-                .ToList();
+            //ReplenishmentRows = ReplenishmentRows
+            //    .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
+            //    .ToList();
 
             return ReplenishmentRows;
 

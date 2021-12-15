@@ -124,9 +124,6 @@ namespace ESR.DAL.Reports.Context
 
             if (filteredFields.ToDate != default)
                 vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
-
-            if (filteredFields.WorkingDay != default) 
-                vaultRecapSummary = vaultRecapSummary.Where(x => x.VaultRecapSummaryDate.ToString("yyyyMMdd") == filteredFields.WorkingDay.ToString("yyyyMMdd")).ToList();
             
             List<XMLVaultRecapReportTable> XMLVaultRecapReportList = vaultRecapSummary
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new XMLVaultRecapReportTable
