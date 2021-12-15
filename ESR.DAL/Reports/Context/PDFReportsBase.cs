@@ -3,7 +3,6 @@ using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -53,6 +52,12 @@ namespace ESR.DAL.Reports.Context
         {
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
+            string reportFileNameDatePart;
+            if (reportFileName == ReportFileName.VaultRecapReport || reportFileName == ReportFileName.SettlementReport)
+                reportFileNameDatePart = filteredFields.WorkingDay.ToString("MM-dd-yyyy");
+            else
+                reportFileNameDatePart = DateTime.Now.ToString("MM-dd-yyyy");
+
             if (filteredFields.ReportForEachBranch)
             {
                 List<FileStreamModel> fileStreams = new List<FileStreamModel>();
@@ -73,7 +78,7 @@ namespace ESR.DAL.Reports.Context
                         DataTable tempReportDataTable = tempReportDataRow.CopyToDataTable();
 
                         var reportStream = GenerateReport(reportDocument, tempReportDataTable);
-                        string tempFileName = BranchName + "-" + reportFileName + "-" + DateTime.Now.ToString("MM-dd-yyyy") + ".pdf";
+                        string tempFileName = BranchName + "-" + reportFileName + "-" + reportFileNameDatePart + ".pdf";
 
                         FileStreamModel tempFileStream = new FileStreamModel() { stream = reportStream, fileName = tempFileName };
                         fileStreams.Add(tempFileStream);
@@ -84,7 +89,7 @@ namespace ESR.DAL.Reports.Context
             else
             {
                 var reportStream = GenerateReport(reportDocument, reportDataTable);
-                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + "-" + DateTime.Now.ToString("MM-dd-yyyy") + ".pdf" };
+                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + "-" + reportFileNameDatePart + ".pdf" };
             }
         }
 
