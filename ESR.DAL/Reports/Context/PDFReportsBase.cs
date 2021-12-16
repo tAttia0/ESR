@@ -53,8 +53,15 @@ namespace ESR.DAL.Reports.Context
             DataTable reportDataTable = GetReportDataTable(ReportData);
 
             string reportFileNameDatePart;
-            if (reportFileName == ReportFileName.VaultRecapReport || reportFileName == ReportFileName.SettlementReport)
-                reportFileNameDatePart = filteredFields.WorkingDay.ToString("MM-dd-yyyy");
+            if (reportFileName == ReportFileName.VaultRecapReport 
+                || reportFileName == ReportFileName.SettlementReport
+                || reportFileName == ReportFileName.BulkAcknowledgmentReport)
+            {
+                if (filteredFields.WorkingDay == default)
+                    reportFileNameDatePart = DateTime.Now.ToString("MM-dd-yyyy");
+                else
+                    reportFileNameDatePart = filteredFields.WorkingDay.ToString("MM-dd-yyyy");
+            }
             else
                 reportFileNameDatePart = DateTime.Now.ToString("MM-dd-yyyy");
 

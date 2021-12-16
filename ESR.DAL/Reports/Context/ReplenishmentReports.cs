@@ -104,11 +104,16 @@ namespace ESR.DAL.Reports.Context
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .ToList();
 
-            if (filteredFields.FromDate != default)
-                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date >= filteredFields.FromDate.Date).ToList();
+            if (filteredFields.WorkingDay == default)
+            {
+                if (filteredFields.FromDate != default)
+                    BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date >= filteredFields.FromDate.Date).ToList();
 
-            if (filteredFields.ToDate != default)
-                BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date <= filteredFields.ToDate.Date).ToList();
+                if (filteredFields.ToDate != default)
+                    BulkCashRows = BulkCashRows.Where(WhereRow => WhereRow.BulkCashDate.Date <= filteredFields.ToDate.Date).ToList();
+            }
+            else
+                BulkCashRows = BulkCashRows.Where(x => x.vaultRecapDate.GetValueOrDefault().ToString("yyyyMMdd") == filteredFields.WorkingDay.ToString("yyyyMMdd")).ToList();
 
             List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = BulkCashRows
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new BulkAcknowledgmentReportTable
