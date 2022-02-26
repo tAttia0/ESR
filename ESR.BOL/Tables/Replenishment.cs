@@ -100,6 +100,11 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? ClosedDate { get; set; }
 
+        [Column(TypeName = "date")]
+        [Display(Name = "Replenished Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime? ReplenishedDate { get; set; }
+
         //[NotMapped]
         //public bool Replenished => vaultRecapDate is null ? false : true;
 

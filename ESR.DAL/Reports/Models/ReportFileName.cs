@@ -9,6 +9,7 @@ namespace ESR.DAL.Reports.Models
     public static class ReportFileName
     {
         public static string VaultRecapReport = "VaultRecapReport";
+        public static string ExcelSettlementReport = "ExcelSettlementReport";
         public static string SettlementReport = "SettlementReport";
         public static string SR_VR = "SR_VR";
         public static string AdjustmentsReport = "AdjustmentsReport";

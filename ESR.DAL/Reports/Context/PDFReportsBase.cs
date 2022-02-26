@@ -1,4 +1,5 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
 using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
@@ -10,12 +11,12 @@ namespace ESR.DAL.Reports.Context
 {
     public class PDFReportsBase : ZipFileBase
     {
-        public Stream GenerateReport(ReportDocument reportDocument, DataTable reportDataTable)
+        public Stream GenerateReport(ReportDocument reportDocument, DataTable reportDataTable, CrystalDecisions.Shared.ExportFormatType exportFormatType)
         {
             reportDocument.SetDataSource(reportDataTable);
             reportDocument.Refresh();
-
-            return reportDocument.ExportToStream(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat);
+            
+            return reportDocument.ExportToStream(exportFormatType);
         }
 
         public DataTable GetReportDataTable<T>(ICollection<T> ReportDataTable)
@@ -48,12 +49,13 @@ namespace ESR.DAL.Reports.Context
             return reportDataTable;
         }
 
-        public FileStreamModel GetPDFReportStream<T>(ICollection<T> ReportData, ReportDocument reportDocument, string branchNmeFieldName, string branchNameFieldName, FilteredFields filteredFields, string reportFileName)
+        public FileStreamModel GetPDFReportStream<T>(ICollection<T> ReportData, ReportDocument reportDocument, string branchNmeFieldName, string branchNameFieldName, FilteredFields filteredFields, string reportFileName, CrystalDecisions.Shared.ExportFormatType exportFormatType = CrystalDecisions.Shared.ExportFormatType.PortableDocFormat)
         {
             DataTable reportDataTable = GetReportDataTable(ReportData);
+            string fileExtension = getFileExtension(exportFormatType);
 
             string reportFileNameDatePart;
-            if (reportFileName == ReportFileName.VaultRecapReport 
+            if (reportFileName == ReportFileName.VaultRecapReport
                 || reportFileName == ReportFileName.SettlementReport
                 || reportFileName == ReportFileName.BulkAcknowledgmentReport)
             {
@@ -84,8 +86,8 @@ namespace ESR.DAL.Reports.Context
                         BranchName = BranchName.Replace(',', ' ').Replace('/', ' ').Replace('\\', ' ');
                         DataTable tempReportDataTable = tempReportDataRow.CopyToDataTable();
 
-                        var reportStream = GenerateReport(reportDocument, tempReportDataTable);
-                        string tempFileName = BranchName + "-" + reportFileName + "-" + reportFileNameDatePart + ".pdf";
+                        var reportStream = GenerateReport(reportDocument, tempReportDataTable, exportFormatType);
+                        string tempFileName = BranchName + "-" + reportFileName + "-" + reportFileNameDatePart + "." + fileExtension;
 
                         FileStreamModel tempFileStream = new FileStreamModel() { stream = reportStream, fileName = tempFileName };
                         fileStreams.Add(tempFileStream);
@@ -95,9 +97,27 @@ namespace ESR.DAL.Reports.Context
             }
             else
             {
-                var reportStream = GenerateReport(reportDocument, reportDataTable);
-                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + "-" + reportFileNameDatePart + ".pdf" };
+                var reportStream = GenerateReport(reportDocument, reportDataTable, exportFormatType);
+                return new FileStreamModel() { stream = reportStream, fileName = reportFileName + "-" + reportFileNameDatePart + "." + fileExtension };
             }
+        }
+
+        private string getFileExtension(ExportFormatType exportFormatType)
+        {
+            string fileExtension = "";
+            if (exportFormatType == ExportFormatType.PortableDocFormat) fileExtension = "pdf";
+            
+            if (exportFormatType == ExportFormatType.CharacterSeparatedValues) fileExtension = "csv";
+            if (exportFormatType == ExportFormatType.EditableRTF) fileExtension = "rtf";
+            if (exportFormatType == ExportFormatType.Excel || exportFormatType == ExportFormatType.ExcelRecord) fileExtension = "xls";
+            if (exportFormatType == ExportFormatType.HTML32 || exportFormatType == ExportFormatType.HTML40) fileExtension = "HTML";
+            if (exportFormatType == ExportFormatType.RichText) fileExtension = "rtf";
+            if (exportFormatType == ExportFormatType.TabSeperatedText || exportFormatType == ExportFormatType.Text) fileExtension = "txt";
+            if (exportFormatType == ExportFormatType.WordForWindows) fileExtension = "doc";
+            if (exportFormatType == ExportFormatType.XLSXPagebased || exportFormatType == ExportFormatType.XLSXRecord || exportFormatType == ExportFormatType.ExcelWorkbook) fileExtension = "xlsx";
+            if (exportFormatType == ExportFormatType.Xml) fileExtension = "xml";            
+
+            return fileExtension;
         }
 
         public static string SplitCamelCase(string input)

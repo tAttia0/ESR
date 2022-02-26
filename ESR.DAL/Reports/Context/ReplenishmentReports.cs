@@ -8,6 +8,65 @@ namespace ESR.DAL.Reports.Context
 {
     public class ReplenishmentReports : ReportBase
     {
+        private List<Replenishment> GetBaseReplenishmentRows(FilteredFields filteredFields)
+        {
+            return db.Replenishment_DAL
+                .Include(nameof(ATM))
+                .Include(nameof(ATM) + "." + nameof(Bank))
+                .Include(nameof(ReplenishmentType))
+                .Include(nameof(ReplenishmentControl))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
+                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
+                .Include(nameof(ReplenishmentCassette))
+                .Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
+                .ToList()
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
+                .ToList();
+
+        }
+
+        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields, bool ForXMLReport = false)
+        {
+            List<Replenishment> ReplenishmentRows = GetBaseReplenishmentRows(filteredFields);
+
+            List<Replenishment> ReplenishmentRowsForReport = new List<Replenishment>();
+            if (ForXMLReport)
+            {
+                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.SettlementDate.GetValueOrDefault() != default).ToList();
+                if (filteredFields.FromDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRowsForReport.Where(WhereRow => WhereRow.ReplenishedDate.GetValueOrDefault().Date >= filteredFields.FromDate.Date).ToList();
+
+                if (filteredFields.ToDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRowsForReport.Where(WhereRow => WhereRow.ReplenishedDate.GetValueOrDefault().Date <= filteredFields.ToDate.Date).ToList();
+            }
+            else
+            {
+                if (filteredFields.FromDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate.Date).ToList();
+
+                if (filteredFields.ToDate != default)
+                    ReplenishmentRowsForReport = ReplenishmentRowsForReport.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate.Date).ToList();
+
+            }
+
+
+            if (!ForXMLReport) return ReplenishmentRowsForReport;
+
+            List<Replenishment> ReplenishmentRowsForXMLReport = new List<Replenishment>();
+            if (filteredFields.FromDate != default)
+                ReplenishmentRowsForXMLReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate.Date).ToList();
+
+            if (filteredFields.ToDate != default)
+                ReplenishmentRowsForXMLReport = ReplenishmentRowsForXMLReport.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate.Date).ToList();
+
+            ReplenishmentRowsForXMLReport = ReplenishmentRowsForReport
+                .Union(ReplenishmentRowsForXMLReport)
+                .Distinct()
+                .ToList();
+
+            return ReplenishmentRowsForXMLReport;
+        }
+
         public ICollection<AdjustmentsReportTable> GetAdjustmentsReport(FilteredFields filteredFields)
         {
             var ReplenishmentRows = GetReplenishmentRows(filteredFields);
@@ -38,58 +97,6 @@ namespace ESR.DAL.Reports.Context
                 .ToList();
 
             return AdjustmentsReportRows;
-        }
-
-        private List<Replenishment> GetReplenishmentRows(FilteredFields filteredFields, bool ForXMLReport = false)
-        {
-            List<Replenishment> ReplenishmentRows = db.Replenishment_DAL
-                .Include(nameof(ATM))
-                .Include(nameof(ATM) + "." + nameof(Bank))
-                .Include(nameof(ReplenishmentType))
-                .Include(nameof(ReplenishmentControl))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
-                .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
-                .Include(nameof(ReplenishmentCassette))
-                .Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
-                .ToList()
-                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
-                .ToList();
-
-            List<Replenishment> ReplenishmentRowsForReport = new List<Replenishment>();
-            if (ForXMLReport)
-            {
-                if (filteredFields.FromDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
-
-                if (filteredFields.ToDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.CreatedDate.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
-            }
-            else
-            {
-                if (filteredFields.FromDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
-
-                if (filteredFields.ToDate != default)
-                    ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.WorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
-
-            }
-
-
-            if (!ForXMLReport) return ReplenishmentRowsForReport;
-
-            List<Replenishment> ReplenishmentRowsForXMLReport = new List<Replenishment>();
-            if (filteredFields.FromDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
-
-            if (filteredFields.ToDate != default)
-                ReplenishmentRowsForReport = ReplenishmentRows.Where(WhereRow => WhereRow.AdjustmentWorkingDay.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
-
-            ReplenishmentRowsForXMLReport = ReplenishmentRowsForReport
-                .Union(ReplenishmentRowsForXMLReport)
-                .Distinct()
-                .ToList();
-
-            return ReplenishmentRowsForXMLReport;
         }
 
         public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
@@ -142,20 +149,53 @@ namespace ESR.DAL.Reports.Context
 
         private List<Replenishment> BaseGetSettlementReport(FilteredFields filteredFields, bool ForXMLReport = false)
         {
-            if (filteredFields.WorkingDay == default)
-                throw new ArgumentException("Please select Vault recap Date.");
-
             var ReplenishmentRows = GetReplenishmentRows(filteredFields, ForXMLReport);
-            //ReplenishmentRows = ReplenishmentRows
-            //    .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
-            //    .ToList();
+            if (!ForXMLReport)
+                ReplenishmentRows = ReplenishmentRows
+                    .Where(x => x.vaultRecapDate.GetValueOrDefault().Date == filteredFields.WorkingDay.Date)
+                    .ToList();
 
             return ReplenishmentRows;
 
         }
-        
+
+        public List<ExcelSettlementReportTable> GetExcelSettlementReport(FilteredFields filteredFields)
+        {
+            List<Replenishment> ReplenishmentRows = GetBaseReplenishmentRows(filteredFields);
+            ReplenishmentRows = ReplenishmentRows
+                .Where(x => x.SettlementDate.GetValueOrDefault().Date >= filteredFields.FromDate.Date)
+                .Where(x => x.SettlementDate.GetValueOrDefault().Date <= filteredFields.ToDate.Date)
+                .ToList();
+            
+            List<ExcelSettlementReportTable> excelSettlementReportTables = ReplenishmentRows
+                .Select(x => new ExcelSettlementReportTable
+                {
+                    BankID = x.ATM.BankID,
+                    BankName = x.ATM.Bank.BankName,
+                    CITName = x.ReplenishmentControl.Branch.CIT.CITName,
+                    BranchID = x.ReplenishmentControl.BranchID,
+                    BranchCity = x.ReplenishmentControl.Branch.BranchName,
+                    FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
+                    ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
+                    SettlementDate = x.SettlementDate.GetValueOrDefault().ToString("dd-MMM-yyyy"),
+                    ATMID = x.ATMID,
+                    ReplenishmentValue = x.TotalReplenishedValue,
+                    BeginBalanceValue = x.BeginBalanceValue.GetValueOrDefault(0),
+                    DispenseValue = x.DispenseValue.GetValueOrDefault(0),
+                    EndingBalanceValue = x.EndingBalanceValue.GetValueOrDefault(0),
+                    ResidualValue = x.TotalResidualValue
+                })
+                .OrderBy(x => x.SettlementDate)
+                .ToList();
+
+            return excelSettlementReportTables;
+        }
+
         public ICollection<SettlementReportTable> GetSettlementReport(FilteredFields filteredFields)
         {
+            if (filteredFields.WorkingDay == default)
+                throw new ArgumentException("Please select Vault recap Date.");
+
             var ReplenishmentRows = BaseGetSettlementReport(filteredFields);
 
             List<SettlementReportTable> SettlementReportRows = ReplenishmentRows

@@ -130,11 +130,19 @@ namespace ESR.DAL
 
             if (ReplenishmentRows != default)
             {
-                foreach (var item in ChangeTracker.Entries<Replenishment>().ToList())
+                var tempReplenishment = ChangeTracker.Entries<Replenishment>()
+                    .Where(WhereRow => WhereRow.State == EntityState.Added || WhereRow.State == EntityState.Modified);
+                foreach (var item in tempReplenishment)
                 {
-                    item.Entity.UpdatedDate = DateTime.Now;
+                    
                     if (item.State == EntityState.Added)
+                    {
                         item.Entity.CreatedDate = DateTime.Now;
+                        item.Entity.UpdatedDate = DateTime.Now;
+                    }
+                    else if (item.State == EntityState.Modified)
+                        item.Entity.UpdatedDate = DateTime.Now;
+
                     //if (item.State == EntityState.Modified)
                     //{
                     //    item.Entity.CreatedDate = item.GetDatabaseValues().GetValue<DateTime?>(nameof(Replenishment.CreatedDate));

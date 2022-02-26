@@ -1,0 +1,7 @@
+SettlementDate	Date		
+ATMID	String	50	
+ReplenishmentValue	Currency		
+BeginBalanceValue	Currency		
+DispenseValue	Currency		
+EndingBalanceValue	Currency		
+ResidualValue	Currency		

@@ -76,7 +76,7 @@ namespace ESR.DAL.ProcessUploadedFiles
 
 
                 for (int RowNumber = 5; RowNumber < sheet1.PhysicalNumberOfRows; RowNumber++)
-                {
+                    {
                     IRow row = sheet1.GetRow(RowNumber);
 
                     if (row is null) continue;

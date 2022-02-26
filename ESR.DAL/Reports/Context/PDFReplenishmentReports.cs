@@ -1,6 +1,8 @@
 ﻿using ESR.DAL.Functions;
 using ESR.DAL.Reports.Documents;
 using ESR.DAL.Reports.Models;
+using System.Collections.Generic;
+using System.Data;
 using System.IO;
 
 namespace ESR.DAL.Reports.Context
@@ -8,6 +10,18 @@ namespace ESR.DAL.Reports.Context
     public class PDFReplenishmentReports: PDFReportsBase
     {
         ReplenishmentReports ReportsObj = new ReplenishmentReports();
+
+        public FileStreamModel GetExcelSettlementReport(FilteredFields filteredFields)
+        {
+
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
+            var ReportData = ReportsObj.GetExcelSettlementReport(filteredFields);
+            var reportDocument = new SettlementExcelReport();
+
+            string BranchIDFieldName = nameof(ExcelSettlementReportTable.BranchID);
+            string branchNameFieldName = nameof(ExcelSettlementReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.ExcelSettlementReport, CrystalDecisions.Shared.ExportFormatType.XLSXPagebased);
+        }
 
         public FileStreamModel GetAdjustmentsReportPDF(FilteredFields filteredFields)
         {

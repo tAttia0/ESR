@@ -223,6 +223,24 @@ namespace ESR.DAL.Reports.Models
     }
 
     [NotMapped]
+    public partial class ExcelSettlementReportTable : ReportHeader
+    {
+        public string SettlementDate { get; set; }
+
+        public string ATMID { get; set; }
+
+        public decimal ReplenishmentValue { get; set; } = 0;
+
+        public decimal BeginBalanceValue { get; set; } = 0;
+
+        public decimal DispenseValue { get; set; } = 0;
+
+        public decimal EndingBalanceValue { get; set; } = 0;
+
+        public decimal ResidualValue { get; set; } = 0;
+
+    }
+    [NotMapped]
     public partial class VarianceByAmountReportTable : ReportHeader
     {
         public string ATMID { get; set; }

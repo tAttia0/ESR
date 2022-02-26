@@ -91,6 +91,12 @@ namespace ESR.BOL.Tables
             if ((RequestedNoteAmount % 1) != 0)
                 yield return new ValidationResult("Requested Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(RequestedNoteAmount) });
 
+            if ((ReplenishedNoteAmount % 1) != 0)
+                yield return new ValidationResult("Replenished Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(ReplenishedNoteAmount) });
+
+            if ((ResidualNoteAmount % 1) != 0)
+                yield return new ValidationResult("Residual Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(ResidualNoteAmount) });
+
             if ((AdjustmentReplenishedNoteAmount % 1) != 0)
                 yield return new ValidationResult("Adjusted Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(AdjustmentReplenishedNoteAmount) });
         }

@@ -16,7 +16,7 @@ namespace ESR.WebAPI.Controllers
 {
     //[Authorize]
     [AllowAnonymous]
-    public class PDFReportsController: BaseUserManagerController
+    public class PDFReportsController : BaseUserManagerController
     {
         readonly PDFReplenishmentReports ObjReplenishmentPDF_DAL;
         readonly PDFVaultRecapReports ObjVaultRecapPDF_DAL;
@@ -183,7 +183,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetAdjustmentsReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetAdjustmentsReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetAdjustmentsReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -194,7 +194,7 @@ namespace ESR.WebAPI.Controllers
             {
 
                 FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetAdjustmentsReportPDF(filteredFields);
-                
+
                 SetResponse(streamPDF);
                 if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
             }
@@ -208,7 +208,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetOutOfBalanceReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetOutOfBalanceReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetOutOfBalanceReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -233,7 +233,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetBulkAcknowledgmentReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetBulkAcknowledgmentReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetBulkAcknowledgmentReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -258,7 +258,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetEarlyLateSettlementReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetEarlyLateSettlementReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetEarlyLateSettlementReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -283,7 +283,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetMissingSettlementReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetMissingSettlementReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetMissingSettlementReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -308,7 +308,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetReplenishmentScheduledReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetReplenishmentScheduledReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetReplenishmentScheduledReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -331,9 +331,34 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/GetExcelSettlementReport")]
+        [ResponseType(typeof(Stream))]
+        public IHttpActionResult GetExcelSettlementReport([FromUri] FilteredFields filteredFields)
+        {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
+            CurrentUserScreenName = "EXCEL SETTLEMENT REPORT";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetExcelSettlementReport(filteredFields);
+
+                SetResponse(streamPDF);
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetSettlementReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetSettlementReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetSettlementReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -358,7 +383,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetVarianceByAmountReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetVarianceByAmountReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetVarianceByAmountReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -383,7 +408,7 @@ namespace ESR.WebAPI.Controllers
         [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetUnmatchedSettlementReport")]
         [ResponseType(typeof(Stream))]
-        public IHttpActionResult GetUnmatchedSettlementReport([FromUri]FilteredFields filteredFields)
+        public IHttpActionResult GetUnmatchedSettlementReport([FromUri] FilteredFields filteredFields)
         {
             if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
@@ -407,14 +432,14 @@ namespace ESR.WebAPI.Controllers
 
         private static void SetResponse(FileStreamModel fileStream)
         {
-            string ContentType = fileStream.fileName.Substring(fileStream.fileName.Length - 3);
+            string ContentType = MimeMapping.GetMimeMapping(fileStream.fileName);
             HttpContext.Current.Response.Clear();
             fileStream.stream.CopyTo(HttpContext.Current.Response.OutputStream);
             HttpContext.Current.Response.Headers.Set("access-control-allow-origin", "*");
 
             HttpContext.Current.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileStream.fileName);
-            
-            HttpContext.Current.Response.ContentType = "application/" + ContentType;
+
+            HttpContext.Current.Response.ContentType = ContentType;
             HttpContext.Current.Response.Flush();
             HttpContext.Current.Response.End();
             HttpContext.Current.Response.Close();

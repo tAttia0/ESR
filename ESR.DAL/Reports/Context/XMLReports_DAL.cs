@@ -23,7 +23,7 @@ namespace ESR.DAL.Reports.Context
             Stream reportStream = CreateXMLStream(typeof(XMLSettlementReportRoot), ReportData, xmlElementString);
             //return CreateZipFile(new List<fileStream>() { reportStream });
 
-            return new FileStreamModel() { stream = reportStream, fileName = ReportFileName.SettlementReport + ".xml" };
+            return new FileStreamModel() { stream = reportStream, fileName = ReportFileName.SettlementReport + ".xml" };            
         }
         
         public FileStreamModel GetSettlementAndVaultRecapXMLReport(FilteredFields filteredFields)
