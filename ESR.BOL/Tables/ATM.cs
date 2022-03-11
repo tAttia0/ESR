@@ -81,12 +81,6 @@ namespace ESR.BOL.Tables
         public string ATMID { get; set; }
 
         [Required]
-        [StringLength(10)]
-        [Display(Name = "Bank")]
-        [ForeignKey(nameof(Bank))]
-        public string BankID { get; set; }
-
-        [Required]
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Branch")]
         [ForeignKey(nameof(Branch))]
@@ -117,9 +111,6 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(MonthlyRepeaterDay))]
         public byte MonthlyRepeaterDayNo { get; set; }
-
-        [ForeignKey(nameof(BankID))]
-        public virtual Bank Bank { get; set; }
 
         [ForeignKey(nameof(BranchID))]
         public virtual Branch Branch { get; set; }

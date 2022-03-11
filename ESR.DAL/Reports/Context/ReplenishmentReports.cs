@@ -12,13 +12,12 @@ namespace ESR.DAL.Reports.Context
         {
             return db.Replenishment_DAL
                 .Include(nameof(ATM))
-                .Include(nameof(ATM) + "." + nameof(Bank))
+                .Include(nameof(ATM) + "." + nameof(Branch) + "." + nameof(Bank))
                 .Include(nameof(ReplenishmentType))
                 .Include(nameof(ReplenishmentControl))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch))
                 .Include(nameof(ReplenishmentControl) + "." + nameof(Branch) + "." + nameof(CIT))
                 .Include(nameof(ReplenishmentCassette))
-                .Where(WhereRow => WhereRow.ATM.BankID == filteredFields.BankID)
                 .ToList()
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
                 .ToList();
@@ -74,8 +73,8 @@ namespace ESR.DAL.Reports.Context
             List<AdjustmentsReportTable> AdjustmentsReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new AdjustmentsReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
@@ -102,8 +101,8 @@ namespace ESR.DAL.Reports.Context
         public ICollection<BulkAcknowledgmentReportTable> GetBulkAcknowledgmentReport(FilteredFields filteredFields)
         {
             List<BulkCash> BulkCashRows = db.Set<BulkCash>()
-                .Include(nameof(Bank))
                 .Include(nameof(Branch))
+                .Include(nameof(Branch) + "." + nameof(Bank))
                 .Include(nameof(TransferCategory))
                 .Include(nameof(Branch) + "." + nameof(Branch.CIT))
                 .Include(nameof(BulkCashMediaType))
@@ -125,8 +124,8 @@ namespace ESR.DAL.Reports.Context
             List<BulkAcknowledgmentReportTable> bulkAcknowledgmentReportRows = BulkCashRows
                 .SelectMany(ParentRow => ParentRow.BulkCashMediaType, (ParentRow, ChiledRow) => new BulkAcknowledgmentReportTable
                 {
-                    BankID = ParentRow.BankID,
-                    BankName = ParentRow.Bank.BankName,
+                    BankID = ParentRow.Branch.BankID,
+                    BankName = ParentRow.Branch.Bank.BankName,
                     CITName = ParentRow.Branch.CIT.CITName,
                     BranchID = ParentRow.BranchID,
                     BranchCity = ParentRow.Branch.BranchName,
@@ -170,8 +169,8 @@ namespace ESR.DAL.Reports.Context
             List<ExcelSettlementReportTable> excelSettlementReportTables = ReplenishmentRows
                 .Select(x => new ExcelSettlementReportTable
                 {
-                    BankID = x.ATM.BankID,
-                    BankName = x.ATM.Bank.BankName,
+                    BankID = x.ATM.Branch.BankID,
+                    BankName = x.ATM.Branch.Bank.BankName,
                     CITName = x.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = x.ReplenishmentControl.BranchID,
                     BranchCity = x.ReplenishmentControl.Branch.BranchName,
@@ -202,8 +201,8 @@ namespace ESR.DAL.Reports.Context
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new
                 SettlementReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
@@ -240,7 +239,7 @@ namespace ESR.DAL.Reports.Context
                 XMLSettlementReportTable XMLSettlementReportItem = new XMLSettlementReportTable()
                 {
                     CashVendorName = ReplenishmentRow.ReplenishmentControl.Branch.CIT.CITName,
-                    BankID = ReplenishmentRow.ATM.BankID,
+                    BankID = ReplenishmentRow.ATM.Branch.BankID,
                     ATMID = ReplenishmentRow.ATMID,
                     ControlNumber = ReplenishmentRow.ControlID,
                     ControlNumberRevision = ReplenishmentRow.ReplenishmentNo.ToString(),
@@ -307,8 +306,8 @@ namespace ESR.DAL.Reports.Context
             List<OutOfBalanceReportTable> OutOfBalanceReportRow = ReplenishmentRows
                 .Select(SelectRow => new OutOfBalanceReportTable
                 {
-                    BankID = SelectRow.ATM.BankID,
-                    BankName = SelectRow.ATM.Bank.BankName,
+                    BankID = SelectRow.ATM.Branch.BankID,
+                    BankName = SelectRow.ATM.Branch.Bank.BankName,
                     CITName = SelectRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = SelectRow.ReplenishmentControl.BranchID,
                     BranchCity = SelectRow.ReplenishmentControl.Branch.BranchName,
@@ -340,8 +339,8 @@ namespace ESR.DAL.Reports.Context
                 EarlyLateSettlementReportTable
                 {
 
-                    BankID = ParentRow.ReplenishmentControl.BankID,
-                    BankName = ParentRow.ReplenishmentControl.Bank.BankName,
+                    BankID = ParentRow.ReplenishmentControl.Branch.BankID,
+                    BankName = ParentRow.ReplenishmentControl.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
@@ -369,8 +368,8 @@ namespace ESR.DAL.Reports.Context
                 .Where(WhereRow => WhereRow.vaultRecapDate != default)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new MissingSettlementReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
@@ -396,8 +395,8 @@ namespace ESR.DAL.Reports.Context
             List<ReplenishmentScheduledReportTable> ReplenishmentScheduledReportRows = ReplenishmentRows
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new ReplenishmentScheduledReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
@@ -423,8 +422,8 @@ namespace ESR.DAL.Reports.Context
                 //.Where(WhereRow => WhereRow.SettlementDate != default)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new UnmatchedSettlementReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,
@@ -457,8 +456,8 @@ namespace ESR.DAL.Reports.Context
                 .Where(WhereRow => WhereRow.SettlementDate != default)
                 .SelectMany(ParentRow => ParentRow.ReplenishmentCassette, (ParentRow, ChiledRow) => new VarianceByAmountReportTable
                 {
-                    BankID = ParentRow.ATM.BankID,
-                    BankName = ParentRow.ATM.Bank.BankName,
+                    BankID = ParentRow.ATM.Branch.BankID,
+                    BankName = ParentRow.ATM.Branch.Bank.BankName,
                     CITName = ParentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BranchID = ParentRow.ReplenishmentControl.BranchID,
                     BranchCity = ParentRow.ReplenishmentControl.Branch.BranchName,

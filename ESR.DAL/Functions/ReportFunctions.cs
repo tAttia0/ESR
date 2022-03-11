@@ -8,12 +8,9 @@ namespace ESR.DAL.Functions
     {
         private static void CheckfilteredFields(FilteredFields filteredFields)
         {
-            filteredFields.BankID = "27854";
 
             if (filteredFields == null)
                 throw new ArgumentException("Please select filtered Fields");
-            if (filteredFields.BankID == null || filteredFields.BankID.Trim() == "")
-                throw new ArgumentException("Please select Bank");
             if (filteredFields.BranchIDs == null || filteredFields.BranchIDs.Count() == 0)
                 throw new ArgumentException("Please select filtered Branch");
             

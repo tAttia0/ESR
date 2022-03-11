@@ -13,7 +13,7 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class VaultRecapSummaryController : BaseController<BulkCash, int>
     {
-        public override dynamic TableDAL { get => new BulkCash_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
+        public override dynamic TableDAL { get => new BulkCash_DAL(CurrentUserBranchs, IsAdminUser); set => base.TableDAL = value; }
         
         public VaultRecapSummaryController()
         {
@@ -50,7 +50,7 @@ namespace ESR.WebAPI.Controllers
 
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
-                VaultRecapSummaryResult rows = TableDAL.VaultRecapSummary(filteredFields, this.IsAdminUser);
+                VaultRecapSummaryResult rows = TableDAL.VaultRecapSummary(filteredFields);
                 if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)

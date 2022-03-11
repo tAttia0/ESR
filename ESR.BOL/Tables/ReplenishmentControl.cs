@@ -15,7 +15,6 @@ namespace ESR.BOL.Tables
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Control ID")]
-        //[ForeignKey(nameof(Replenishment))]
         public string ControlID { get; set; }
 
         [Key]
@@ -31,20 +30,9 @@ namespace ESR.BOL.Tables
         [Required]
         public DateTime ScheduledDate { get; set; }
 
-        [Required]
-        [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        [Display(Name = "Bank")]
-        [ForeignKey(nameof(Bank))]
-        public string BankID { get; set; }
-
         [ForeignKey(nameof(ControlID) + ", " + nameof(BranchID))]
-        //[ForeignKey(nameof(ControlID))]
         public virtual ICollection<Replenishment> Replenishment { get; set; }
 
-        [ForeignKey(nameof(BankID))]
-        public virtual Bank Bank { get; set; }
-
-        //[ForeignKey(nameof(BankID) + ", " + nameof(BranchID))]
         [ForeignKey(nameof(BranchID))]
         public virtual Branch Branch { get; set; }
 

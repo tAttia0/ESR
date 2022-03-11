@@ -23,7 +23,6 @@ namespace ESR.WebAPI.Controllers
                     .FirstOrDefault();
             }
         }
-        public bool IsAdminUser => UserManager.FindByNameAsync(Username).Result.AppAdmin;
 
         public List<string> CurrentUserBranchs
         {
@@ -192,6 +191,7 @@ namespace ESR.WebAPI.Controllers
         [NonAction]
         public bool CurrentUserCanViewList()
         {
+            if (IsAdminUser) return true;
             var tempCurrentUserScreen = CurrentUserScreen;
             if (tempCurrentUserScreen == null || !tempCurrentUserScreen.CanViewList)
                 return false;

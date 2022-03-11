@@ -10,11 +10,6 @@ namespace ESR.BOL.Tables
     [Table("REPLENISHMENT")]
     public partial class Replenishment: IValidatableObject
     {
-        public Replenishment()
-        {
-            //ReplenishmentCassette = new HashSet<ReplenishmentCassette>();
-        }
-
 
         [Key, Range(0, short.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         //[DatabaseGenerated(DatabaseGeneratedOption.None)]
@@ -105,8 +100,8 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? ReplenishedDate { get; set; }
 
-        //[NotMapped]
-        //public bool Replenished => vaultRecapDate is null ? false : true;
+        [ForeignKey(nameof(BranchID))]
+        public virtual Branch Branch { get; set; }
 
         [NotMapped]
         public int DifferentDays

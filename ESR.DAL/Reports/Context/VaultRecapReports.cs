@@ -11,7 +11,6 @@ namespace ESR.DAL.Reports.Context
         {
             vaultRecapSummary = vaultRecapSummary
                 .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
-                .Where(x => x.BankID == filteredFields.BankID)
                 .ToList();
 
             if (filteredFields.WorkingDay == default)
@@ -32,7 +31,7 @@ namespace ESR.DAL.Reports.Context
         {            
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummaryValues))
-                .Include(nameof(Bank))
+                .Include(nameof(Branch) + "." + nameof(Bank))
                 .Include(nameof(Branch) + "." + nameof(CIT))
                 .ToList();
 
@@ -41,8 +40,8 @@ namespace ESR.DAL.Reports.Context
             List<VaultRecapReportTable> VaultRecapReportRows = vaultRecapSummary
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new VaultRecapReportTable
                 {
-                    BankID = ParentRow.BankID,
-                    BankName = ParentRow.Bank.BankName,
+                    BankID = ParentRow.branch.BankID,
+                    BankName = ParentRow.branch.Bank.BankName,
                     CITName = ParentRow.branch.CIT.CITName,
                     BranchID = ParentRow.BranchID,
                     BranchCity = ParentRow.branch.BranchName,
@@ -113,11 +112,10 @@ namespace ESR.DAL.Reports.Context
         {
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummaryValues))
-                .Include(nameof(Bank))
+                .Include(nameof(Branch) + "." + nameof(Bank))
                 .Include(nameof(Branch) + "." + nameof(CIT))
                 .ToList()
-                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID))
-                .Where(x => x.BankID == filteredFields.BankID);
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.BranchID));
 
             if (filteredFields.FromDate != default)
                 vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate.GetValueOrDefault().Date >= filteredFields.FromDate).ToList();
@@ -129,7 +127,7 @@ namespace ESR.DAL.Reports.Context
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new XMLVaultRecapReportTable
                 {
                     CashVendorName = ParentRow.branch.CIT.CITName,
-                    BankID = ParentRow.BankID,
+                    BankID = ParentRow.branch.BankID,
                     CashVendorBranch = ParentRow.branch.BranchName,
                     VaultRecapID = "",
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),

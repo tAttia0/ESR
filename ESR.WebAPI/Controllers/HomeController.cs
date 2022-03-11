@@ -12,7 +12,7 @@ namespace ESR.WebAPI.Controllers
     public class HomeController: BaseController<ATM, string>
     {
         //Home_DAL Obj_DAL;
-        public override dynamic TableDAL { get => new Home_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
+        public override dynamic TableDAL { get => new Home_DAL(CurrentUserBranchs, IsAdminUser); set => base.TableDAL = value; }
 
         public HomeController()
         {
@@ -20,14 +20,14 @@ namespace ESR.WebAPI.Controllers
         }
 
         [ResponseType(typeof(IEnumerable<CountOfRowsByGroup>))]
-        [Route(ControllerName.Home + "/GetCountOfATMByBranch")]
-        public IHttpActionResult GetCountOfReplenishmentByMonth()
+        [Route(ControllerName.Home + "/" + nameof(GetCountOfATMByBranch) + "/{BankID}")]
+        public IHttpActionResult GetCountOfATMByBranch(string BankID)
         {
             try
             {
                 if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
-                IEnumerable<CountOfRowsByGroup> rows = TableDAL.GetCountOfATMByBranch();
+                IEnumerable<CountOfRowsByGroup> rows = TableDAL.GetCountOfATMByBranch(BankID);
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)

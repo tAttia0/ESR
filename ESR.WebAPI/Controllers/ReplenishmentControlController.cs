@@ -14,7 +14,7 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class ReplenishmentControlController : BaseController<ReplenishmentControl, string>
     {
-        public override dynamic TableDAL { get => new ReplenishmentControl_DAL(CurrentUserBranchs); set => base.TableDAL = value; }
+        public override dynamic TableDAL { get => new ReplenishmentControl_DAL(CurrentUserBranchs, IsAdminUser); set => base.TableDAL = value; }
 
         public ReplenishmentControlController()
         {

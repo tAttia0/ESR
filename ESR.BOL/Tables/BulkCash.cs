@@ -17,12 +17,6 @@ namespace ESR.BOL.Tables
         public int BulkCashNo { get; set; }
 
         [Required]
-        [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        [Display(Name = "Bank")]
-        [ForeignKey(nameof(Bank))]
-        public string BankID { get; set; }
-
-        [Required]
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Branch")]
         [ForeignKey(nameof(Branch))]
@@ -63,9 +57,6 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(BulkCashNo))]
         public virtual ICollection<BulkCashMediaType> BulkCashMediaType { get; set; }
-
-        [ForeignKey(nameof(BankID))]
-        public virtual Bank Bank { get; set; }
 
         [ForeignKey(nameof(BranchID))]
         public virtual Branch Branch { get; set; }

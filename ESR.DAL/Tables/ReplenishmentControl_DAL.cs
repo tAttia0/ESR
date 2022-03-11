@@ -1,4 +1,5 @@
 ﻿using ESR.BOL.Tables;
+using ESR.DAL.Functions;
 using ESR.DAL.ProcessUploadedFiles;
 using System;
 using System.Collections.Generic;
@@ -11,56 +12,71 @@ namespace ESR.DAL.Tables
     public class ReplenishmentControl_DAL : RepositoryTable_DAL<ReplenishmentControl>
     {
         private readonly List<string> branches;
+        private readonly bool IsAdminUser;
 
         List<string> ATMIDs = new List<string>();
 
-        public ReplenishmentControl_DAL(List<string> branches)
+        public ReplenishmentControl_DAL(List<string> branches, bool IsAdminUser)
         {
             this.branches = branches;
+            this.IsAdminUser = IsAdminUser;
         }
-        
+
         public override IEnumerable<ReplenishmentControl> GetAll()
         {
-            return db.ReplenishmentControl_DAL
-                .Include(nameof(Bank))
+            var rows =  db.ReplenishmentControl_DAL
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(CIT))
+                .Include(nameof(Branch) + "." + nameof(Bank))
                 .ToList()
-                .Where(x => branches.Any(y => y == x.BranchID))
+                .Where(x => x.Branch.Active == true)
                 .OrderByDescending(x => x.ScheduledDate);
+
+            if (IsAdminUser) return rows;
+
+            return rows.Where(x => branches.Any(y => y == x.BranchID));
 
         }
 
         public override ReplenishmentControl GetByID(object RowID1, object RowID2)
         {
             //TODO: ajdust order by ReplenishmentCassette
-            var ReplenishmentControlRow = db.ReplenishmentControl_DAL
+            var rows = db.ReplenishmentControl_DAL
                 .Include(nameof(Replenishment))
                 .Include(nameof(Replenishment) + "." + nameof(ATM))
                 .Include(nameof(Replenishment) + "." + nameof(ReplenishmentType))
                 .Include(nameof(Replenishment) + "." + nameof(ReplenishmentCassette))
-                .Include(nameof(Bank))
                 .Include(nameof(Branch))
                 .Include(nameof(Branch) + "." + nameof(CIT))
-                .ToList()
-                .Where(x => branches.Any(y => y == x.BranchID))
-                .FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString());
+                .Include(nameof(Branch) + "." + nameof(Bank))
+                .Where(x => x.Branch.Active == true)
+                .ToList();
 
-            foreach (var Replenishment in ReplenishmentControlRow.Replenishment)
+            if (!IsAdminUser) rows = rows.Where(x => branches.Any(y => y == x.BranchID)).ToList();
+
+
+            var row = rows.FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString());
+
+            foreach (var item in row.Replenishment)
             {
-                Replenishment.ReplenishmentCassette = Replenishment.ReplenishmentCassette.OrderBy(x => x.MediaTypeValue).ToList();
+                item.ReplenishmentCassette = item.ReplenishmentCassette.OrderBy(x => x.MediaTypeValue).ToList();
             }
 
-            return ReplenishmentControlRow;
+            return row;
         }
 
         public IEnumerable<ReplenishmentControl> GetByBranchID(string BranchID)
         {
-            return db.ReplenishmentControl_DAL
+            var rows = db.ReplenishmentControl_DAL
                 .ToList()
-                .Where(x => branches.Any(y => y == x.BranchID))
                 .Where(x => x.BranchID == BranchID)
-                .OrderByDescending(x => x.ScheduledDate);
+                .OrderByDescending(x => x.ScheduledDate)
+                .ToList();
+
+            if (IsAdminUser) return rows;
+
+            return rows.Where(x => branches.Any(y => y == x.BranchID));
+
         }
 
         private List<ATM> GetMonthlySchedule(DateTime scheduleControl, string BranchID)
@@ -71,6 +87,7 @@ namespace ESR.DAL.Tables
                 .Include(nameof(ATM.ATMscheduledCassette))
                 .Where(x => x.BranchID == BranchID & x.SchedulerTypeNo == 3)
                 .ToList();
+            if (!IsAdminUser) ReturnedATMs = ReturnedATMs.Where(x => branches.Any(y => y == x.BranchID)).ToList();
 
             switch (scheduleControlDayOfWeek)
             {
@@ -152,6 +169,7 @@ namespace ESR.DAL.Tables
                 .Include(nameof(ATM.ATMscheduledCassette))
                 .Where(x => x.BranchID == BranchID & x.SchedulerTypeNo == 1)
                 .ToList();
+            if (!IsAdminUser) ReturnedATMs = ReturnedATMs.Where(x => branches.Any(y => y == x.BranchID)).ToList();
 
             switch (scheduleControlDayOfWeek)
             {
@@ -194,6 +212,7 @@ namespace ESR.DAL.Tables
                 .Where(x => x.BranchID == BranchID & x.SchedulerTypeNo == 2 && x.EveryOtherWeekTypeNo == EveryOtherWeekTypeNo)
                 .ToList();
 
+            if (!IsAdminUser) ReturnedATMs = ReturnedATMs.Where(x => branches.Any(y => y == x.BranchID)).ToList();
 
             switch (scheduleControlDayOfWeek)
             {
@@ -242,7 +261,8 @@ namespace ESR.DAL.Tables
         public override void Insert(ReplenishmentControl row)
         {
             //donot use row.ScheduledDate field until fixing the ISO date type
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
+            if (!IsAdminUser)
+                if (!branches.Any(x => x == row.BranchID)) throw new Exception(ConstantVar.UnauthorizedToInsert + " (" + row.BranchID + ")");
 
 
             if (db.Set<ReplenishmentControl>().Any(x => x.ControlID == row.ControlID && x.BranchID == row.BranchID))
@@ -305,7 +325,8 @@ namespace ESR.DAL.Tables
 
         public override void Update(ReplenishmentControl row)
         {
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
+            if (!IsAdminUser)
+                if (!branches.Any(x => x == row.BranchID)) throw new Exception(ConstantVar.UnauthorizedToUpdate + " (" + row.BranchID + ")");
 
             base.Update(row);
         }
@@ -313,7 +334,9 @@ namespace ESR.DAL.Tables
         public override void Delete(object rowID)
         {
             ReplenishmentControl row = db.Set<ReplenishmentControl>().Find(rowID);
-            if (!branches.Any(x => x == row.BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + row.BranchID + ")");
+
+            if (!IsAdminUser)
+                if (!branches.Any(x => x == row.BranchID)) throw new Exception(ConstantVar.UnauthorizedToDelete + " (" + row.BranchID + ")");
 
             db.Set<ReplenishmentControl>().Remove(row);
             Save();

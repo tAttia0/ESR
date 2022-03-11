@@ -142,7 +142,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         continue;
                     }
 
-                    ATM ATMRow = new ATM() { ATMID = ATMID, BankID = excelFileColumns.BankID, BranchID = excelFileColumns.BranchID, Address = excelFileColumns.Address };
+                    ATM ATMRow = new ATM() { ATMID = ATMID, BranchID = excelFileColumns.BranchID, Address = excelFileColumns.Address };
 
                     int NumberOfscheduledDays = 0;
                     string FrequencyLeftPart = excelFileColumns.Frequency.Split('=')[0].Trim().ToLower();
@@ -352,7 +352,6 @@ namespace ESR.DAL.ProcessUploadedFiles
                 db.Set<ReplenishmentControl>().Add(new ReplenishmentControl() { 
                     ControlID = excelFileColumns.ControlID,
                     BranchID = excelFileColumns.BranchID,
-                    BankID = excelFileColumns.BankID,
                     ScheduledDate = ScheduledDate
                 });
             }

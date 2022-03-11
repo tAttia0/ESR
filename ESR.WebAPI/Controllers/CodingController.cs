@@ -18,28 +18,12 @@ namespace ESR.WebAPI.Controllers
     [Authorize]
     public class CodingController : ApiController
     {
-        private CIT_DAL cit_DAL = new CIT_DAL();
-        private Bank_DAL bank_DAL = new Bank_DAL();
-        private ATM_DAL atm_DAL = new ATM_DAL(null);
+        //do not use atm_DAL to get ATM list
+        private ATM_DAL atm_DAL = new ATM_DAL(null,false);
+        private Bank_DAL bank_DAL = new Bank_DAL(null,false);
         private TransferCategory_DAL transferCategory_DAL = new TransferCategory_DAL();
         private ReplenishmentType_DAL replenishmentType_DAL = new ReplenishmentType_DAL();
         private MediaTypeValue_DAL mediaTypeValue_DAL = new MediaTypeValue_DAL();
-
-        [Route(ControllerName.Coding + "/" + nameof(GetCITList))]
-        public IHttpActionResult GetCITList()
-        {
-            try
-            {
-                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
-
-                IEnumerable<CIT> rows = cit_DAL.GetAll();
-                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
-            }
-            catch (System.Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
 
         [Route(ControllerName.Coding + "/" + nameof(GetBankList))]
         public IHttpActionResult GetBankList()
@@ -56,6 +40,7 @@ namespace ESR.WebAPI.Controllers
                 return this.InternalServerError(G_Functions.GetExceptionError(e));
             }
         }
+
 
         [Route(ControllerName.Coding + "/" + nameof(GetATMCoding))]
         public IHttpActionResult GetATMCoding()

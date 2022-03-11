@@ -9,6 +9,7 @@ namespace ESR.WebAPI.Controllers
     {
         private ApplicationUserManager _userManager;
         public string Username => User.Identity.Name;
+        public bool IsAdminUser => UserManager.FindByNameAsync(Username).Result.AppAdmin;
 
         public BaseUserManagerController()
         {

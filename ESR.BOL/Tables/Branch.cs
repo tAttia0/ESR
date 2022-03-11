@@ -29,6 +29,17 @@ namespace ESR.BOL.Tables
         //[Index(IsUnique = true)]
         public string BranchName { get; set; }
 
+        public bool Active { get; set; }
+
+        [Required]
+        [StringLength(10)]
+        [Display(Name = "Bank")]
+        [ForeignKey(nameof(Bank))]
+        public string BankID { get; set; }
+
+        [ForeignKey(nameof(BankID))]
+        public virtual Bank Bank { get; set; }
+
         [ForeignKey(nameof(BranchID))]
         public virtual ICollection<ATM> ATMs { get; set; }
 

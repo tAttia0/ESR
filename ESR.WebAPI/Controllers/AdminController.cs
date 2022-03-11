@@ -1,6 +1,7 @@
 ﻿using ESR.BOL.AccountModels;
 using ESR.BOL.Tables;
 using ESR.DAL;
+using ESR.DAL.Tables;
 using ESR.WebApi;
 using Microsoft.AspNet.Identity;
 using System;
@@ -17,6 +18,8 @@ namespace ESR.WebAPI.Controllers
     {
         public virtual ICollection<ScreenCategory> UserScreenCategories { get; set; }
         public virtual ICollection<UserScreen> UserScreens { get; set; }
+
+        public virtual ICollection<Bank> Banks { get; set; }
     }
 
     [Authorize]
@@ -277,10 +280,20 @@ namespace ESR.WebAPI.Controllers
                     .Distinct()
                     .ToList();
 
+                var userBranch = UserManager.Users
+                    .Include(x => x.UserBranchs)
+                    .Where(x => x.UserName == Username)
+                    .SelectMany(x => x.UserBranchs)
+                    .Select(x => x.BranchID)
+                    .ToList();
+
+                var banks = new Bank_DAL(userBranch,IsAdminUser).GetAll().ToList();
+
                 UserPrivileges userPrivileges = new UserPrivileges
                 {
                     UserScreenCategories = UserScreenCategory,
-                    UserScreens = rows
+                    UserScreens = rows,
+                    Banks = banks
                 };
 
                 if (rows == null || !rows.Any()) return NotFound(); 
@@ -360,25 +373,25 @@ namespace ESR.WebAPI.Controllers
         }
 
 
-        [Route(ControllerName.UserAdmin + "/GetBranch")]
-        [ResponseType(typeof(IEnumerable<CIT>))]
-        public IHttpActionResult GetBranch()
-        {
-            try
-            {
-                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+        //[Route(ControllerName.UserAdmin + "/GetBranch")]
+        //[ResponseType(typeof(IEnumerable<CIT>))]
+        //public IHttpActionResult GetBranch()
+        //{
+        //    try
+        //    {
+        //        if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
 
-                var rows = ESRdb
-                    .Set <CIT>()
-                    .Include(x => x.Branch)
-                    .ToList();
+        //        var rows = ESRdb
+        //            .Set <CIT>()
+        //            .Include(x => x.Branch)
+        //            .ToList();
 
-                if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
-            }
-            catch (Exception e)
-            {
-                return this.InternalServerError(G_Functions.GetExceptionError(e));
-            }
-        }
+        //        if (rows == null || !rows.Any()) return NotFound(); else return Ok(rows);
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        return this.InternalServerError(G_Functions.GetExceptionError(e));
+        //    }
+        //}
     }
 }

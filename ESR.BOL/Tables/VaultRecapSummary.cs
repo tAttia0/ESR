@@ -14,11 +14,6 @@ namespace ESR.BOL.Tables
         public int VaultRecapSummaryNo { get; set; }
 
         [Required]
-        [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        [Display(Name = "Bank")]
-        public string BankID { get; set; }
-
-        [Required]
         [StringLength(15, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Branch")]
         public string BranchID { get; set; }
@@ -46,9 +41,6 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(BranchID))]
         public virtual Branch branch { get; set; }
-
-        [ForeignKey(nameof(BankID))]
-        public virtual Bank Bank { get; set; }
 
         [ForeignKey(nameof(VaultRecapSummaryNo))]
         public virtual ICollection<VaultRecapSummaryValues> vaultRecapSummaryValues { get; set; }
