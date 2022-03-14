@@ -21,8 +21,8 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
-        [Route(ControllerName.VaultRecapSummary + "/GetUnclosedVaultRecapSummaryByMonth/{YYYY}/{MM}/{CITID?}")]
-        public IHttpActionResult GetUnclosedVaultRecapSummaryByMonth(int YYYY, int MM, string CITID = null)
+        [Route(ControllerName.VaultRecapSummary + "/GetUnclosedVaultRecapSummaryByMonth/{YYYY}/{MM}/{BankID}/{CITID?}")]
+        public IHttpActionResult GetUnclosedVaultRecapSummaryByMonth(int YYYY, int MM,string BankID, string CITID = null)
         {
             try
             {
@@ -30,7 +30,7 @@ namespace ESR.WebAPI.Controllers
 
                 if (!CurrentUserCanViewList()) return Unauthorized();
 
-                IEnumerable<CountByDayOfMonth> rows = TableDAL.GetUnclosedVaultRecapSummaryByMonth(YYYY, MM, CITID);
+                IEnumerable<CountByDayOfMonth> rows = TableDAL.GetUnclosedVaultRecapSummaryByMonth(YYYY, MM, BankID, CITID);
                 if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
             }
             catch (System.Exception e)
