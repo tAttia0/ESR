@@ -200,6 +200,7 @@
     <Compile Include="Reports\Context\ReplenishmentReports.cs" />
     <Compile Include="Reports\Models\ReportFileName.cs" />
     <Compile Include="Reports\Models\ReportTablesModel.cs" />
+    <Compile Include="Tables\ATMDeposit_DAL.cs" />
     <Compile Include="Tables\ATM_DAL.cs" />
     <Compile Include="Tables\Bank_DAL.cs" />
     <Compile Include="Tables\Branch_DAL.cs" />

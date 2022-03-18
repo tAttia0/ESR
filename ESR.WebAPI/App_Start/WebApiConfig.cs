@@ -44,6 +44,7 @@ namespace ESR.WebAPI
             SingleIDControllerName.Add(ControllerName.Coding);
             SingleIDControllerName.Add(ControllerName.VaultRecapSummary);
             SingleIDControllerName.Add(ControllerName.Test);
+            SingleIDControllerName.Add(ControllerName.ATMDeposit);
 
             foreach (var item in SingleIDControllerName)
             {

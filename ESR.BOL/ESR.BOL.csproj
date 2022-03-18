@@ -79,6 +79,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tables\ATM.cs" />
     <Compile Include="Tables\ATMCode.cs" />
+    <Compile Include="Tables\ATMDeposit.cs" />
+    <Compile Include="Tables\ATMDepositMediaType.cs" />
     <Compile Include="Tables\Bank.cs" />
     <Compile Include="Tables\BaseTable.cs" />
     <Compile Include="Tables\Branch.cs" />

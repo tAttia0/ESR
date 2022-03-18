@@ -24,7 +24,7 @@ namespace ESR.WebAPI
         public const string VaultRecapSummary = "VaultRecapSummary";
 
         public const string Test = "Test";
-
+        public const string ATMDeposit = "ATMDeposit";
         public const string ViewAdjustmentsReport = "ViewAdjustmentsReport";
 
         public static List<string> ControllerNameList = new List<string>() {
@@ -43,6 +43,7 @@ namespace ESR.WebAPI
             Branch,
 
             Test,
+            ATMDeposit,
             ViewAdjustmentsReport
         };
 
