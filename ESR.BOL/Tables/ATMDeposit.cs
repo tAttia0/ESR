@@ -14,6 +14,11 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(atmDepositMediaType))]
         public int ATMDepositNo { get; set; }
 
+        [Column(TypeName = "date")]
+        [Display(Name = "Settle Date")]
+        [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
+        public DateTime SettleDate { get; set; }
+
         [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         public string BagNumber { get; set; }
 

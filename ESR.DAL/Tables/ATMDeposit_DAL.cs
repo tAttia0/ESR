@@ -139,7 +139,7 @@ namespace ESR.DAL.Tables
 
         void DeleteChildrenRows(object ParentKey)
         {
-            var ChildrenRows = db.ATMDepositMediaType_DAL.Where(WhereRow => WhereRow.ATMDepositNo.ToString() == ParentKey.ToString());
+            var ChildrenRows = db.ATMDepositMediaType_DAL.Where(WhereRow => WhereRow.ATMDepositNo == (int)ParentKey);
             db.ATMDepositMediaType_DAL.RemoveRange(ChildrenRows);
             Save();
         }
