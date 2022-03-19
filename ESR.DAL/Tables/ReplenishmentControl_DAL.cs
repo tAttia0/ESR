@@ -370,17 +370,17 @@ namespace ESR.DAL.Tables
 
         public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath, string ControlID, string BranchID)
         {
-            return (new ATMActivityFiles(branches).ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath, ControlID, BranchID));
+            return (new ATMActivityFiles(branches, IsAdminUser).ProcessBrinksExcelFile_ATMActivityReportSheet(FilePath, ControlID, BranchID));
         }
 
         public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMOrderActivityReport(string FilePath, string ControlID, string BranchID)
         {
-            return (new ATMActivityFiles(branches).ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID));
+            return (new ATMActivityFiles(branches, IsAdminUser).ProcessLoomisCSVFile_ATMOrderActivityReport(FilePath, ControlID, BranchID));
         }
 
         public List<RejectedExcelSheetRow> ProcessLoomisCSVFile_ATMDepositReport(string FilePath, string ControlID, string BranchID)
         {
-            return (new ATMActivityFiles(branches).ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID));
+            return (new ATMActivityFiles(branches, IsAdminUser).ProcessLoomisCSVFile_ATMDepositReport(FilePath, ControlID, BranchID));
         }
 
     }

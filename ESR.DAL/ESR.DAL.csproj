@@ -119,6 +119,7 @@
   <ItemGroup>
     <Compile Include="ContextBase.cs" />
     <Compile Include="ESRContext.cs" />
+    <Compile Include="Functions\ATMDepositFiles.cs" />
     <Compile Include="Functions\CommonFunctions.cs" />
     <Compile Include="Functions\ConstantVar.cs" />
     <Compile Include="Functions\ReportFunctions.cs" />

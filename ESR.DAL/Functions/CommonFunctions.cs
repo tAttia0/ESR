@@ -2,7 +2,9 @@
 using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Dynamic;
+using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 
@@ -92,5 +94,34 @@ namespace ESR.DAL.Functions
             return tempList;
 
         }
+
+        public static DataTable ConvertFromCSVFileToDataTable(string filePath)
+        {
+            string csvData = File.ReadAllText(filePath);
+            DataTable dt = new DataTable();
+            bool FirstRow = true;
+
+            foreach (string row in csvData.Split('\n'))
+            {
+                if (string.IsNullOrEmpty(row)) continue;
+
+                if (!FirstRow) dt.Rows.Add();
+                int i = 0;
+
+                foreach (string cell in row.Split(','))
+                {
+                    if (FirstRow)
+                        dt.Columns.Add(cell, typeof(string));
+                    else
+                        dt.Rows[dt.Rows.Count - 1][i] = cell;
+
+                    i++;
+
+                }
+                FirstRow = false;
+            }
+            return dt;
+        }
+
     }
 }

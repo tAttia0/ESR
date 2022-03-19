@@ -1,8 +1,12 @@
 ﻿using ESR.BOL.Tables;
+using ESR.DAL.ProcessUploadedFiles;
 using ESR.DAL.Tables;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Web;
 using System.Web.Http;
 using System.Web.Http.Description;
 
@@ -55,6 +59,48 @@ namespace ESR.WebAPI.Controllers
                 return this.InternalServerError(G_Functions.GetExceptionError(e));
             }
         }
+
+        [HttpPost]
+        [Route(ControllerName.ATMDeposit + "/" + nameof(UploadRepublicBankCSVFile_ATMDepositReport))]
+        [ResponseType(typeof(string))]
+        public IHttpActionResult UploadRepublicBankCSVFile_ATMDepositReport(DateTime WorkingDay)
+        {
+            try
+            {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
+                if (HttpContext.Current.Request.Files.Count <= 0) return BadRequest("No uploaded file");
+                var PostedFile = HttpContext.Current.Request.Files[0];
+
+                string LocalFileName = DateTime.Now.ToString("yyyyMMddHHmmss_") + PostedFile.FileName;
+
+
+                var FilePath = HttpContext.Current.Server.MapPath("~/PostedFiles/" + LocalFileName);
+                if (File.Exists(FilePath))
+                    return BadRequest("File already uploaded.");
+
+                if (!Path.HasExtension(FilePath))
+                    return BadRequest("Unknown file type.");
+
+                string FileExtension = Path.GetExtension(FilePath).ToLower(CultureInfo.CurrentCulture);
+                if (FileExtension != ".csv")
+                    return BadRequest("excel (.csv) is the only allowed file type.");
+
+                PostedFile.SaveAs(FilePath);
+
+                List<RejectedExcelSheetRow> RejectedATMList = TableDAL.ProcessRepublicBankCSVFile_ATMDepositReport(FilePath, WorkingDay);
+
+                return Ok(RejectedATMList);
+
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
 
     }
 }

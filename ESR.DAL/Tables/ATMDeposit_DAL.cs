@@ -1,5 +1,6 @@
 ﻿using ESR.BOL.Tables;
 using ESR.DAL.Functions;
+using ESR.DAL.ProcessUploadedFiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -144,6 +145,10 @@ namespace ESR.DAL.Tables
             Save();
         }
 
+        public List<RejectedExcelSheetRow> ProcessRepublicBankCSVFile_ATMDepositReport(string FilePath, DateTime WorkingDay)
+        {
+            return (new ATMDepositFiles(branches, IsAdminUser).ProcessRepublicBankCSVFile_ATMDepositReport(FilePath, WorkingDay));
+        }
 
     }
 }

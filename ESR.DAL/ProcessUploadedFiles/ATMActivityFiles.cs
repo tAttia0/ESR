@@ -14,17 +14,19 @@ namespace ESR.DAL.ProcessUploadedFiles
     {
         List<string> ATMIDs = new List<string>();
         private readonly List<string> branches;
+        private readonly bool IsAdminUser;
 
-        public ATMActivityFiles(List<string> branches)
+        public ATMActivityFiles(List<string> branches, bool IsAdminUser)
         {
             this.branches = branches;
+            this.IsAdminUser = IsAdminUser;
         }
 
         public List<RejectedExcelSheetRow> ProcessBrinksExcelFile_ATMActivityReportSheet(string FilePath, string ControlID, string BranchID)
         {
             if (ControlID == null || ControlID.Trim() == "") throw new Exception("Please select control ID.");
             if (BranchID == null || BranchID.Trim() == "") throw new Exception("Please select Branch ID.");
-            if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
+            if (!IsAdminUser) if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
 
             ATMIDs.Clear();
 
@@ -176,7 +178,7 @@ namespace ESR.DAL.ProcessUploadedFiles
         {
             if (ControlID == null || ControlID.Trim() == "") throw new Exception("Please select control ID.");
             if (BranchID == null || BranchID.Trim() == "") throw new Exception("Please select Branch ID.");
-            if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
+            if (!IsAdminUser) if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
 
             var Transaction = db.Database.BeginTransaction();
             List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
@@ -184,7 +186,7 @@ namespace ESR.DAL.ProcessUploadedFiles
 
             try
             {
-                DataTable dt = ConvertFromCSVFileToDataTable(FilePath);
+                DataTable dt = CommonFunctions.ConvertFromCSVFileToDataTable(FilePath);
                 int TempDataRowCounter = -1;
                 if (dt == null) throw new Exception("The Loomis ATM Order Activity Report is empty");
                 foreach (DataRow DataRowItem in dt.Rows)
@@ -264,7 +266,7 @@ namespace ESR.DAL.ProcessUploadedFiles
         {
             if (ControlID == null || ControlID.Trim() == "") throw new Exception("Please select control ID.");
             if (BranchID == null || BranchID.Trim() == "") throw new Exception("Please select Branch ID.");
-            if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
+            if (!IsAdminUser) if (!branches.Any(x => x == BranchID)) throw new Exception("Unauthorized to update or view the Branch ID (" + BranchID + ")");
 
             var Transaction = db.Database.BeginTransaction();
             List<RejectedExcelSheetRow> RejectedATMList = new List<RejectedExcelSheetRow>();
@@ -272,7 +274,7 @@ namespace ESR.DAL.ProcessUploadedFiles
 
             try
             {
-                DataTable dt = ConvertFromCSVFileToDataTable(FilePath);
+                DataTable dt = CommonFunctions.ConvertFromCSVFileToDataTable(FilePath);
                 if (dt == null) throw new Exception("The Loomis ATM Order Activity Report is empty");
 
                 int TempDataRowCounter = -1;
@@ -474,33 +476,6 @@ namespace ESR.DAL.ProcessUploadedFiles
             return replenishment;
         }
 
-        private DataTable ConvertFromCSVFileToDataTable(string filePath)
-        {
-            string csvData = File.ReadAllText(filePath);
-            DataTable dt = new DataTable();
-            bool FirstRow = true;
-
-            foreach (string row in csvData.Split('\n'))
-            {
-                if (string.IsNullOrEmpty(row)) continue;
-
-                if (!FirstRow) dt.Rows.Add();
-                int i = 0;
-
-                foreach (string cell in row.Split(','))
-                {
-                    if (FirstRow)
-                        dt.Columns.Add(cell, typeof(string));
-                    else
-                        dt.Rows[dt.Rows.Count - 1][i] = cell;
-
-                    i++;
-
-                }
-                FirstRow = false;
-            }
-            return dt;
-        }
 
     }
 }

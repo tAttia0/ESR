@@ -56,10 +56,12 @@ namespace ESR.DAL.ProcessUploadedFiles
     public class ScheduleExcelFile : ContextBase
     {
         private readonly List<string> branches;
+        private readonly bool IsAdminUser;
 
-        public ScheduleExcelFile(List<string> branches)
+        public ScheduleExcelFile(List<string> branches, bool IsAdminUser)
         {
             this.branches = branches;
+            this.IsAdminUser = IsAdminUser;
         }
 
         public List<RejectedExcelSheetRow> ProcessScheduleExcelFile(string FilePath)
@@ -118,9 +120,12 @@ namespace ESR.DAL.ProcessUploadedFiles
                     }
                     else if (!branches.Any(x => x == excelFileColumns.BranchID))
                     {
-                        RejectedATMRow.Reason.Add("You Unauthorized to update The branch ID (" + excelFileColumns.BranchID + ")");
-                        RejectedATMList.Add(RejectedATMRow);
-                        continue;
+                        if (!IsAdminUser)
+                        {
+                            RejectedATMRow.Reason.Add("You Unauthorized to update The branch ID (" + excelFileColumns.BranchID + ")");
+                            RejectedATMList.Add(RejectedATMRow);
+                            continue;
+                        }
                     }
 
                     ATM ATMDbRow = db.Set<ATM>()
