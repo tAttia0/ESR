@@ -9,59 +9,11 @@ using System.Linq;
 namespace ESR.DAL.ProcessUploadedFiles
 {
 
-    static class DaySymbol
+    public class ScheduleExcelFile : BaseScheduleExcelFile
     {
-        public static string Monday = "M";
-        public static string Tuesday = "T";
-        public static string Wednesday = "W";
-        public static string Thursday = "TH";
-        public static string Friday = "F";
-        public static string Saturday = "ST";
-        public static string Sunday = "SN";
-    }
-
-    static class DayShortName
-    {
-        public static string Monday = "mon";
-        public static string Tuesday = "tue";
-        public static string Wednesday = "wed";
-        public static string Thursday = "thu";
-        public static string Friday = "fri";
-        public static string Saturday = "sat";
-        public static string Sunday = "sun";
-    }
-
-    public class RejectedExcelSheetRow
-    {
-        public string ATMID { get; set; }
-        public List<string> Reason { get; set; }
-        public int RowNumber { get; set; }
-    }
-
-    class ExcelFileColumns
-    {
-        public string BankID { get; set; }
-        public string Vendor { get; set; }
-        public string Address { get; set; }
-        public string BranchID { get; set; }
-        public string ControlID { get; set; }
-        public string Frequency { get; set; }
-        public string NoOfMediaType { get; set; }
-        public string MediaTypeValueText1 { get; set; }
-        public string ScheduledValueText1 { get; set; }
-        public string MediaTypeValueText2 { get; set; }
-        public string ScheduledValueText2 { get; set; }
-    }
-
-    public class ScheduleExcelFile : ContextBase
-    {
-        private readonly List<string> branches;
-        private readonly bool IsAdminUser;
-
-        public ScheduleExcelFile(List<string> branches, bool IsAdminUser)
+        public ScheduleExcelFile(List<string> branches, bool IsAdminUser) : base(branches, IsAdminUser)
         {
-            this.branches = branches;
-            this.IsAdminUser = IsAdminUser;
+
         }
 
         public List<RejectedExcelSheetRow> ProcessScheduleExcelFile(string FilePath)
@@ -546,42 +498,6 @@ namespace ESR.DAL.ProcessUploadedFiles
             }
             else
                 RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: M => Monday)");
-        }
-
-        private void CheckFields(ExcelFileColumns excelFileColumns, ref RejectedExcelSheetRow rejectedATMRow)
-        {
-            if (string.IsNullOrEmpty(excelFileColumns.Vendor)) rejectedATMRow.Reason.Add("Vendor column is empty");
-
-            if (string.IsNullOrEmpty(excelFileColumns.BankID)) rejectedATMRow.Reason.Add("Bank ID column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.BranchID)) rejectedATMRow.Reason.Add("Branch ID column is empty");
-            if (string.IsNullOrEmpty(excelFileColumns.Frequency)) rejectedATMRow.Reason.Add("Frequency column is empty");
-
-            if (db.Set<Bank>().Find(excelFileColumns.BankID) is null)
-                rejectedATMRow.Reason.Add("cannot find Bank ID " + excelFileColumns.BankID + " in the database");
-        }
-
-        private int GetMonthlyRepeaterDayNo(string WeekDayString)
-        {
-            if (WeekDayString.StartsWith(DayShortName.Monday)) return 0;
-            if (WeekDayString.StartsWith(DayShortName.Tuesday)) return 1;
-            if (WeekDayString.StartsWith(DayShortName.Wednesday)) return 2;
-            if (WeekDayString.StartsWith(DayShortName.Thursday)) return 3;
-            if (WeekDayString.StartsWith(DayShortName.Friday)) return 4;
-            if (WeekDayString.StartsWith(DayShortName.Saturday)) return 5;
-            if (WeekDayString.StartsWith(DayShortName.Sunday)) return 6;
-            return -1;
-        }
-
-        private int GetEveryOtherWeekDayNo(string WeekDayString)
-        {
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Monday)) return 0;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Tuesday)) return 1;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Wednesday)) return 2;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Thursday)) return 3;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Friday)) return 4;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Saturday)) return 5;
-            if (WeekDayString.ToUpper().StartsWith(DaySymbol.Sunday)) return 6;
-            return -1;
         }
 
     }

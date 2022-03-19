@@ -123,6 +123,8 @@
     <Compile Include="Functions\CommonFunctions.cs" />
     <Compile Include="Functions\ConstantVar.cs" />
     <Compile Include="Functions\ReportFunctions.cs" />
+    <Compile Include="ProcessUploadedFiles\BaseScheduleExcelFile.cs" />
+    <Compile Include="ProcessUploadedFiles\DepositScheduleExcelFile.cs" />
     <Compile Include="Reports\Context\PDFReportsBase.cs" />
     <Compile Include="Reports\Context\PDFReplenishmentReports.cs" />
     <Compile Include="ProcessUploadedFiles\ATMActivityFiles.cs" />
