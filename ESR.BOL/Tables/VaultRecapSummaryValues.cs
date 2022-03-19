@@ -67,13 +67,14 @@ namespace ESR.BOL.Tables
                                             BeginningBulkCashPositionValue 
                                             + InboundBulkPlusValue
                                             + InboundResidualPlusValue
+                                            + CashDepositPlusValue
                                             + AdjustmentPlusValue
                                             - AdjustmentMinusValue
                                             - OutboundReplenishmentMinusValue
                                             - OutboundBulkMinusValue;
 
             if (!ValidExpectedPhysicalCount)
-                yield return new ValidationResult("Expected Physical Count for media type (" + MediaTypeValue + ") not equal to Beginning Bulk Cash Position + Inbound Bulk + Inbound Residual + Adjustment - Adjustment - Outbound Replenishment - Outbound Bulk");
+                yield return new ValidationResult("Expected Physical Count for media type (" + MediaTypeValue + ") not equal to Beginning Bulk Cash Position + Inbound Bulk + Cash Deposit + Inbound Residual + Adjustment - Adjustment - Outbound Replenishment - Outbound Bulk");
 
 
             var ValidCashAvailable = ExpectedPhysicalCountValue - EmergencyCashMinusValue - StageCashMinusValue > 0;
