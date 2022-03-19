@@ -18,7 +18,7 @@ namespace ESR.BOL.Tables
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Media Type value")]
-        public byte MediaTypeValue { get; set; }
+        public decimal MediaTypeValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Requested Value")]

@@ -15,7 +15,7 @@ namespace ESR.BOL.Tables
         [Key]
         [Display(Name = "Media Type")]
         [Column(Order = 1)]
-        public byte MediaTypeValue { get; set; }
+        public decimal MediaTypeValue { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Beginning Bulk Cash Position")]

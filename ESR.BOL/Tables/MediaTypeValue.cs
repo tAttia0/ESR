@@ -9,7 +9,7 @@ namespace ESR.BOL.Tables
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Display(Name = "Media Value")]
-        public int MediaValue { get; set; }
+        public decimal MediaValue { get; set; }
 
         [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Media Value Description")]
