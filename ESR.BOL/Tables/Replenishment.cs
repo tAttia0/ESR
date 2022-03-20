@@ -12,8 +12,8 @@ namespace ESR.BOL.Tables
     {
 
         [Key, Range(0, short.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
-        //[DatabaseGenerated(DatabaseGeneratedOption.None)]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         [Display(Name = "Replenishment number")]
         [ForeignKey(nameof(ReplenishmentCassette))]
         public short ReplenishmentNo { get; set; }

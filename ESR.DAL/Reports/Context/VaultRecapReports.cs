@@ -101,8 +101,7 @@ namespace ESR.DAL.Reports.Context
         {
             var vaultRecapSummary = db.Set<VaultRecapSummary>()
                 .Include(nameof(VaultRecapSummary.vaultRecapSummaryValues))
-                .Include(nameof(Bank))
-                .Include(nameof(Branch) + "." + nameof(CIT))
+                .Include(nameof(VaultRecapSummary.branch) + "." + nameof(VaultRecapSummary.branch.CIT))
                 .ToList();
 
             return getfilteredVaultRecapSummaryTable(vaultRecapSummary, filteredFields).ToList();

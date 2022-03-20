@@ -4,8 +4,6 @@ using ESR.DAL.ProcessUploadedFiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ESR.DAL.Tables
 {
@@ -50,6 +48,10 @@ namespace ESR.DAL.Tables
                 .Where(x => x.aTM.BranchID == BranchID)
                 .Where(x => x.WorkingDay.ToString("yyyy-MM-dd") == WorkingDay.ToString("yyyy-MM-dd"));
 
+            foreach (var item in rows)
+            {
+                item.atmDepositMediaType = item.atmDepositMediaType.OrderBy(x => x.MediaTypeValue).ToList();
+            }
             if (IsAdminUser) return rows;
 
             return rows.Where(x => branches.Any(y => y == x.aTM.BranchID));

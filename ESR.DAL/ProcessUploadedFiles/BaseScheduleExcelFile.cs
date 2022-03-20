@@ -35,7 +35,15 @@ namespace ESR.DAL.ProcessUploadedFiles
         public List<string> Reason { get; set; }
         public int RowNumber { get; set; }
     }
+    public class ExcelFileMediaType
+    {
+        public bool ProceedMediaType { get; set; }
+        public string MediaTypeValueText { get; set; }
+        public string ScheduledValueText { get; set; }
 
+        public byte MediaTypeValue { get; set; }
+        public decimal ScheduledValue { get; set; }
+    }
     public class ExcelFileColumns
     {
         public string BankID { get; set; }
@@ -45,10 +53,7 @@ namespace ESR.DAL.ProcessUploadedFiles
         public string ControlID { get; set; }
         public string Frequency { get; set; }
         public string NoOfMediaType { get; set; }
-        public string MediaTypeValueText1 { get; set; }
-        public string ScheduledValueText1 { get; set; }
-        public string MediaTypeValueText2 { get; set; }
-        public string ScheduledValueText2 { get; set; }
+        public List<ExcelFileMediaType> MediaType { get; set; }
     }
 
     public class BaseScheduleExcelFile : ContextBase
