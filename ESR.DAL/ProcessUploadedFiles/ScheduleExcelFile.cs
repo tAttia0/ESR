@@ -30,7 +30,7 @@ namespace ESR.DAL.ProcessUploadedFiles
 
 
                 for (int RowNumber = 5; RowNumber < sheet1.PhysicalNumberOfRows; RowNumber++)
-                    {
+                {
                     IRow row = sheet1.GetRow(RowNumber);
 
                     if (row is null) continue;
@@ -52,7 +52,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         Frequency = row.GetCell(15)?.ToString(),
 
                         NoOfMediaType = row.GetCell(22)?.ToString(),
-                        MediaType = new List<ExcelFileMediaType>() 
+                        MediaType = new List<ExcelFileMediaType>()
                         {
                             new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(23)?.ToString(), ScheduledValueText = row.GetCell(24)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 },
                             new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(25)?.ToString(), ScheduledValueText = row.GetCell(26)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 },
@@ -68,7 +68,7 @@ namespace ESR.DAL.ProcessUploadedFiles
 
                     if (db.Set<Branch>().Find(excelFileColumns.BranchID) is null)
                     {
-                        RejectedATMRow.Reason.Add("cannot find Branch ID " + excelFileColumns.BranchID + " in the database");
+                        RejectedATMRow.Reason.Add("cannot find Branch ID " + excelFileColumns.BranchID + " in the database.");
                         RejectedATMList.Add(RejectedATMRow);
                         continue;
                     }
@@ -76,7 +76,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                     {
                         if (!IsAdminUser)
                         {
-                            RejectedATMRow.Reason.Add("You Unauthorized to update The branch ID (" + excelFileColumns.BranchID + ")");
+                            RejectedATMRow.Reason.Add("You Unauthorized to update The branch ID (" + excelFileColumns.BranchID + ").");
                             RejectedATMList.Add(RejectedATMRow);
                             continue;
                         }
@@ -87,48 +87,26 @@ namespace ESR.DAL.ProcessUploadedFiles
                         .AsNoTracking()
                         .FirstOrDefault(x => x.ATMID == ATMID);
 
-                    if(ATMDbRow != null && ATMDbRow.BranchID != excelFileColumns.BranchID)
+                    if (ATMDbRow != null && ATMDbRow.BranchID != excelFileColumns.BranchID)
                     {
-                        RejectedATMRow.Reason.Add("The branch ID (" + ATMDbRow.BranchID + ") of the ATM in the database is not the same as the branch ID (" + excelFileColumns.BranchID + ") of the excel file");
+                        RejectedATMRow.Reason.Add("The branch ID (" + ATMDbRow.BranchID + ") of the ATM in the database is not the same as the branch ID (" + excelFileColumns.BranchID + ") of the excel file.");
                         RejectedATMList.Add(RejectedATMRow);
                         continue;
                     }
 
                     if (!excelFileColumns.Frequency.Contains("="))
                     {
-                        RejectedATMRow.Reason.Add("unable to find equal(=) character in the Frequency column.");
+                        RejectedATMRow.Reason.Add("unable to find equal(=) character in the Frequency column (" + excelFileColumns.Frequency + ").");
                         RejectedATMList.Add(RejectedATMRow);
                         continue;
                     }
 
                     ATM ATMRow = new ATM() { ATMID = ATMID, BranchID = excelFileColumns.BranchID, Address = excelFileColumns.Address };
 
-                    int NumberOfscheduledDays = 0;
-                    string FrequencyLeftPart = excelFileColumns.Frequency.Split('=')[0].Trim().ToLower();
-                    string FrequencyRightPart = excelFileColumns.Frequency.Split('=')[1].Trim().ToLower();
 
-                    if (FrequencyLeftPart.StartsWith("even"))
-                    {
-                        SetEvenScheduler(FrequencyRightPart, ref ATMRow, ref RejectedATMRow);
-                    }
-                    else if (FrequencyLeftPart.StartsWith("odd"))
-                    {
-                        SetOddScheduler(FrequencyRightPart, ref ATMRow, ref RejectedATMRow);
-                    }
-                    else if (FrequencyLeftPart.StartsWith("mthly"))
-                    {
-                        if(SetMonthlyScheduler(FrequencyRightPart, ref ATMRow, ref RejectedATMRow, ref RejectedATMList)) continue;
-                    }
-                    else if (int.TryParse(FrequencyLeftPart.Substring(0, 1), out NumberOfscheduledDays))
-                    {
-                        SetWeeklyScheduler(FrequencyRightPart, NumberOfscheduledDays, ref ATMRow, ref RejectedATMRow);
-                    }
-                    else
-                    {
-                        RejectedATMRow.Reason.Add("Frequency column is not in the correct format example: (2 x wk = M-F), (Even (A) = T), (Odd (B) = Th) or (Mthly = Last Thu of Month)");
-                    }
+                    if (setATMScheduler(excelFileColumns, ref ATMRow, ref RejectedATMRow, ref RejectedATMList,false)) continue;
 
-                    
+
                     int NoOfMediaType = 0;
                     int.TryParse(excelFileColumns.NoOfMediaType, out NoOfMediaType);
 
@@ -156,7 +134,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                     }
                     else
                     {
-                        RejectedATMRow.Reason.Add("Unable to determine the number of Media Type");
+                        RejectedATMRow.Reason.Add("Unable to determine the number of Media Type (Number of media in excel sheet " + NoOfMediaType + ").");
                     }
 
 
@@ -262,14 +240,14 @@ namespace ESR.DAL.ProcessUploadedFiles
 
             var ATMscheduledCassetteRows = new List<ATMscheduledCassette>();
 
-            if (ATMRow.ATMscheduledCassette == null)            
+            if (ATMRow.ATMscheduledCassette == null)
                 ATMscheduledCassetteRows = db.Set<ATMscheduledCassette>()
                     .Where(x => x.ATMID == ATMRow.ATMID)
-                    .ToList();            
-            else            
-                ATMscheduledCassetteRows = ATMRow.ATMscheduledCassette.ToList();          
+                    .ToList();
+            else
+                ATMscheduledCassetteRows = ATMRow.ATMscheduledCassette.ToList();
 
-            if(ATMscheduledCassetteRows != null)
+            if (ATMscheduledCassetteRows != null)
             {
                 foreach (var ATMscheduledCassetteItem in ATMscheduledCassetteRows)
                 {
@@ -292,7 +270,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                 //ReplenishmentCassette = ReplenishmentCassetteRows
             };
             db.Set<Replenishment>().Add(replenishmentRow);
-            if(ReplenishmentCassetteRows != null) db.Set<ReplenishmentCassette>().AddRange(ReplenishmentCassetteRows);
+            if (ReplenishmentCassetteRows != null) db.Set<ReplenishmentCassette>().AddRange(ReplenishmentCassetteRows);
 
         }
 
@@ -301,34 +279,35 @@ namespace ESR.DAL.ProcessUploadedFiles
             ReplenishmentControl replenishmentControlDB = db.Set<ReplenishmentControl>()
                 .AsNoTracking()
                 .FirstOrDefault(x => x.ControlID == excelFileColumns.ControlID && x.BranchID == excelFileColumns.BranchID);
-            
-            if(replenishmentControlDB == null)
+
+            if (replenishmentControlDB == null)
             {
-                string ErrorString = "Control ID date is not in correct format.";
+                string ControlIDErrorString = "Control ID date is not in correct format (" + excelFileColumns.ControlID + ").";
                 string[] DateParts = excelFileColumns.ControlID.Split('-');
 
                 if (DateParts.Length != 3)
                 {
-                    RejectedATMRow.Reason.Add(ErrorString);
+                    RejectedATMRow.Reason.Add(ControlIDErrorString);
                     return false;
                 }
 
                 int dd = 0, mm = 0, yy = 0;
-                if(!int.TryParse(DateParts[0], out mm) || !int.TryParse(DateParts[1], out dd) || !int.TryParse(DateParts[2], out yy))
+                if (!int.TryParse(DateParts[0], out mm) || !int.TryParse(DateParts[1], out dd) || !int.TryParse(DateParts[2], out yy))
                 {
-                    RejectedATMRow.Reason.Add(ErrorString);
+                    RejectedATMRow.Reason.Add(ControlIDErrorString);
                     return false;
                 }
 
                 yy = yy + 2000;
                 DateTime ScheduledDate;
-                if(!DateTime.TryParse(yy + "-" + mm + "-" + dd, out ScheduledDate))
+                if (!DateTime.TryParse(yy + "-" + mm + "-" + dd, out ScheduledDate))
                 {
-                    RejectedATMRow.Reason.Add(ErrorString);
+                    RejectedATMRow.Reason.Add(ControlIDErrorString);
                     return false;
                 }
 
-                db.Set<ReplenishmentControl>().Add(new ReplenishmentControl() { 
+                db.Set<ReplenishmentControl>().Add(new ReplenishmentControl()
+                {
                     ControlID = excelFileColumns.ControlID,
                     BranchID = excelFileColumns.BranchID,
                     ScheduledDate = ScheduledDate
@@ -372,147 +351,6 @@ namespace ESR.DAL.ProcessUploadedFiles
                 ATMRow.ATMscheduledCassette = ATMscheduledCassettes;
                 db.Entry<ATM>(ATMRow).State = System.Data.Entity.EntityState.Modified;
             }
-        }
-
-        private void SetWeeklyScheduler(string FrequencyRightPart, int NumberOfscheduledDays, ref ATM ATMRow, ref RejectedExcelSheetRow RejectedATMRow)
-        {
-            var scheduledDayList = FrequencyRightPart.Split('-').ToList();
-            if (NumberOfscheduledDays == scheduledDayList.Count())
-            {
-                //Weekly
-                ATMRow.SchedulerTypeNo = 1;
-
-                ATMRow.Monday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Monday);
-                ATMRow.Tuesday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Tuesday);
-                ATMRow.Wednesday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Wednesday);
-                ATMRow.Thursday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Thursday);
-                ATMRow.Friday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Friday);
-                ATMRow.Saturday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Saturday);
-                ATMRow.Sunday = scheduledDayList.Exists(x => x.ToUpper() == DaySymbol.Sunday);
-                if (!ATMRow.Monday && !ATMRow.Tuesday && !ATMRow.Wednesday && !ATMRow.Thursday &&
-                    !ATMRow.Friday && !ATMRow.Saturday && !ATMRow.Sunday)
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: M => Monday)");
-
-            }
-            else
-            {
-                RejectedATMRow.Reason.Add("Number Of scheduled Days is not the same as scheduled Days (Frequency column)");
-            }
-        }
-
-        private bool SetMonthlyScheduler(string FrequencyRightPart, ref ATM ATMRow, ref RejectedExcelSheetRow RejectedATMRow, ref List<RejectedExcelSheetRow> RejectedATMList)
-        {
-            List<string> FrequencyRightPartList = new List<string>();
-            FrequencyRightPartList = FrequencyRightPart.Split(' ').ToList();
-            ATMRow.SchedulerTypeNo = 3;
-            if (FrequencyRightPartList.Count() == 0)
-            {
-                RejectedATMRow.Reason.Add("Frequency column is not in the correct format example: (Mthly = every 4th Thu) or (Mthly = Last Thu of Month) or (Mthly = First Thu)");
-            }
-            else if (FrequencyRightPartList[0].StartsWith("every"))
-            {
-                if (FrequencyRightPartList.Count() < 3)
-                {
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = every 4th Thu)");
-                    RejectedATMList.Add(RejectedATMRow);
-                    return true;
-                }
-                FrequencyRightPartList[1] = FrequencyRightPartList[1].Trim();
-
-                byte tempMonthlyRepeaterNo = 0;
-                if (byte.TryParse(FrequencyRightPartList[1].Substring(0, 1), out tempMonthlyRepeaterNo))
-                {
-                    if (tempMonthlyRepeaterNo >= 0 || tempMonthlyRepeaterNo <= 4)
-                    {
-                        FrequencyRightPartList[2] = FrequencyRightPartList[2].Trim();
-                        int tempMonthlyRepeaterDayNo = GetMonthlyRepeaterDayNo(FrequencyRightPartList[2]);
-                        if (tempMonthlyRepeaterDayNo >= 0)
-                        {
-                            ATMRow.MonthlyRepeaterTypeNo = 0;
-                            ATMRow.MonthlyRepeaterNo = tempMonthlyRepeaterNo;
-                            ATMRow.MonthlyRepeaterDayNo = (byte)tempMonthlyRepeaterDayNo;
-                        }
-                        else
-                            RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = every 4th Thu)");
-                    }
-                    else
-                    {
-                        RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = every 4th Thu)");
-                    }
-                }
-                else
-                {
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = every 4th Thu)");
-                }
-            }
-            else if (FrequencyRightPartList[0].StartsWith("first"))
-            {
-                if (FrequencyRightPartList.Count() < 2)
-                {
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = First Thu)");
-                    RejectedATMList.Add(RejectedATMRow);
-                    return true;
-                }
-
-                FrequencyRightPartList[1] = FrequencyRightPartList[1].Trim();
-                int tempMonthlyRepeaterDayNo = GetMonthlyRepeaterDayNo(FrequencyRightPartList[1]);
-                if (tempMonthlyRepeaterDayNo >= 0)
-                {
-                    ATMRow.MonthlyRepeaterTypeNo = 0;
-                    ATMRow.MonthlyRepeaterNo = 0;
-                    ATMRow.MonthlyRepeaterDayNo = (byte)tempMonthlyRepeaterDayNo;
-                }
-                else
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = First Thu)");
-
-            }
-            else if (FrequencyRightPartList[0].StartsWith("last"))
-            {
-                if (FrequencyRightPartList.Count() < 1)
-                {
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (Mthly = Last Wed of Month)");
-                    RejectedATMList.Add(RejectedATMRow);
-                    return true;
-                }
-                FrequencyRightPartList[1] = FrequencyRightPartList[1].Trim();
-                int tempMonthlyRepeaterDayNo = GetMonthlyRepeaterDayNo(FrequencyRightPartList[1]);
-                if (tempMonthlyRepeaterDayNo >= 0)
-                {
-                    ATMRow.MonthlyRepeaterTypeNo = 1;
-                    ATMRow.MonthlyRepeaterDayNo = (byte)tempMonthlyRepeaterDayNo;
-                }
-                else
-                    RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: Mthly = Last Wed of Month)");
-            }
-            else
-                RejectedATMRow.Reason.Add("can not find one of the (every or first or last) in the Frequency column.");
-            return false;
-        }
-
-        private void SetOddScheduler(string FrequencyRightPart, ref ATM ATMRow, ref RejectedExcelSheetRow RejectedATMRow)
-        {
-            var tempEveryOtherWeekDayNo = GetEveryOtherWeekDayNo(FrequencyRightPart);
-            if (tempEveryOtherWeekDayNo >= 0)
-            {
-                ATMRow.SchedulerTypeNo = 2;
-                ATMRow.EveryOtherWeekTypeNo = 1;
-                ATMRow.EveryOtherWeekDayNo = (byte)tempEveryOtherWeekDayNo;
-            }
-            else
-                RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: M => Monday)");
-        }
-
-        private void SetEvenScheduler(string FrequencyRightPart, ref ATM ATMRow, ref RejectedExcelSheetRow RejectedATMRow)
-        {
-            var tempEveryOtherWeekDayNo = GetEveryOtherWeekDayNo(FrequencyRightPart);
-            if (tempEveryOtherWeekDayNo >= 0)
-            {
-                ATMRow.SchedulerTypeNo = 2;
-                ATMRow.EveryOtherWeekTypeNo = 0;
-                ATMRow.EveryOtherWeekDayNo = (byte)tempEveryOtherWeekDayNo;
-            }
-            else
-                RejectedATMRow.Reason.Add("Frequency column is not in the correct format (example: M => Monday)");
         }
 
     }
