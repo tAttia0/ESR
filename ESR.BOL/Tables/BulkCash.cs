@@ -7,7 +7,7 @@ namespace ESR.BOL.Tables
 {
     //[Table(nameof(BulkCash))]
     [Table("BULKCASH")]
-    public partial class BulkCash
+    public partial class BulkCash: IValidatableObject
     {
 
         [Key]
@@ -83,5 +83,10 @@ namespace ESR.BOL.Tables
             }
         }
 
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (BulkCashMediaTypeTotal <= 0)
+                yield return new ValidationResult("Total Media Value Should be greater than zero");
+        }
     }
 }

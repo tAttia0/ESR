@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ESR.BOL.Tables
 {
     [Table("ATMDEPOSIT")]
-    public partial class ATMDeposit
+    public partial class ATMDeposit: IValidatableObject
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
@@ -90,6 +90,13 @@ namespace ESR.BOL.Tables
                 else
                     return 0;
             }
+        }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (ATMDepositMediaTypeTotal <= 0)
+                yield return new ValidationResult("Total Media Value Should be greater than zero");
+
         }
     }
 }

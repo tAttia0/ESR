@@ -32,10 +32,10 @@ namespace ESR.BOL.Tables
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if ((ScheduledValue % 1) != 0 || ScheduledValue <= 0)
-                yield return new ValidationResult("Scheduled Value Should be integer and greater than zero");
+                yield return new ValidationResult("Scheduled Value (" + ScheduledValue + ") for Media Type Value (" + MediaTypeValue + ") Should be integer and greater than zero");
 
-            if ((MediaTypeValue % 1) != 0 || MediaTypeValue <= 0 )
-                yield return new ValidationResult("Media Type Vaue Should be integer and greater than zero");
+            if (MediaTypeValue <= 0 )
+                yield return new ValidationResult("Media Type Value (" + MediaTypeValue + ") for Scheduled Value(" + ScheduledValue + ") Should be greater than zero");
         }
     }
 }

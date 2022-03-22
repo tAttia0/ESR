@@ -1,10 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ESR.BOL.Tables
 {
     [Table("ATMDEPOSITMEDIATYPE")]
-    public partial class ATMDepositMediaType
+    public partial class ATMDepositMediaType: IValidatableObject
     {
         [Key]
         [Column(Order = 0)]
@@ -35,6 +36,15 @@ namespace ESR.BOL.Tables
 
         [ForeignKey(nameof(ATMDepositNo))]
         public virtual ATMDeposit atmDeposit { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if ((MediaValue % 1) != 0 || MediaValue <= 0)
+                yield return new ValidationResult("Media Value (" + MediaValue + ") for Media Type Value (" + MediaTypeValue + ") Should be integer and greater than zero");
+
+            if (MediaTypeValue <= 0)
+                yield return new ValidationResult("Media Type Value (" + MediaTypeValue + ") for Scheduled Value(" + MediaValue + ") Should be greater than zero");
+        }
 
     }
 }
