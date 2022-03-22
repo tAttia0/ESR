@@ -66,7 +66,8 @@ namespace ESR.DAL.Tables
             if (!IsAdminUser)
                 if (!branches.Any(x => x == BranchID)) throw new Exception(ConstantVar.UnauthorizedToInsert + " (" + BranchID + ")");
 
-
+            CheckMediaValue(row);
+            isVaultRecapClosed(row.ATMID, row.WorkingDay);
             db.ATMDeposit_DAL.Add(row);
             Save();
         }
@@ -78,7 +79,8 @@ namespace ESR.DAL.Tables
             if (!IsAdminUser)
                 if (!branches.Any(x => x == BranchID)) throw new Exception(ConstantVar.UnauthorizedToUpdate + " (" + BranchID + ")");
 
-
+            CheckMediaValue(row);
+            isVaultRecapClosed(row.ATMID, row.WorkingDay);
             var Transaction = db.Database.BeginTransaction();
             try
             {
@@ -115,6 +117,42 @@ namespace ESR.DAL.Tables
                 throw e;
             }
         }
+
+        private void CheckMediaValue(ATMDeposit row)
+        {
+            if (row.ATMDepositMediaTypeTotal <= 0) throw new Exception("Total Media Value Should be greater than zero.");
+            if (row.atmDepositMediaType == default || row.atmDepositMediaType.Count() == 0) throw new Exception("Please add at least one Media Value.");
+            foreach (var item in row.atmDepositMediaType)
+            {
+                if ((item.MediaValue % 1) != 0 || item.MediaValue <= 0)
+                    throw new Exception("Media Value (" + item.MediaValue + ") for Media Type Value (" + item.MediaTypeValue + ") Should be integer and greater than zero");
+
+                if (item.MediaTypeValue <= 0)
+                    throw new Exception("Media Type Value (" + item.MediaTypeValue + ") for Scheduled Value(" + item.MediaValue + ") Should be greater than zero");
+
+            }
+
+        }
+
+        private void isVaultRecapClosed(string ATMID, DateTime workingDay)
+        {
+            var ATM = db.Set<ATM>().Find(ATMID);
+            if(ATM == default)
+                throw new Exception("unable to find ATM ID " + ATMID + ".");
+
+            var branchID = ATM.BranchID;
+            var vaultRecapSummary = db.Set<VaultRecapSummary>()
+                .ToList()
+                .Where(WhereRow => WhereRow.BranchID == branchID)
+                .Where(x => x.VaultRecapSummaryDate.ToString("yyyy-MM-dd") == workingDay.ToString("yyyy-MM-dd"))
+                .Where(x => x.ClosedDate.HasValue == true)
+                .ToList()
+                .Count();
+
+            if (vaultRecapSummary >= 1)
+                throw new Exception("The working day for vault Recap is closed.");
+        }
+
 
         public override void Delete(object rowID)
         {

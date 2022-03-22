@@ -40,6 +40,26 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
+        [Route(ControllerName.VaultRecapSummary + "/" + nameof(RecalculateVaultRecapSummary))]
+        [ResponseType(typeof(VaultRecapSummaryResult))]
+        public IHttpActionResult RecalculateVaultRecapSummary([FromUri] FilteredFields filteredFields)
+        {
+            try
+            {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
+                if (!CurrentUserCanViewList()) return Unauthorized();
+
+                VaultRecapSummaryResult rows = TableDAL.RecalculateVaultRecapSummary(filteredFields);
+                if (rows == null) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+        [HttpGet]
         [Route(ControllerName.VaultRecapSummary + "/VaultRecapSummary")]
         [ResponseType(typeof(VaultRecapSummaryResult))]
         public IHttpActionResult GetVaultRecapSummary([FromUri] FilteredFields filteredFields)

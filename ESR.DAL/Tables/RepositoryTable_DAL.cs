@@ -48,5 +48,7 @@ namespace ESR.DAL.Tables
             db.Set<TEntity>().Remove(row);
             Save();
         }
+
+
     }
 }
