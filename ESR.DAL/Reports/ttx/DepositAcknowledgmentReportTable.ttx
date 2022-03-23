@@ -1,0 +1,17 @@
+BankID	String	10	
+BankName	String	500	
+CITName	String	500	
+BranchID	String	500	
+BranchCity	String	500	
+FromDate	String	500	
+ToDate	String	500	
+VaultRecapDate	String	500	
+SettleDate	String	500	
+BagNumber	String	500	
+ATMID	String	500	
+TicketAmount	Number		
+DepositAmount	Number		
+AmountOver	Number		
+AmountShort	Number		
+MediaTypeCodeCurrency	String	500	
+MediaValue	Number		

@@ -15,6 +15,7 @@ namespace ESR.DAL.Reports.Models
         public static string AdjustmentsReport = "AdjustmentsReport";
         public static string OutOfBalanceReport = "OutOfBalanceReport";
         public static string BulkAcknowledgmentReport = "BulkAcknowledgmentReport";
+        public static string DepoistAcknowledgmentReport = "DepoistAcknowledgmentReport";
         public static string EarlyLateSettlementReport = "EarlyLateSettlementReport";
         public static string MissingSettlementReport = "MissingSettlementReport";
         public static string ReplenishmentScheduledReport = "ReplenishmentScheduledReport";

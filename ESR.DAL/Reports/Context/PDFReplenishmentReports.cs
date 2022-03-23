@@ -45,6 +45,16 @@ namespace ESR.DAL.Reports.Context
             return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.BulkAcknowledgmentReport);
         }
 
+        public FileStreamModel GetDepositAcknowledgmentReportPDF(FilteredFields filteredFields)
+        {
+            ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);
+            var ReportData = ReportsObj.GetDepositAcknowledgmentReport(filteredFields);
+            var reportDocument = new DepositAcknowledgmentReport();
+
+            string BranchIDFieldName = nameof(DepositAcknowledgmentReportTable.BranchID);
+            string branchNameFieldName = nameof(DepositAcknowledgmentReportTable.BranchCity);
+            return GetPDFReportStream(ReportData, reportDocument, BranchIDFieldName, branchNameFieldName, filteredFields, ReportFileName.DepoistAcknowledgmentReport);
+        }
         public FileStreamModel GetSettlementReportPDF(FilteredFields filteredFields)
         {
             ReportFunctions.CheckfilteredFieldsForReplenishment(filteredFields);

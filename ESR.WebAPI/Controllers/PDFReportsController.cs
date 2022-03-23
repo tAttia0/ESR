@@ -256,6 +256,32 @@ namespace ESR.WebAPI.Controllers
         }
 
         [HttpGet]
+        [Route(ControllerName.ReportsPDF + "/" + nameof(GetDepositAcknowledgmentReport))]
+        [ResponseType(typeof(Stream))]
+        public IHttpActionResult GetDepositAcknowledgmentReport([FromUri] FilteredFields filteredFields)
+        {
+            if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
+            CurrentUserScreenName = "DEPOSIT ACKNOWLEDGMENT REPORT";
+            //if (CurrentUserScreen == null) return Unauthorized();
+
+            try
+            {
+
+                FileStreamModel streamPDF = ObjReplenishmentPDF_DAL.GetDepositAcknowledgmentReportPDF(filteredFields);
+
+                SetResponse(streamPDF);
+                if (streamPDF == null) return StatusCode(HttpStatusCode.NoContent); else return Ok(HttpContext.Current.Response.OutputStream);
+            }
+
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
+
+        [HttpGet]
         [Route(ControllerName.ReportsPDF + "/GetEarlyLateSettlementReport")]
         [ResponseType(typeof(Stream))]
         public IHttpActionResult GetEarlyLateSettlementReport([FromUri] FilteredFields filteredFields)

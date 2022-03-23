@@ -146,6 +146,55 @@ namespace ESR.DAL.Reports.Context
             return bulkAcknowledgmentReportRows;
         }
 
+        public ICollection<DepositAcknowledgmentReportTable> GetDepositAcknowledgmentReport(FilteredFields filteredFields)
+        {
+            List<ATMDeposit> depositCashRows = db.Set<ATMDeposit>()
+                .Include(nameof(ATMDeposit.atmDepositMediaType))
+                .Include(nameof(ATMDeposit.aTM))
+                .Include(nameof(ATMDeposit.aTM) + "." + nameof(ATMDeposit.aTM.Branch))
+                .Include(nameof(ATMDeposit.aTM) + "." + nameof(ATMDeposit.aTM.Branch) + "." + nameof(ATMDeposit.aTM.Branch.CIT))
+                .Include(nameof(ATMDeposit.aTM) + "." + nameof(ATMDeposit.aTM.Branch) + "." + nameof(ATMDeposit.aTM.Branch.Bank))
+                .ToList()
+                .Where(WhereRow => filteredFields.BranchIDs.Any(BranchIDRow => BranchIDRow == WhereRow.aTM.BranchID))
+                .ToList();
+
+            if (filteredFields.WorkingDay == default)
+            {
+                if (filteredFields.FromDate != default)
+                    depositCashRows = depositCashRows.Where(WhereRow => WhereRow.SettleDate.Date >= filteredFields.FromDate.Date).ToList();
+
+                if (filteredFields.ToDate != default)
+                    depositCashRows = depositCashRows.Where(WhereRow => WhereRow.SettleDate.Date <= filteredFields.ToDate.Date).ToList();
+            }
+            else
+                depositCashRows = depositCashRows.Where(x => x.vaultRecapDate.GetValueOrDefault().ToString("yyyyMMdd") == filteredFields.WorkingDay.ToString("yyyyMMdd")).ToList();
+
+            List<DepositAcknowledgmentReportTable> depositAcknowledgmentReportRows = depositCashRows
+                .SelectMany(ParentRow => ParentRow.atmDepositMediaType, (ParentRow, ChiledRow) => new DepositAcknowledgmentReportTable
+                {
+                    BankID = ParentRow.aTM.Branch.BankID,
+                    BankName = ParentRow.aTM.Branch.Bank.BankName,
+                    CITName = ParentRow.aTM.Branch.CIT.CITName,
+                    BranchID = ParentRow.aTM.BranchID,
+                    BranchCity = ParentRow.aTM.Branch.BranchName,
+                    FromDate = GetValueOrDefaultDate(filteredFields.FromDate),
+                    ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
+                    VaultRecapDate = GetValueOrDefaultDate(ParentRow.vaultRecapDate.GetValueOrDefault()),
+
+                    SettleDate = GetValueOrDefaultDate(ParentRow.SettleDate),
+                    BagNumber = ParentRow.BagNumber,
+                    ATMID = ParentRow.ATMID,
+                    TicketAmount = ParentRow.TicketAmount,
+                    DepositAmount = ParentRow.ATMDepositMediaTypeTotal,
+                    AmountOver = ParentRow.AmountOver,
+                    AmountShort = ParentRow.AmountShort,
+                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue,
+                    MediaValue = ChiledRow.MediaValue,                     
+                })
+                .ToList();
+
+            return depositAcknowledgmentReportRows;
+        }
         private List<Replenishment> BaseGetSettlementReport(FilteredFields filteredFields, bool ForXMLReport = false)
         {
             var ReplenishmentRows = GetReplenishmentRows(filteredFields, ForXMLReport);

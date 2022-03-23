@@ -143,6 +143,19 @@ namespace ESR.DAL.Reports.Models
     }
 
     [NotMapped]
+    public partial class DepositAcknowledgmentReportTable : ReportHeader
+    {
+        public string SettleDate { get; set; }
+        public string BagNumber { get; set; }
+        public string ATMID { get; set; }
+        public decimal TicketAmount { get; set; }
+        public decimal DepositAmount { get; set; }
+        public decimal AmountOver { get; set; }
+        public decimal AmountShort { get; set; }
+        public decimal MediaTypeCodeCurrency { get; set; }
+        public decimal MediaValue { get; set; }
+    }
+    [NotMapped]
     public partial class EarlyLateSettlementReportTable : ReportHeader
     {
         public string ScheduledDate { get; set; }
