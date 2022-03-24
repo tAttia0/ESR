@@ -118,6 +118,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ContextBase.cs" />
+    <Compile Include="DataSet1.cs">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
     <Compile Include="ESRContext.cs" />
     <Compile Include="Functions\ATMDepositFiles.cs" />
     <Compile Include="Functions\CommonFunctions.cs" />
@@ -223,7 +231,7 @@
     <Compile Include="Tables\Replenishment_DAL.cs" />
     <Compile Include="Tables\TransferCategory_DAL.cs" />
     <Compile Include="Reports\Context\XMLReports_DAL.cs" />
-    <Compile Include="Reports\XMLResource.Designer.cs">
+    <Compile Include="Reports\Models\XMLResource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>XMLResource.resx</DependentUpon>
@@ -244,6 +252,17 @@
   <ItemGroup>
     <None Include=".editorconfig" />
     <None Include="App.config" />
+    <None Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -307,7 +326,7 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>VaultRecapReport.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\XMLResource.resx">
+    <EmbeddedResource Include="Reports\Models\XMLResource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>XMLResource.Designer.cs</LastGenOutput>
     </EmbeddedResource>

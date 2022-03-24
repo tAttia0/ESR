@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DataSet1" targetNamespace="http://tempuri.org/DataSet1.xsd" xmlns:mstns="http://tempuri.org/DataSet1.xsd" xmlns="http://tempuri.org/DataSet1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DataSet1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DataSet1" msprop:Generator_UserDSName="DataSet1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DepositAcknowledgmentReportTable" msprop:Generator_TableClassName="DepositAcknowledgmentReportTableDataTable" msprop:Generator_TableVarName="tableDepositAcknowledgmentReportTable" msprop:Generator_TablePropName="DepositAcknowledgmentReportTable" msprop:Generator_RowDeletingName="DepositAcknowledgmentReportTableRowDeleting" msprop:Generator_RowChangingName="DepositAcknowledgmentReportTableRowChanging" msprop:Generator_RowEvHandlerName="DepositAcknowledgmentReportTableRowChangeEventHandler" msprop:Generator_RowDeletedName="DepositAcknowledgmentReportTableRowDeleted" msprop:Generator_UserTableName="DepositAcknowledgmentReportTable" msprop:Generator_RowChangedName="DepositAcknowledgmentReportTableRowChanged" msprop:Generator_RowEvArgName="DepositAcknowledgmentReportTableRowChangeEvent" msprop:Generator_RowClassName="DepositAcknowledgmentReportTableRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BankID" msprop:Generator_ColumnVarNameInTable="columnBankID" msprop:Generator_ColumnPropNameInRow="BankID" msprop:Generator_ColumnPropNameInTable="BankIDColumn" msprop:Generator_UserColumnName="BankID" type="xs:string" minOccurs="0" />
+              <xs:element name="BankName" msprop:Generator_ColumnVarNameInTable="columnBankName" msprop:Generator_ColumnPropNameInRow="BankName" msprop:Generator_ColumnPropNameInTable="BankNameColumn" msprop:Generator_UserColumnName="BankName" type="xs:string" minOccurs="0" />
+              <xs:element name="CITName" msprop:Generator_ColumnVarNameInTable="columnCITName" msprop:Generator_ColumnPropNameInRow="CITName" msprop:Generator_ColumnPropNameInTable="CITNameColumn" msprop:Generator_UserColumnName="CITName" type="xs:string" minOccurs="0" />
+              <xs:element name="BranchID" msprop:Generator_ColumnVarNameInTable="columnBranchID" msprop:Generator_ColumnPropNameInRow="BranchID" msprop:Generator_ColumnPropNameInTable="BranchIDColumn" msprop:Generator_UserColumnName="BranchID" type="xs:string" minOccurs="0" />
+              <xs:element name="BranchCity" msprop:Generator_ColumnVarNameInTable="columnBranchCity" msprop:Generator_ColumnPropNameInRow="BranchCity" msprop:Generator_ColumnPropNameInTable="BranchCityColumn" msprop:Generator_UserColumnName="BranchCity" type="xs:string" minOccurs="0" />
+              <xs:element name="FromDate" msprop:Generator_ColumnVarNameInTable="columnFromDate" msprop:Generator_ColumnPropNameInRow="FromDate" msprop:Generator_ColumnPropNameInTable="FromDateColumn" msprop:Generator_UserColumnName="FromDate" type="xs:string" minOccurs="0" />
+              <xs:element name="ToDate" msprop:Generator_ColumnVarNameInTable="columnToDate" msprop:Generator_ColumnPropNameInRow="ToDate" msprop:Generator_ColumnPropNameInTable="ToDateColumn" msprop:Generator_UserColumnName="ToDate" type="xs:string" minOccurs="0" />
+              <xs:element name="VaultRecapDate" msprop:Generator_ColumnVarNameInTable="columnVaultRecapDate" msprop:Generator_ColumnPropNameInRow="VaultRecapDate" msprop:Generator_ColumnPropNameInTable="VaultRecapDateColumn" msprop:Generator_UserColumnName="VaultRecapDate" type="xs:string" minOccurs="0" />
+              <xs:element name="SettleDate" msprop:Generator_ColumnVarNameInTable="columnSettleDate" msprop:Generator_ColumnPropNameInRow="SettleDate" msprop:Generator_ColumnPropNameInTable="SettleDateColumn" msprop:Generator_UserColumnName="SettleDate" type="xs:string" minOccurs="0" />
+              <xs:element name="BagNumber" msprop:Generator_ColumnVarNameInTable="columnBagNumber" msprop:Generator_ColumnPropNameInRow="BagNumber" msprop:Generator_ColumnPropNameInTable="BagNumberColumn" msprop:Generator_UserColumnName="BagNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="ATMID" msprop:Generator_ColumnVarNameInTable="columnATMID" msprop:Generator_ColumnPropNameInRow="ATMID" msprop:Generator_ColumnPropNameInTable="ATMIDColumn" msprop:Generator_UserColumnName="ATMID" type="xs:string" minOccurs="0" />
+              <xs:element name="TicketAmount" msprop:Generator_ColumnVarNameInTable="columnTicketAmount" msprop:Generator_ColumnPropNameInRow="TicketAmount" msprop:Generator_ColumnPropNameInTable="TicketAmountColumn" msprop:Generator_UserColumnName="TicketAmount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DepositAmount" msprop:Generator_ColumnVarNameInTable="columnDepositAmount" msprop:Generator_ColumnPropNameInRow="DepositAmount" msprop:Generator_ColumnPropNameInTable="DepositAmountColumn" msprop:Generator_UserColumnName="DepositAmount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmountOver" msprop:Generator_ColumnVarNameInTable="columnAmountOver" msprop:Generator_ColumnPropNameInRow="AmountOver" msprop:Generator_ColumnPropNameInTable="AmountOverColumn" msprop:Generator_UserColumnName="AmountOver" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AmountShort" msprop:Generator_ColumnVarNameInTable="columnAmountShort" msprop:Generator_ColumnPropNameInRow="AmountShort" msprop:Generator_ColumnPropNameInTable="AmountShortColumn" msprop:Generator_UserColumnName="AmountShort" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MediaTypeCodeCurrency" msprop:Generator_ColumnVarNameInTable="columnMediaTypeCodeCurrency" msprop:Generator_ColumnPropNameInRow="MediaTypeCodeCurrency" msprop:Generator_ColumnPropNameInTable="MediaTypeCodeCurrencyColumn" msprop:Generator_UserColumnName="MediaTypeCodeCurrency" type="xs:string" minOccurs="0" />
+              <xs:element name="MediaValue" msprop:Generator_ColumnVarNameInTable="columnMediaValue" msprop:Generator_ColumnPropNameInRow="MediaValue" msprop:Generator_ColumnPropNameInTable="MediaValueColumn" msprop:Generator_UserColumnName="MediaValue" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

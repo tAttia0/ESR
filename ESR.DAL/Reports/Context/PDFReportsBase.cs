@@ -13,6 +13,7 @@ namespace ESR.DAL.Reports.Context
     {
         public Stream GenerateReport(ReportDocument reportDocument, DataTable reportDataTable, CrystalDecisions.Shared.ExportFormatType exportFormatType)
         {
+            //reportDocument.Database.Tables[0].SetDataSource(reportDataTable);
             reportDocument.SetDataSource(reportDataTable);
             reportDocument.Refresh();
             

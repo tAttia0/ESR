@@ -32,14 +32,27 @@ namespace ESR.DAL.ProcessUploadedFiles
                 {
                     IRow row = sheet1.GetRow(RowNumber);
 
-                    if (row is null) continue;
+                    RejectedExcelSheetRow RejectedATMRow = new RejectedExcelSheetRow();
+                    RejectedATMRow.Reason = new List<string>();
+                    RejectedATMRow.RowNumber = RowNumber + 1;
+
+                    if (row is null)
+                    {
+                        RejectedATMRow.Reason.Add("the row is empty.");
+                        RejectedATMList.Add(RejectedATMRow);
+                        continue;
+                    }
 
                     string ATMID = row.GetCell(7)?.ToString();
 
                     if (string.IsNullOrEmpty(ATMID)) continue;
 
-                    RejectedExcelSheetRow RejectedATMRow = new RejectedExcelSheetRow();
-                    RejectedATMRow.Reason = new List<string>();
+                    if (string.IsNullOrEmpty(ATMID))
+                    {
+                        RejectedATMRow.Reason.Add("The ATM cell is empty.");
+                        RejectedATMList.Add(RejectedATMRow);
+                        continue;
+                    }
 
                     ExcelFileColumns excelFileColumns = new ExcelFileColumns()
                     {
@@ -54,7 +67,6 @@ namespace ESR.DAL.ProcessUploadedFiles
 
 
                     RejectedATMRow.ATMID = ATMID;
-                    RejectedATMRow.RowNumber = RowNumber + 1;
 
                     CheckFields(excelFileColumns, ref RejectedATMRow);
 
