@@ -2,6 +2,7 @@
 using ESR.DAL.Reports.Models;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace ESR.DAL.Reports.Context
@@ -285,6 +286,7 @@ namespace ESR.DAL.Reports.Context
 
             foreach (var ReplenishmentRow in ReplenishmentRows)
             {
+                
                 XMLSettlementReportTable XMLSettlementReportItem = new XMLSettlementReportTable()
                 {
                     CashVendorName = ReplenishmentRow.ReplenishmentControl.Branch.CIT.CITName,
@@ -327,14 +329,14 @@ namespace ESR.DAL.Reports.Context
                     Media media = new Media()
                     {
                         TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
-                        Text = ReplenishmentCassetteItem.ReplenishedValue.ToString()
+                        Text = ReplenishmentCassetteItem.ReplenishedValue.GetValueOrDefault(0).ToString()
                     };
 
                     XMLSettlementReportItem.ReplenishmentMedia.MEDIA.Add(media);
                     media = new Media()
                     {
                         TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
-                        Text = ReplenishmentCassetteItem.ResidualValue.ToString()
+                        Text = ReplenishmentCassetteItem.ResidualValue.GetValueOrDefault(0).ToString()
                     };
 
                     XMLSettlementReportItem.ResidualMedia.MEDIA.Add(media);

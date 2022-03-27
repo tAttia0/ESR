@@ -61,14 +61,17 @@ namespace ESR.DAL.Reports.Context
             XmlSerializer serializer = new XmlSerializer(ReportType);
 
             Stream reportStream = new MemoryStream();
-            XmlWriterSettings settings = new XmlWriterSettings();
-            settings.Indent = true;
-            settings.IndentChars = "";
-            settings.OmitXmlDeclaration = false;
-            settings.NewLineOnAttributes = false;
-            settings.DoNotEscapeUriAttributes = false;
-            settings.WriteEndDocumentOnClose = true;
-            settings.ConformanceLevel = ConformanceLevel.Document;
+            XmlWriterSettings settings = new XmlWriterSettings()
+            {
+                Indent = true,
+                IndentChars = "",
+                OmitXmlDeclaration = true,
+                NewLineOnAttributes = false,
+                DoNotEscapeUriAttributes = false,
+                WriteEndDocumentOnClose = true,
+                ConformanceLevel = ConformanceLevel.Document,
+                
+            };
 
             XmlWriter writer = XmlWriter.Create(reportStream, settings);
 
