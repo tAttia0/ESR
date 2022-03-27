@@ -17,8 +17,8 @@ namespace ESR.BOL.Tables
         [Key, Range(1, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        [Display(Name = "Media Type value")]
-        public decimal MediaTypeValue { get; set; }
+        [Display(Name = "Currency Note")]
+        public decimal CurrencyNote { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Requested Value")]
@@ -68,37 +68,37 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Requested Note Amount")]
-        public decimal RequestedNoteAmount => MediaTypeValue == 0 ? 0 : RequestedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal RequestedNoteAmount => CurrencyNote == 0 ? 0 : RequestedValue.GetValueOrDefault(0) / CurrencyNote;
 
         [NotMapped]
         [Display(Name = "Replenished Note Amount")]
-        public decimal ReplenishedNoteAmount => MediaTypeValue == 0 ? 0 : ReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal ReplenishedNoteAmount => CurrencyNote == 0 ? 0 : ReplenishedValue.GetValueOrDefault(0) / CurrencyNote;
 
         [NotMapped]
         [Display(Name = "Residual Note Amount")]
-        public decimal ResidualNoteAmount => MediaTypeValue == 0 ? 0 : ResidualValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal ResidualNoteAmount => CurrencyNote == 0 ? 0 : ResidualValue.GetValueOrDefault(0) / CurrencyNote;
 
         [NotMapped]
         [Display(Name = "Adjustment Replenished Note Amount")]
-        public decimal AdjustmentReplenishedNoteAmount => MediaTypeValue == 0 ? 0 : AdjustmentReplenishedValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal AdjustmentReplenishedNoteAmount => CurrencyNote == 0 ? 0 : AdjustmentReplenishedValue.GetValueOrDefault(0) / CurrencyNote;
 
         [NotMapped]
         [Display(Name = "Adjusted Residual Note Amount")]
-        public decimal AdjustedResidualNoteAmount => MediaTypeValue == 0 ? 0 : AdjustmentResidualValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal AdjustedResidualNoteAmount => CurrencyNote == 0 ? 0 : AdjustmentResidualValue.GetValueOrDefault(0) / CurrencyNote;
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if ((RequestedNoteAmount % 1) != 0)
-                yield return new ValidationResult("Requested Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(RequestedNoteAmount) });
+                yield return new ValidationResult("Requested Note Amount Should be integer for Currency Note " + CurrencyNote, new[] { nameof(RequestedNoteAmount) });
 
             if ((ReplenishedNoteAmount % 1) != 0)
-                yield return new ValidationResult("Replenished Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(ReplenishedNoteAmount) });
+                yield return new ValidationResult("Replenished Note Amount Should be integer for Currency Note " + CurrencyNote, new[] { nameof(ReplenishedNoteAmount) });
 
             if ((ResidualNoteAmount % 1) != 0)
-                yield return new ValidationResult("Residual Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(ResidualNoteAmount) });
+                yield return new ValidationResult("Residual Note Amount Should be integer for Currency Note " + CurrencyNote, new[] { nameof(ResidualNoteAmount) });
 
             if ((AdjustmentReplenishedNoteAmount % 1) != 0)
-                yield return new ValidationResult("Adjusted Note Amount Should be integer for media value " + MediaTypeValue, new[] { nameof(AdjustmentReplenishedNoteAmount) });
+                yield return new ValidationResult("Adjusted Note Amount Should be integer for Currency Note " + CurrencyNote, new[] { nameof(AdjustmentReplenishedNoteAmount) });
         }
     }
 }

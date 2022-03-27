@@ -17,8 +17,8 @@ namespace ESR.BOL.Tables
 
         [Key]
         [Column(Order = 1)]
-        [Display(Name = "Media Type value")]
-        public decimal MediaTypeValue { get; set; }
+        [Display(Name = "Currency Note")]
+        public decimal CurrencyNote { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Scheduled Value")]
@@ -26,16 +26,16 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Scheduled Note Amount")]
-        public decimal ScheduledNoteAmount => MediaTypeValue == 0 ? 0 : ScheduledValue.GetValueOrDefault(0) / MediaTypeValue;
+        public decimal ScheduledNoteAmount => CurrencyNote == 0 ? 0 : ScheduledValue.GetValueOrDefault(0) / CurrencyNote;
 
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if ((ScheduledValue % 1) != 0 || ScheduledValue <= 0)
-                yield return new ValidationResult("Scheduled Value (" + ScheduledValue + ") for Media Type Value (" + MediaTypeValue + ") Should be integer and greater than zero");
+                yield return new ValidationResult("Scheduled Value (" + ScheduledValue + ") for Currency Note (" + CurrencyNote + ") Should be integer and greater than zero");
 
-            if (MediaTypeValue <= 0 )
-                yield return new ValidationResult("Media Type Value (" + MediaTypeValue + ") for Scheduled Value(" + ScheduledValue + ") Should be greater than zero");
+            if (CurrencyNote <= 0 )
+                yield return new ValidationResult("Currency Note (" + CurrencyNote + ") for Scheduled Value(" + ScheduledValue + ") Should be greater than zero");
         }
     }
 }

@@ -38,10 +38,10 @@ namespace ESR.DAL.ProcessUploadedFiles
     public class ExcelFileMediaType
     {
         public bool ProceedMediaType { get; set; }
+        public decimal CurrencyNote { get; set; }
         public string MediaTypeValueText { get; set; }
         public string ScheduledValueText { get; set; }
 
-        public byte MediaTypeValue { get; set; }
         public decimal ScheduledValue { get; set; }
     }
     public class ExcelFileColumns

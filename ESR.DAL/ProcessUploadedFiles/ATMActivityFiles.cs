@@ -114,7 +114,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempCounter])
+                                .Where(x => x.CurrencyNote == CommonFunctions.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
@@ -223,7 +223,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         {
                             ReplenishedValuesIsZero = false;
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempReplenishedValueCounter])
+                                .Where(x => x.CurrencyNote == CommonFunctions.MediaTypeValues[TempReplenishedValueCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette == default)
@@ -321,7 +321,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         if (ResidualValueItem > 0)
                         {
                             ReplenishmentCassette replenishmentCassette = replenishmentCassettes
-                                .Where(x => x.MediaTypeValue == CommonFunctions.MediaTypeValues[TempCounter])
+                                .Where(x => x.CurrencyNote == CommonFunctions.MediaTypeValues[TempCounter])
                                 .FirstOrDefault();
 
                             if (replenishmentCassette != default)

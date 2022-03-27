@@ -8,7 +8,7 @@ namespace ESR.DAL.Tables
     {
         public override IEnumerable<MediaTypeValue> GetAll()
         {
-            return base.GetAll().OrderBy(x => x.MediaValue);
+            return base.GetAll().OrderBy(x => x.CurrencyNote);
         }
     }
 }

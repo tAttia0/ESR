@@ -64,10 +64,10 @@ namespace ESR.DAL.ProcessUploadedFiles
                         NoOfMediaType = row.GetCell(22)?.ToString(),
                         MediaType = new List<ExcelFileMediaType>()
                         {
-                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(23)?.ToString(), ScheduledValueText = row.GetCell(24)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 },
-                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(25)?.ToString(), ScheduledValueText = row.GetCell(26)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 },
-                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(27)?.ToString(), ScheduledValueText = row.GetCell(28)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 },
-                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(29)?.ToString(), ScheduledValueText = row.GetCell(30)?.ToString(), ProceedMediaType = false, MediaTypeValue = 0, ScheduledValue = 0 }
+                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(23)?.ToString(), ScheduledValueText = row.GetCell(24)?.ToString(), ProceedMediaType = false, CurrencyNote = 0, ScheduledValue = 0 },
+                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(25)?.ToString(), ScheduledValueText = row.GetCell(26)?.ToString(), ProceedMediaType = false, CurrencyNote = 0, ScheduledValue = 0 },
+                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(27)?.ToString(), ScheduledValueText = row.GetCell(28)?.ToString(), ProceedMediaType = false, CurrencyNote = 0, ScheduledValue = 0 },
+                            new ExcelFileMediaType() { MediaTypeValueText = row.GetCell(29)?.ToString(), ScheduledValueText = row.GetCell(30)?.ToString(), ProceedMediaType = false, CurrencyNote = 0, ScheduledValue = 0 }
                         }
                     };
 
@@ -222,7 +222,7 @@ namespace ESR.DAL.ProcessUploadedFiles
             else if (scheduledValue == 0)
                 rejectedATMRow.Reason.Add(MediaNumber + " media Type value column is equal to zero");
 
-            mediaType.MediaTypeValue = mediaTypeValue;
+            mediaType.CurrencyNote = mediaTypeValue;
             mediaType.ScheduledValue = scheduledValue;
 
 
@@ -263,7 +263,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                     ReplenishmentCassetteRows.Add(new ReplenishmentCassette()
                     {
                         ReplenishmentNo = ReplenishmentNo,
-                        MediaTypeValue = ATMscheduledCassetteItem.MediaTypeValue,
+                        CurrencyNote = ATMscheduledCassetteItem.CurrencyNote,
                         RequestedValue = ATMscheduledCassetteItem.ScheduledValue
                     });
                 }
@@ -330,12 +330,12 @@ namespace ESR.DAL.ProcessUploadedFiles
             List<ATMscheduledCassette> ATMscheduledCassettes = new List<ATMscheduledCassette>();
             foreach (var mediaType in mediaTypes)
             {
-                if (mediaType.MediaTypeValue != 0 && mediaType.ScheduledValue != 0)
+                if (mediaType.CurrencyNote != 0 && mediaType.ScheduledValue != 0)
                 {
                     ATMscheduledCassettes.Add(new ATMscheduledCassette()
                     {
                         ATMID = ATMRow.ATMID,
-                        MediaTypeValue = mediaType.MediaTypeValue,
+                        CurrencyNote = mediaType.CurrencyNote,
                         ScheduledValue = mediaType.ScheduledValue
                     });
                 }

@@ -68,7 +68,7 @@ namespace ESR.DAL.Functions
                             ATMDepositMediaType atmDepositMediaType = new ATMDepositMediaType()
                             {
                                 ATMDepositNo = ATMDepositNo,
-                                MediaTypeValue = MediaTypeValues[i],
+                                CurrencyNote = MediaTypeValues[i],
                                 MediaValue = MediaValue[i]
                             };
                             atmDepositMediaTypes.Add(atmDepositMediaType);

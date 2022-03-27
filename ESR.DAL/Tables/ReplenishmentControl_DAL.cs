@@ -59,7 +59,7 @@ namespace ESR.DAL.Tables
 
             foreach (var item in row.Replenishment)
             {
-                item.ReplenishmentCassette = item.ReplenishmentCassette.OrderBy(x => x.MediaTypeValue).ToList();
+                item.ReplenishmentCassette = item.ReplenishmentCassette.OrderBy(x => x.CurrencyNote).ToList();
             }
 
             return row;
@@ -300,7 +300,7 @@ namespace ESR.DAL.Tables
                     ReplenishmentCassette replenishmentCassette = new ReplenishmentCassette()
                     {
                         ReplenishmentNo = ReplenishmentNoCounter,
-                        MediaTypeValue = ATMscheduledCassetteItem.MediaTypeValue,
+                        CurrencyNote = ATMscheduledCassetteItem.CurrencyNote,
                         RequestedValue = ATMscheduledCassetteItem.ScheduledValue
                     };
                     replenishmentCassettes.Add(replenishmentCassette);

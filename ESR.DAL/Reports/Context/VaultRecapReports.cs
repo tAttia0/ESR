@@ -49,7 +49,7 @@ namespace ESR.DAL.Reports.Context
                     ToDate = GetValueOrDefaultDate(filteredFields.ToDate),
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
 
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     BeginBalanceValue = ChiledRow.BeginningBulkCashPositionValue,
                     CashIn = ChiledRow.InboundBulkPlusValue,
                     CashOut = ChiledRow.OutboundBulkMinusValue,
@@ -131,7 +131,7 @@ namespace ESR.DAL.Reports.Context
                     VaultRecapID = "",
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
                     AdjNotification = "",
-                    MediaType = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaType = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     BeginningCash = ChiledRow.BeginningBulkCashPositionValue.ToString(),
                     AdjustmentPlus = ChiledRow.AdjustmentPlusValue.ToString(),
                     AdjustmentMinus = ChiledRow.AdjustmentMinusValue.ToString(),

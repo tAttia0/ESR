@@ -16,8 +16,8 @@ namespace ESR.BOL.Tables
         [Key]
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        [Display(Name = "Media Type")]
-        public decimal MediaTypeValue { get; set; }
+        [Display(Name = "Currency Note")]
+        public decimal CurrencyNote { get; set; }
 
         //[Column(TypeName = "money")]
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
@@ -30,7 +30,7 @@ namespace ESR.BOL.Tables
 
         [NotMapped]
         [Display(Name = "Note Amount")]
-        public decimal ValueNoteAmount => MediaTypeValue == 0 ? 0 : MediaValue / MediaTypeValue;
+        public decimal ValueNoteAmount => CurrencyNote == 0 ? 0 : MediaValue / CurrencyNote;
 
 
 
@@ -40,10 +40,10 @@ namespace ESR.BOL.Tables
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if ((MediaValue % 1) != 0 || MediaValue <= 0)
-                yield return new ValidationResult("Media Value (" + MediaValue + ") for Media Type Value (" + MediaTypeValue + ") Should be integer and greater than zero");
+                yield return new ValidationResult("Media Value (" + MediaValue + ") for Currency Note (" + CurrencyNote + ") Should be integer and greater than zero");
 
-            if (MediaTypeValue <= 0)
-                yield return new ValidationResult("Media Type Value (" + MediaTypeValue + ") for Scheduled Value(" + MediaValue + ") Should be greater than zero");
+            if (CurrencyNote <= 0)
+                yield return new ValidationResult("Currency Note (" + CurrencyNote + ") for Scheduled Value(" + MediaValue + ") Should be greater than zero");
         }
 
     }

@@ -85,7 +85,7 @@ namespace ESR.DAL.Reports.Context
                     ReplenishmentDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     AdjustmentDate = GetValueOrDefaultDate(ParentRow.vaultRecapAdjustmentDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     Comments = ChiledRow.AdjustmentComments,
                     ReplenishmentValueAdjustment = ChiledRow.AdjustmentReplenishedValue.GetValueOrDefault(0),
                     ReplenishmentResidualAdjustment = ChiledRow.AdjustmentResidualValue.GetValueOrDefault(0)
@@ -136,7 +136,7 @@ namespace ESR.DAL.Reports.Context
                     CurrencySourceOrDestination = ParentRow.SourceDestination,
                     SourceOrDestinationLocation = ParentRow.Branch.BranchName,
                     TransferCode = ParentRow.TransferCode == true ? "Out" : "In",
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     CashIn = ChiledRow.CashIn,
                     CashOut = ChiledRow.CashOut,
                     TransferCategory = ParentRow.TransferCategoryDescription
@@ -188,7 +188,7 @@ namespace ESR.DAL.Reports.Context
                     DepositAmount = ParentRow.ATMDepositMediaTypeTotal,
                     AmountOver = ParentRow.AmountOver,
                     AmountShort = ParentRow.AmountShort,
-                    MediaTypeCodeCurrency = ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = ChiledRow.CurrencyNote,
                     MediaValue = ChiledRow.MediaValue,                     
                 })
                 .ToList();
@@ -262,7 +262,7 @@ namespace ESR.DAL.Reports.Context
                     AdjustmentDate = GetValueOrDefaultDate(ParentRow.vaultRecapAdjustmentDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     ReplenishmentType = ParentRow.ReplenishmentType.Description,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     BeginBalanceValue = ParentRow.BeginBalanceValue.GetValueOrDefault(0),
@@ -326,14 +326,14 @@ namespace ESR.DAL.Reports.Context
                 {
                     Media media = new Media()
                     {
-                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.MediaTypeValue,
+                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
                         Text = ReplenishmentCassetteItem.ReplenishedValue.ToString()
                     };
 
                     XMLSettlementReportItem.ReplenishmentMedia.MEDIA.Add(media);
                     media = new Media()
                     {
-                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.MediaTypeValue,
+                        TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
                         Text = ReplenishmentCassetteItem.ResidualValue.ToString()
                     };
 
@@ -400,7 +400,7 @@ namespace ESR.DAL.Reports.Context
                     ActualDate = GetValueOrDefaultDate(ParentRow.SettlementDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     DifferentDays = GetDifferentDaysString(ParentRow.DifferentDays)
                 })
@@ -428,7 +428,7 @@ namespace ESR.DAL.Reports.Context
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     RequestedValue = ChiledRow.RequestedValue.GetValueOrDefault(0),
                     Dayslate = GetDifferentDaysString(ParentRow.DaysLate)
                 })
@@ -455,7 +455,7 @@ namespace ESR.DAL.Reports.Context
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     RequestedValue = ChiledRow.RequestedValue.GetValueOrDefault(0)
                 })
                 .ToList();
@@ -483,11 +483,11 @@ namespace ESR.DAL.Reports.Context
                     VRDate = GetValueOrDefaultDate(ParentRow.vaultRecapDate.GetValueOrDefault()),
                     ATMID = ParentRow.ATMID,
                     ControlID = ParentRow.ControlID,
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
-                    BeginBalanceValue = ParentRow.BeginBalanceValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    DispenseValue = ParentRow.DispenseValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
-                    EndingBalanceValue = ParentRow.EndingBalanceValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.MediaTypeValue, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.MediaTypeValue)),
+                    BeginBalanceValue = ParentRow.BeginBalanceValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.CurrencyNote, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.CurrencyNote)),
+                    DispenseValue = ParentRow.DispenseValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.CurrencyNote, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.CurrencyNote)),
+                    EndingBalanceValue = ParentRow.EndingBalanceValue.GetValueOrDefault(0) * Decimal.Divide(ChiledRow.CurrencyNote, ParentRow.ReplenishmentCassette.Sum(SumRow => SumRow.CurrencyNote)),
                     ResidualValue = ChiledRow.ResidualValue.GetValueOrDefault(0),
                     OverValue = ParentRow.OverValue,
                     ShortValue = ParentRow.ShortValue
@@ -517,7 +517,7 @@ namespace ESR.DAL.Reports.Context
                     ControlID = ParentRow.ControlID,
                     SettlementDate = GetValueOrDefaultDate(ParentRow.SettlementDate.GetValueOrDefault()),
                     ScheduledDate = GetValueOrDefaultDate(ParentRow.WorkingDay.GetValueOrDefault()),
-                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.MediaTypeValue,
+                    MediaTypeCodeCurrency = MediaTypeSymbol + ChiledRow.CurrencyNote,
                     ScheduledValue = ChiledRow.RequestedValue.GetValueOrDefault(0),
                     ReplenishmentValue = ChiledRow.ReplenishedValue.GetValueOrDefault(0),
                     Difference = ChiledRow.ReplenishedDifference

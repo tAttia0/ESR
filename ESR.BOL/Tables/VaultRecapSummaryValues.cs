@@ -13,9 +13,9 @@ namespace ESR.BOL.Tables
         public int VaultRecapSummaryNo { get; set; }
 
         [Key]
-        [Display(Name = "Media Type")]
+        [Display(Name = "Currency Note")]
         [Column(Order = 1)]
-        public decimal MediaTypeValue { get; set; }
+        public decimal CurrencyNote { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Display(Name = "Beginning Bulk Cash Position")]
@@ -74,13 +74,13 @@ namespace ESR.BOL.Tables
                                             - OutboundBulkMinusValue;
 
             if (!ValidExpectedPhysicalCount)
-                yield return new ValidationResult("Expected Physical Count for media type (" + MediaTypeValue + ") not equal to Beginning Bulk Cash Position + Inbound Bulk + Cash Deposit + Inbound Residual + Adjustment - Adjustment - Outbound Replenishment - Outbound Bulk");
+                yield return new ValidationResult("Expected Physical Count for Currency Note (" + CurrencyNote + ") not equal to Beginning Bulk Cash Position + Inbound Bulk + Cash Deposit + Inbound Residual + Adjustment - Adjustment - Outbound Replenishment - Outbound Bulk");
 
 
             var ValidCashAvailable = ExpectedPhysicalCountValue - EmergencyCashMinusValue - StageCashMinusValue > 0;
 
             if (!ValidCashAvailable)
-                yield return new ValidationResult("Cash Available for media type (" + MediaTypeValue + ") cannot be less than zero.");
+                yield return new ValidationResult("Cash Available for Currency Note (" + CurrencyNote + ") cannot be less than zero.");
         }
     }
 }

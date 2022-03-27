@@ -50,7 +50,7 @@ namespace ESR.DAL.Tables
 
             foreach (var item in rows)
             {
-                item.atmDepositMediaType = item.atmDepositMediaType.OrderBy(x => x.MediaTypeValue).ToList();
+                item.atmDepositMediaType = item.atmDepositMediaType.OrderBy(x => x.CurrencyNote).ToList();
             }
             if (IsAdminUser) return rows;
 
@@ -90,7 +90,7 @@ namespace ESR.DAL.Tables
                 {
                     foreach (var item in row.atmDepositMediaType)
                     {
-                        var MediaTypeRow = db.Set<ATMDepositMediaType>().Find(item.ATMDepositNo, item.MediaTypeValue);
+                        var MediaTypeRow = db.Set<ATMDepositMediaType>().Find(item.ATMDepositNo, item.CurrencyNote);
                         if (MediaTypeRow is null)
                             db.Entry<ATMDepositMediaType>(item).State = System.Data.Entity.EntityState.Added;
                         else
@@ -104,7 +104,7 @@ namespace ESR.DAL.Tables
                 var bulkCashMediaTypes = db.Set<ATMDepositMediaType>().Where(WhereRow => WhereRow.ATMDepositNo == row.ATMDepositNo);
                 foreach (var item in bulkCashMediaTypes)
                 {
-                    if (row.atmDepositMediaType.FirstOrDefault(FirstWhere => FirstWhere.ATMDepositNo == item.ATMDepositNo && FirstWhere.MediaTypeValue == item.MediaTypeValue) == default)
+                    if (row.atmDepositMediaType.FirstOrDefault(FirstWhere => FirstWhere.ATMDepositNo == item.ATMDepositNo && FirstWhere.CurrencyNote == item.CurrencyNote) == default)
                         db.Entry<ATMDepositMediaType>(item).State = System.Data.Entity.EntityState.Deleted;
                 }
                 db.Entry<ATMDeposit>(row).State = System.Data.Entity.EntityState.Modified;
@@ -125,10 +125,10 @@ namespace ESR.DAL.Tables
             foreach (var item in row.atmDepositMediaType)
             {
                 if ((item.MediaValue % 1) != 0 || item.MediaValue <= 0)
-                    throw new Exception("Media Value (" + item.MediaValue + ") for Media Type Value (" + item.MediaTypeValue + ") Should be integer and greater than zero");
+                    throw new Exception("Media Value (" + item.MediaValue + ") for Media Type Value (" + item.CurrencyNote + ") Should be integer and greater than zero");
 
-                if (item.MediaTypeValue <= 0)
-                    throw new Exception("Media Type Value (" + item.MediaTypeValue + ") for Scheduled Value(" + item.MediaValue + ") Should be greater than zero");
+                if (item.CurrencyNote <= 0)
+                    throw new Exception("Media Type Value (" + item.CurrencyNote + ") for Scheduled Value(" + item.MediaValue + ") Should be greater than zero");
 
             }
 

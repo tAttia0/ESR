@@ -8,8 +8,8 @@ namespace ESR.BOL.Tables
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        [Display(Name = "Media Value")]
-        public decimal MediaValue { get; set; }
+        [Display(Name = "Currency Note")]
+        public decimal CurrencyNote { get; set; }
 
         [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Media Value Description")]
