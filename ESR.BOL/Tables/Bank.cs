@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -32,5 +33,9 @@ namespace ESR.BOL.Tables
         [Index(IsUnique = true)]
         [Display(Name = "Bank Zip Code")]
         public string ZipCode { get; set; }
+
+        [ForeignKey(nameof(BankID))]
+        public virtual ICollection<Branch> Branches { get; set; }
+
     }
 }
