@@ -24,6 +24,7 @@ namespace ESR.WebAPI.Controllers
         private TransferCategory_DAL transferCategory_DAL = new TransferCategory_DAL();
         private ReplenishmentType_DAL replenishmentType_DAL = new ReplenishmentType_DAL();
         private MediaTypeValue_DAL mediaTypeValue_DAL = new MediaTypeValue_DAL();
+        private BulkCash_DAL BulkCash_DAL = new BulkCash_DAL(null,false);
 
         [Route(ControllerName.Coding + "/" + nameof(GetBankList))]
         public IHttpActionResult GetBankList()
@@ -104,7 +105,6 @@ namespace ESR.WebAPI.Controllers
             }
         }
 
-
         [Route(ControllerName.Coding + "/" + nameof(GetMediaTypeValueList))]
         public IHttpActionResult GetMediaTypeValueList()
         {
@@ -120,5 +120,22 @@ namespace ESR.WebAPI.Controllers
                 return this.InternalServerError(G_Functions.GetExceptionError(e));
             }
         }
+
+        [Route(ControllerName.Coding + "/" + nameof(GetSourceDestinationAutoCompleteList))]
+        public IHttpActionResult GetSourceDestinationAutoCompleteList()
+        {
+            try
+            {
+                if (G_Functions.IsExpiredToken(Request)) return Unauthorized();
+
+                IEnumerable<string> rows = BulkCash_DAL.GetSourceDestinationAutoCompleteList();
+                if (rows == null || !rows.Any()) return StatusCode(System.Net.HttpStatusCode.NoContent); else return Ok(rows);
+            }
+            catch (System.Exception e)
+            {
+                return this.InternalServerError(G_Functions.GetExceptionError(e));
+            }
+        }
+
     }
 }
