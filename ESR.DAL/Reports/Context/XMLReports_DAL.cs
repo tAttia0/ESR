@@ -65,11 +65,12 @@ namespace ESR.DAL.Reports.Context
             {
                 Indent = true,
                 IndentChars = "",
-                OmitXmlDeclaration = true,
+                OmitXmlDeclaration = false,
                 NewLineOnAttributes = false,
                 DoNotEscapeUriAttributes = false,
                 WriteEndDocumentOnClose = true,
                 ConformanceLevel = ConformanceLevel.Document,
+                Encoding = System.Text.Encoding.GetEncoding(1252)
                 
             };
 

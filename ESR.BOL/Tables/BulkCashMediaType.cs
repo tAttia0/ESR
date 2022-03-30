@@ -58,7 +58,10 @@ namespace ESR.BOL.Tables
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if ((MediaValue % 1) != 0 || MediaValue <= 0)
+            if (ValueNoteAmount % 1 != 0)
+                yield return new ValidationResult("Note Amount (" + ValueNoteAmount + ") for Currency Note (" + CurrencyNote + ") Should be integer.");
+
+            if (MediaValue <= 0)
                 yield return new ValidationResult("Media Value (" + MediaValue + ") for Media Type Value (" + CurrencyNote + ") Should be integer and greater than zero");
 
             if (CurrencyNote <= 0)

@@ -31,8 +31,11 @@ namespace ESR.BOL.Tables
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if ((ScheduledValue % 1) != 0 || ScheduledValue <= 0)
-                yield return new ValidationResult("Scheduled Value (" + ScheduledValue + ") for Currency Note (" + CurrencyNote + ") Should be integer and greater than zero");
+            if (ScheduledNoteAmount % 1 != 0)
+                yield return new ValidationResult("Note Amount (" + ScheduledNoteAmount + ") for Currency Note (" + CurrencyNote + ") Should be integer.");
+
+            if (ScheduledValue <= 0)
+                yield return new ValidationResult("Scheduled Value (" + ScheduledValue + ") for Currency Note (" + CurrencyNote + ") Should be greater than zero");
 
             if (CurrencyNote <= 0 )
                 yield return new ValidationResult("Currency Note (" + CurrencyNote + ") for Scheduled Value(" + ScheduledValue + ") Should be greater than zero");

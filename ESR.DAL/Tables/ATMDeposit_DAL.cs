@@ -122,16 +122,6 @@ namespace ESR.DAL.Tables
         {
             if (row.ATMDepositMediaTypeTotal <= 0) throw new Exception("Total Media Value Should be greater than zero.");
             if (row.atmDepositMediaType == default || row.atmDepositMediaType.Count() == 0) throw new Exception("Please add at least one Media Value.");
-            foreach (var item in row.atmDepositMediaType)
-            {
-                if ((item.MediaValue % 1) != 0 || item.MediaValue <= 0)
-                    throw new Exception("Media Value (" + item.MediaValue + ") for Media Type Value (" + item.CurrencyNote + ") Should be integer and greater than zero");
-
-                if (item.CurrencyNote <= 0)
-                    throw new Exception("Media Type Value (" + item.CurrencyNote + ") for Scheduled Value(" + item.MediaValue + ") Should be greater than zero");
-
-            }
-
         }
 
         private void isVaultRecapClosed(string ATMID, DateTime workingDay)

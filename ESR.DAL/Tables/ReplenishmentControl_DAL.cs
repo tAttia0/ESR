@@ -40,26 +40,27 @@ namespace ESR.DAL.Tables
 
         public override ReplenishmentControl GetByID(object RowID1, object RowID2)
         {
-            //TODO: ajdust order by ReplenishmentCassette
             var rows = db.ReplenishmentControl_DAL
                 .Include(nameof(Replenishment))
                 .Include(nameof(Replenishment) + "." + nameof(ATM))
                 .Include(nameof(Replenishment) + "." + nameof(ReplenishmentType))
                 .Include(nameof(Replenishment) + "." + nameof(ReplenishmentCassette))
                 .Include(nameof(Branch))
-                .Include(nameof(Branch) + "." + nameof(CIT))
-                .Include(nameof(Branch) + "." + nameof(Bank))
+                //.Include(nameof(Branch) + "." + nameof(CIT))
+                //.Include(nameof(Branch) + "." + nameof(Bank))
                 .Where(x => x.Branch.Active == true)
                 .ToList();
 
             if (!IsAdminUser) rows = rows.Where(x => branches.Any(y => y == x.BranchID)).ToList();
 
-
+            
             var row = rows.FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString());
-
+            row.Branch.ATMs = null;
             foreach (var item in row.Replenishment)
             {
                 item.ReplenishmentCassette = item.ReplenishmentCassette.OrderBy(x => x.CurrencyNote).ToList();
+                item.ATM.Branch = null;
+                item.ReplenishmentControl.Branch = null;
             }
 
             return row;
