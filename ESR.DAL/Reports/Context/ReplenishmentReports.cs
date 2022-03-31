@@ -298,7 +298,7 @@ namespace ESR.DAL.Reports.Context
                     VaultRecapID = "",
                     VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
                     SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate.GetValueOrDefault()),
-                    ReplenishmentType = ReplenishmentRow.ReplenishmentType.Description.ToUpper().Substring(1, 1),
+                    ReplenishmentType = ReplenishmentRow.ReplenishmentType.XmlSymbol,
                     ActualCardCount = "0",
                     TicketEnvelopeCount = "",
                     ActualEnvelopeCount = "0",
