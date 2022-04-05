@@ -34,6 +34,8 @@ namespace ESR.BOL.Tables
         [ForeignKey(nameof(ATM))]        
         public string ATMID { get; set; }
 
+        public bool ATMinSchedule { get; set; }
+
         [Range(0, byte.MaxValue, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "Range0_254")]
         [Required]
         [Display(Name = "Replenishment Type")]

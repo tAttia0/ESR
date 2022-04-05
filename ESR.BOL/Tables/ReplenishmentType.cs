@@ -18,7 +18,7 @@ namespace ESR.BOL.Tables
         [Display(Name = "Replenishment Type Description")]
         public string Description { get; set; }
 
-        [StringLength(50, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [StringLength(10, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Index(IsUnique = true)]
         [Display(Name = "Replenishment symbol for XML")]
         public string XmlSymbol { get; set; }

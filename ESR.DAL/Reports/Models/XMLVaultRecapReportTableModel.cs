@@ -57,11 +57,13 @@ namespace ESR.DAL.Reports.Models
 	[NotMapped]
 	[XmlRoot(ElementName = "TRANSFER")]
 	public class Transfer
-	{
+	{		
 		[XmlAttribute(AttributeName = "CATEGORY")]
 		public string Category { get; set; }
+
 		[XmlAttribute(AttributeName = "LOCATION")]
 		public string Location { get; set; }
+		
 		[XmlText]
 		public string Text { get; set; }
 	}

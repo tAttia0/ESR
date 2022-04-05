@@ -323,7 +323,7 @@ namespace ESR.DAL.Reports.Models
         public DateTime? ClosedDate { get; set; }
         public DateTime? PreviousDayClosedDate { get; set; }
         public bool IsAdmin { get; set; }
-        public string Comments { get; set; }
+
         public List<dynamic> PivotTable { get; set; }
     }
 }

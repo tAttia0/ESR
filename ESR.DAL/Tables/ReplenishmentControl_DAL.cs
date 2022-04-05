@@ -311,8 +311,9 @@ namespace ESR.DAL.Tables
                 {
                     ReplenishmentNo = ReplenishmentNoCounter,
                     //ScheduledDate = ScheduledDate,
-                    BranchID = row.BranchID,                    
+                    BranchID = row.BranchID,
                     ATMID = ScheduleATMItem.ATMID,
+                    ATMinSchedule = true,
                     ControlID = row.ControlID,
                     ReplenishmentTypeNo = 3,
                     ReplenishmentCassette = replenishmentCassettes

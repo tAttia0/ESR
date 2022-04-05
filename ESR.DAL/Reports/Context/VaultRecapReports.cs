@@ -1,5 +1,6 @@
 ﻿using ESR.BOL.Tables;
 using ESR.DAL.Reports.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -121,43 +122,40 @@ namespace ESR.DAL.Reports.Context
 
             if (filteredFields.ToDate != default)
                 vaultRecapSummary = vaultRecapSummary.Where(x => x.SavedDate.GetValueOrDefault().Date <= filteredFields.ToDate).ToList();
-            
+
+            foreach (var vaultRecapSummaryItem in vaultRecapSummary)
+            {
+                vaultRecapSummaryItem.vaultRecapSummaryValues = vaultRecapSummaryItem.vaultRecapSummaryValues.OrderBy(x => x.CurrencyNote).ToList();
+            }
+
             List<XMLVaultRecapReportTable> XMLVaultRecapReportList = vaultRecapSummary
                 .SelectMany(ParentRow => ParentRow.vaultRecapSummaryValues, (ParentRow, ChiledRow) => new XMLVaultRecapReportTable
                 {
                     CashVendorName = ParentRow.branch.CIT.CITName,
                     BankID = ParentRow.branch.BankID,
                     CashVendorBranch = ParentRow.branch.BranchName,
-                    VaultRecapID = "",
+                    VaultRecapID = ParentRow.VaultRecapSummaryNo.ToString(),
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
                     AdjNotification = "",
                     MediaType = MediaTypeSymbol + ChiledRow.CurrencyNote,
-                    BeginningCash = ChiledRow.BeginningBulkCashPositionValue.ToString(),
-                    AdjustmentPlus = ChiledRow.AdjustmentPlusValue.ToString(),
-                    AdjustmentMinus = ChiledRow.AdjustmentMinusValue.ToString(),
-                    OutToATM = ChiledRow.OutboundBulkMinusValue.ToString(),
-                    InFromATM = ChiledRow.InboundBulkPlusValue.ToString(),
-                    EndingCash = ChiledRow.ExpectedPhysicalCountValue.ToString(),
-                    EmergencyCash = ChiledRow.EmergencyCashMinusValue.ToString(),
-                    Comments = ParentRow.Comments,
-                    CashDeposit = ChiledRow.CashDepositPlusValue.ToString(),
+                    BeginningCash = GetFormatedValueNumber(ChiledRow.BeginningBulkCashPositionValue, false),
+                    AdjustmentPlus = GetFormatedValueNumber(ChiledRow.AdjustmentPlusValue, false),
+                    AdjustmentMinus = GetFormatedValueNumber(ChiledRow.AdjustmentMinusValue, false),
+                    //
+                    OutToATM = GetFormatedValueNumber(ChiledRow.OutboundReplenishmentMinusValue, false),
+                    InFromATM = GetFormatedValueNumber(ChiledRow.InboundResidualPlusValue, false),
+                    //
+                    EndingCash = GetFormatedValueNumber(ChiledRow.ExpectedPhysicalCountValue, false),
+                    EmergencyCash = GetFormatedValueNumber(ChiledRow.EmergencyCashMinusValue, false),
+                    Comments = "",
+                    CashDeposit = GetFormatedValueNumber(ChiledRow.CashDepositPlusValue, false),
                     InboundTransfers = new InboundTransfers()
                     {
-                        Transfer = new Transfer()
-                        {
-                            Category = "2",
-                            Location = ParentRow.Comments,
-                            Text = ChiledRow.InboundResidualPlusValue.ToString()
-                        }
+                        Transfer = getTransfer(ParentRow.InboundBulkTransferCategoryNo, ParentRow.InboundBulkSourceDestination, ChiledRow.InboundBulkPlusValue)
                     },
                     OutboundTransfers = new OutboundTransfers()
                     {
-                        Transfer = new Transfer()
-                        {
-                            Category = "4",
-                            Location = ParentRow.Comments,
-                            Text = ChiledRow.OutboundReplenishmentMinusValue.ToString()
-                        }
+                        Transfer = getTransfer(ParentRow.OutboundBulkTransferCategoryNo, ParentRow.OutboundBulkSourceDestination, ChiledRow.OutboundBulkMinusValue)
                     }
                 })
                 .ToList();
@@ -168,5 +166,17 @@ namespace ESR.DAL.Reports.Context
 
         }
 
+        private Transfer getTransfer(byte? TransferCategoryNo, string SourceDestination, decimal BulkPlusValue)
+        {
+            if (BulkPlusValue == 0) return null;
+            var Transfer = new Transfer()
+            {
+                Category = TransferCategoryNo.ToString(),
+                Location = GetValueOrEmptyString(SourceDestination),
+                Text = GetFormatedValueNumber(BulkPlusValue, false),
+            };
+
+            return Transfer;
+        }
     }
 }

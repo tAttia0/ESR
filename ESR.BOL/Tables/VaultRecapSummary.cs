@@ -26,8 +26,19 @@ namespace ESR.BOL.Tables
         [Display(Name = "Total number Of Replenished ATMs")]
         public byte NoOfReplenishedATMs { get; set; }
 
-        [StringLength(250, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
-        public string Comments { get; set; }
+        [Display(Name = "Inbound Bulk Transfer Category No")]
+        public byte? InboundBulkTransferCategoryNo { get; set; }
+
+        [Display(Name = "Outbound Bulk Transfer Category No")]
+        public byte? OutboundBulkTransferCategoryNo { get; set; }
+
+        [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Inbound Bulk Source/Destination")]
+        public string InboundBulkSourceDestination { get; set; }
+
+        [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
+        [Display(Name = "Outbound Bulk Source/Destination")]
+        public string OutboundBulkSourceDestination { get; set; }
 
         [Column(TypeName = "date")]
         [Display(Name = "Saved Date")]

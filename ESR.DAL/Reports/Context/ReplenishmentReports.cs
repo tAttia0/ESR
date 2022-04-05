@@ -286,23 +286,24 @@ namespace ESR.DAL.Reports.Context
 
             foreach (var ReplenishmentRow in ReplenishmentRows)
             {
-                
+                ReplenishmentRow.ReplenishmentCassette = ReplenishmentRow.ReplenishmentCassette.OrderBy(x => x.CurrencyNote).ToList();
+
                 XMLSettlementReportTable XMLSettlementReportItem = new XMLSettlementReportTable()
                 {
                     CashVendorName = ReplenishmentRow.ReplenishmentControl.Branch.CIT.CITName,
                     BankID = ReplenishmentRow.ATM.Branch.BankID,
                     ATMID = ReplenishmentRow.ATMID,
                     ControlNumber = ReplenishmentRow.ControlID,
-                    ControlNumberRevision = ReplenishmentRow.ReplenishmentNo.ToString(),
+                    ControlNumberRevision = ReplenishmentRow.ATMinSchedule? "1" : "N21",
                     CashVendorBranch = ReplenishmentRow.ReplenishmentControl.Branch.BranchName,
                     VaultRecapID = "",
                     VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
-                    SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate.GetValueOrDefault()),
+                    SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate),
                     ReplenishmentType = ReplenishmentRow.ReplenishmentType.XmlSymbol,
-                    ActualCardCount = "0",
-                    TicketEnvelopeCount = "",
-                    ActualEnvelopeCount = "0",
-                    Comments = ReplenishmentRow.Comments,
+                    ActualCardCount = XmlZeroValue.ToString(),
+                    TicketEnvelopeCount = XmlZeroValue.ToString(),
+                    ActualEnvelopeCount = XmlZeroValue.ToString(),
+                    Comments = GetValueOrEmptyString(ReplenishmentRow.Comments),
                     AdjustmentOffset = "",
                     AdjustmentComment = "",
                     AdjustmentReplenishmentMedia = "",
@@ -315,12 +316,12 @@ namespace ESR.DAL.Reports.Context
                 {
                     TicketBalance = new TicketBalance()
                     {
-                        TicketBeginBalance = new TicketBeginBalance() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.BeginBalanceValue.GetValueOrDefault(0).ToString() },
-                        TicketDispenseAmt = new TicketDispenseAmt() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.DispenseValue.GetValueOrDefault(0).ToString() },
-                        TicketEndBalance = new TicketEndBalance() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.EndingBalanceValue.GetValueOrDefault(0).ToString() },
-                        OverAmount = new OverAmount() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.OverValue.ToString() },
-                        ShortAmount = new ShortAmount() { CUR = XMLMediaTypeSymbol, Text = ReplenishmentRow.ShortValue.ToString() },
-                        TicketDepositAmount = new TicketDepositAmount() { CUR = XMLMediaTypeSymbol, Text = "0" }
+                        TicketBeginBalance = new TicketBeginBalance() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(ReplenishmentRow.BeginBalanceValue,true) },
+                        TicketDispenseAmt = new TicketDispenseAmt() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(ReplenishmentRow.DispenseValue, true) },
+                        TicketEndBalance = new TicketEndBalance() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(ReplenishmentRow.EndingBalanceValue, true) },
+                        OverAmount = new OverAmount() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(ReplenishmentRow.OverValue, true) },
+                        ShortAmount = new ShortAmount() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(ReplenishmentRow.ShortValue, true) },
+                        TicketDepositAmount = new TicketDepositAmount() { CUR = XMLMediaTypeSymbol, Text = GetFormatedValueNumber(XmlZeroValue,true) }
                     }
                 };
 
@@ -329,14 +330,14 @@ namespace ESR.DAL.Reports.Context
                     Media media = new Media()
                     {
                         TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
-                        Text = ReplenishmentCassetteItem.ReplenishedValue.GetValueOrDefault(0).ToString()
+                        Text = GetFormatedValueNumber(ReplenishmentCassetteItem.ReplenishedValue, true)
                     };
 
                     XMLSettlementReportItem.ReplenishmentMedia.MEDIA.Add(media);
                     media = new Media()
                     {
                         TYPE = MediaTypeSymbol + ReplenishmentCassetteItem.CurrencyNote,
-                        Text = ReplenishmentCassetteItem.ResidualValue.GetValueOrDefault(0).ToString()
+                        Text = GetFormatedValueNumber(ReplenishmentCassetteItem.ResidualValue, true)
                     };
 
                     XMLSettlementReportItem.ResidualMedia.MEDIA.Add(media);
