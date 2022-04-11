@@ -56,6 +56,7 @@ namespace ESR.DAL.Tables
             
             var row = rows.FirstOrDefault(x => x.ControlID.ToString() == RowID1.ToString() && x.BranchID.ToString() == RowID2.ToString());
             row.Branch.ATMs = null;
+            if (row.Replenishment == default) return row;
             foreach (var item in row.Replenishment)
             {
                 item.ReplenishmentCassette = item.ReplenishmentCassette.OrderBy(x => x.CurrencyNote).ToList();

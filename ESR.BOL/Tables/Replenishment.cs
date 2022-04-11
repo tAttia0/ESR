@@ -74,6 +74,10 @@ namespace ESR.BOL.Tables
         [DisplayFormat(DataFormatString = "{ddd, dd-MMM-yyyy HH:mm}", ConvertEmptyStringToNull = true, NullDisplayText = "Pleas select the Date")]
         public DateTime? vaultRecapDate { get; set; }
 
+        public int? VaultRecapSummaryNo { get; set; }
+        public int? AdjustmentVaultRecapSummaryNo { get; set; }
+
+
         [StringLength(500, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "Comments")]
         public string Comments { get; set; }

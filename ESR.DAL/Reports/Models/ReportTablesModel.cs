@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ESR.BOL.Tables;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -324,6 +325,7 @@ namespace ESR.DAL.Reports.Models
         public DateTime? PreviousDayClosedDate { get; set; }
         public bool IsAdmin { get; set; }
 
+        public List<Replenishment> ReplenishedATMs { get; set; }
         public List<dynamic> PivotTable { get; set; }
     }
 }

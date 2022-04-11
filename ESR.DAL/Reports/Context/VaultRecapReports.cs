@@ -133,7 +133,7 @@ namespace ESR.DAL.Reports.Context
                 {
                     CashVendorName = ParentRow.branch.CIT.CITName,
                     BankID = ParentRow.branch.BankID,
-                    CashVendorBranch = ParentRow.branch.BranchName,
+                    CashVendorBranch = ParentRow.BranchID,
                     VaultRecapID = ParentRow.VaultRecapSummaryNo.ToString(),
                     VaultRecapDate = GetValueOrDefaultDate(ParentRow.VaultRecapSummaryDate),
                     AdjNotification = "",
