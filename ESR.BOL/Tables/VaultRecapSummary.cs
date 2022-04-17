@@ -23,9 +23,6 @@ namespace ESR.BOL.Tables
         [Display(Name = "Date")]
         public DateTime VaultRecapSummaryDate { get; set; }
 
-        [Display(Name = "Total number Of Replenished ATMs")]
-        public byte NoOfReplenishedATMs { get; set; }
-
         [Display(Name = "Inbound Bulk Transfer Category No")]
         public byte? InboundBulkTransferCategoryNo { get; set; }
 

@@ -297,7 +297,7 @@ namespace ESR.DAL.Reports.Context
                     ControlNumberRevision = ReplenishmentRow.ATMinSchedule? "1" : "N21",
                     CashVendorBranch = ReplenishmentRow.ReplenishmentControl.BranchID,
                     VaultRecapID = GetValueOrEmptyString(ReplenishmentRow.VaultRecapSummaryNo.ToString()),
-                    VaultRecapDate = GetValueOrDefaultDate(filteredFields.WorkingDay),
+                    VaultRecapDate = GetValueOrDefaultDate(ReplenishmentRow.vaultRecapDate),
                     SettlementDate = GetValueOrDefaultDate(ReplenishmentRow.SettlementDate),
                     ReplenishmentType = ReplenishmentRow.ReplenishmentType.XmlSymbol,
                     ActualCardCount = XmlZeroValue.ToString(),

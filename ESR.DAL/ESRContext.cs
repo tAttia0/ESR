@@ -78,10 +78,7 @@ namespace ESR.DAL
 
         public virtual DbSet<MediaTypeValue> MediaTypeValue_DAL { get; set; }
 
-        public virtual DbSet<ATMDeposit> ATMDeposit_DAL { get; set; }
-
-        public virtual DbSet<VaultRecapReplenishment> VaultRecapReplenishment_DAL { get; set; }
-        
+        public virtual DbSet<ATMDeposit> ATMDeposit_DAL { get; set; }        
         public virtual DbSet<ATMDepositMediaType> ATMDepositMediaType_DAL { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

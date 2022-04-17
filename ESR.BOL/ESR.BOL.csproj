@@ -94,7 +94,6 @@
     <Compile Include="Tables\ReplenishmentControl.cs" />
     <Compile Include="Tables\ReplenishmentType.cs" />
     <Compile Include="Tables\TransferCategory.cs" />
-    <Compile Include="Tables\VaultRecapReplenishment.cs" />
     <Compile Include="Tables\VaultRecapSummary.cs" />
     <Compile Include="Tables\VaultRecapSummaryValues.cs" />
   </ItemGroup>
