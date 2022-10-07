@@ -79,8 +79,8 @@ namespace ESR.BOL.Tables
 
             var ValidCashAvailable = ExpectedPhysicalCountValue - EmergencyCashMinusValue - StageCashMinusValue > 0;
 
-            if (!ValidCashAvailable)
-                yield return new ValidationResult("Cash Available for Currency Note (" + CurrencyNote + ") cannot be less than zero.");
+            //if (!ValidCashAvailable)
+            //    yield return new ValidationResult("Cash Available for Currency Note (" + CurrencyNote + ") cannot be less than zero.");
         }
     }
 }
