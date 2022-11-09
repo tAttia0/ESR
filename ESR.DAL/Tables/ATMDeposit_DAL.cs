@@ -30,6 +30,7 @@ namespace ESR.DAL.Tables
                 .Include(nameof(ATMDeposit.atmDepositMediaType))
                 .Include(nameof(ATMDeposit.aTM))
                 .Include(nameof(ATMDeposit.aTM) + "." + nameof(ATMDeposit.aTM.Branch))
+                .Where(x => x.aTM.Active == true)
                 .Where(x => x.aTM.Branch.Active == true)
                 .ToList();
 

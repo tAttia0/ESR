@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 using System.Xml.Serialization;
 
 namespace ESR.BOL.Tables
@@ -53,7 +54,7 @@ namespace ESR.BOL.Tables
             get
             {
                 if (ATMs == null) return 0;
-                return ATMs.Count;
+                return ATMs.Count(x => x.Active == true);
             }
         }
     }

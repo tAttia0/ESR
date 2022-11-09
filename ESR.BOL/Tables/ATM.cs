@@ -100,6 +100,7 @@ namespace ESR.BOL.Tables
         [StringLength(200, ErrorMessageResourceType = typeof(ErrorMessages), ErrorMessageResourceName = "FieldLenght")]
         [Display(Name = "ATM Address")]
         public string Address { get; set; }
+        public bool Active { get; set; }
 
         [ForeignKey(nameof(BranchID))]
         public virtual Branch Branch { get; set; }

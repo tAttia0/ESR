@@ -4,6 +4,12 @@ using System.Linq;
 
 namespace ESR.DAL.Tables
 {
+    public class CountOfATMByBranch
+    {
+        public string BranchName { get; set; }
+        public int CountOfActiveATMs { get; set; }
+        public int CountOfDeactiveATMs { get; set; }
+    }
     public class Home_DAL : ContextBase
     {
         private readonly List<string> branches;
@@ -15,7 +21,7 @@ namespace ESR.DAL.Tables
             this.IsAdminUser = IsAdminUser;
         }
 
-        public IEnumerable<CountOfRowsByGroup> GetCountOfATMByBranch(string BankID)
+        public IEnumerable<CountOfATMByBranch> GetCountOfATMByBranch(string BankID)
         {
             var rows = db.Set<ATM>()
                 .Include(nameof(ATM.Branch))
@@ -28,12 +34,13 @@ namespace ESR.DAL.Tables
             if (!IsAdminUser) rows = rows.Where(x => branches.Any(y => y == x.BranchID)).ToList();
 
             return rows.GroupBy(GroupByRow => GroupByRow.Branch.BranchName)
-                .Select(SelectRow => new CountOfRowsByGroup
+                .Select(SelectRow => new CountOfATMByBranch
                 {
-                    GroupByFiled = SelectRow.Key,
-                    CountOfRows = SelectRow.Count()
+                    BranchName = SelectRow.Key,
+                    CountOfActiveATMs = SelectRow.Count(x => x.Active == true),
+                    CountOfDeactiveATMs = SelectRow.Count(x => x.Active == false)
                 })
-                .OrderByDescending(x => x.CountOfRows)
+                .OrderByDescending(x => x.CountOfActiveATMs + x.CountOfDeactiveATMs)
                 .ToList();
         }
     }

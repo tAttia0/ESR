@@ -96,12 +96,23 @@ namespace ESR.DAL.ProcessUploadedFiles
                         .AsNoTracking()
                         .FirstOrDefault(x => x.ATMID == ATMID);
 
-                    if (ATMDbRow != null && ATMDbRow.BranchID != excelFileColumns.BranchID)
+                    if (ATMDbRow != null)
                     {
-                        RejectedATMRow.Reason.Add("The branch ID (" + ATMDbRow.BranchID + ") of the ATM in the database is not the same as the branch ID (" + excelFileColumns.BranchID + ") of the excel file.");
-                        RejectedATMList.Add(RejectedATMRow);
-                        continue;
+                        if(ATMDbRow.BranchID != excelFileColumns.BranchID)
+                        {
+                            RejectedATMRow.Reason.Add("The branch ID (" + ATMDbRow.BranchID + ") of the ATM in the database is not the same as the branch ID (" + excelFileColumns.BranchID + ") of the excel file.");
+                            RejectedATMList.Add(RejectedATMRow);
+                            continue;
+                        }
+                        if (!ATMDbRow.Active)
+                        {
+                            RejectedATMRow.Reason.Add("The ATM ID (" + ATMDbRow.ATMID + ") is not active in database.");
+                            RejectedATMList.Add(RejectedATMRow);
+                            continue;
+
+                        }
                     }
+
 
                     if (!excelFileColumns.Frequency.Contains("="))
                     {
@@ -110,7 +121,7 @@ namespace ESR.DAL.ProcessUploadedFiles
                         continue;
                     }
 
-                    ATM ATMRow = new ATM() { ATMID = ATMID, BranchID = excelFileColumns.BranchID, Address = excelFileColumns.Address };
+                    ATM ATMRow = new ATM() { ATMID = ATMID, BranchID = excelFileColumns.BranchID, Address = excelFileColumns.Address,Active =true };
 
 
                     if (setATMScheduler(excelFileColumns, ref ATMRow, ref RejectedATMRow, ref RejectedATMList,false)) continue;
